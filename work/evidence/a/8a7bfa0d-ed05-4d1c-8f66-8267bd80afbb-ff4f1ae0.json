@@ -1,0 +1,111 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "8a7bfa0d-ed05-4d1c-8f66-8267bd80afbb",
+  "model_mode": "live",
+  "model_name": "gemini-pro-latest",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "completed",
+  "result": {
+    "summary": "2026年6月（2026-06-01 至 2026-07-01），全公司净销售额（net_sales_cents）为 867,362.20 元（86,736,220 分）。",
+    "task_scope": {
+      "statement": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司净销售额 net_sales_cents",
+      "recommendations_requested": false
+    },
+    "evidence_ids": [
+      "dd6b0e1ff34e226d832de655f6b52e43f2d8ff8746ea4c8fa0f2c0627b52c07b"
+    ],
+    "recommendations": [],
+    "status": "completed",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司净销售额 net_sales_cents"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-06-01",
+          "end": "2026-07-01",
+          "group_by": [],
+          "filters": []
+        },
+        "sql": "SELECT\n  SUM(CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END) AS net_sales_cents\nFROM \"data\".\"main\".\"orders\" orders_source_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-06-01' AND '2026-06-30'",
+        "columns": [
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            86736220
+          ]
+        ],
+        "seconds": 0.031,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "2026年6月（2026-06-01 至 2026-07-01），全公司净销售额为 867,362.20 元。\n\n**统计说明**：\n1. **净销售额口径**：仅统计已支付（paid）订单的实付金额减去退款金额，取消单不计入，并按原订单的下单日期进行时间归属。\n2. **数据范围**：包含青禾 CRM 与旧 POS 的消费记录，未决来源独立保留在财务桶中计算，不扣除运营及异常隔离的记录。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司净销售额 net_sales_cents",
+        "trace_id": "b34b8131-3528-43c6-8bef-749955c2e715",
+        "elapsed_seconds": 17.016,
+        "model_usage": {
+          "prompt_tokens": 30821,
+          "completion_tokens": 386,
+          "total_tokens": 31973
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "dd6b0e1ff34e226d832de655f6b52e43f2d8ff8746ea4c8fa0f2c0627b52c07b"
+      },
+      "call_id": "call_2292431369941616401"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 37903,
+    "completion_tokens": 666,
+    "total_tokens": 39854
+  },
+  "trace_id": "bd3a9c4972ab0e7a5465589586ac980d"
+}

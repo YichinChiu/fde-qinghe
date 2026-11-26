@@ -1,0 +1,4 @@
+const_vs_enum test (2026-11-27 02:12, gemini-3.8-flash via OpenAI-compatible endpoint, direct request):
+  tool param {"type":"string","const":"QH-7731-ZETA-会员摘要"}  -> model returned {"code":"STRING"}  (const not visible to model)
+  tool param {"type":"string","enum":["QH-7731-ZETA-会员摘要"]} -> model returned the exact value
+Conclusion: Gemini OpenAI-compatible layer drops `const` in tool schemas; W05 final contract carries summary/suggestion/critical_facts only as const.

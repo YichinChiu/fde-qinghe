@@ -1,0 +1,146 @@
+{
+  "status": "ok",
+  "member_id": "U159893d3a26078cf1aeef2ac",
+  "accounts": [
+    {
+      "source_id": "CRM:QH10029962",
+      "system": "CRM",
+      "source_file": "crm_member_export.csv",
+      "source_row": 29956,
+      "registered_store": "9834",
+      "raw": {
+        "hy_id": "QH10029962",
+        "nm": "萧若曼",
+        "mobile": "186****2607",
+        "birth": "1974-08-27",
+        "join_dt": "2024-11-07",
+        "create_tm": "2024-11-07 09:09:03",
+        "lv": "银卡",
+        "stat": "1",
+        "src_ch": "门店",
+        "reg_shop": "9834",
+        "reg_dev": "586f56202d500678",
+        "tag": ""
+      }
+    },
+    {
+      "source_id": "CRM:QH10058789",
+      "system": "CRM",
+      "source_file": "crm_member_export.csv",
+      "source_row": 58780,
+      "registered_store": "9834",
+      "raw": {
+        "hy_id": "QH10058789",
+        "nm": "萧若曼",
+        "mobile": "186****2607",
+        "birth": "1974-08-27",
+        "join_dt": "2024-11-07",
+        "create_tm": "2025-03-16 02:07:26",
+        "lv": "普通",
+        "stat": "0",
+        "src_ch": "系统导入",
+        "reg_shop": "9834",
+        "reg_dev": "",
+        "tag": "有事找当班经理。"
+      }
+    },
+    {
+      "source_id": "POS:POS2553",
+      "system": "POS",
+      "source_file": "pos_member_export.csv",
+      "source_row": 1255,
+      "registered_store": null,
+      "raw": {
+        "pos_member_id": "POS2553",
+        "name": "萧若曼",
+        "mobile": "186****2607"
+      }
+    }
+  ],
+  "registered_stores": [
+    "9834"
+  ],
+  "orders": [
+    {
+      "order_id": "CRM:O20241228000154",
+      "member_id": "U159893d3a26078cf1aeef2ac",
+      "store_id": "9834",
+      "ordered_at": "2024-12-28",
+      "status": "paid",
+      "gross_cents": 4175,
+      "paid_cents": 2966,
+      "refund_cents": 0,
+      "quantity": 1,
+      "channel": "门店",
+      "provenance": {
+        "order_id": "CRM:O20241228000154",
+        "member_id": "U159893d3a26078cf1aeef2ac",
+        "source_id": "CRM:QH10029962",
+        "source_file": "crm_order_export.csv",
+        "source_row": "19644"
+      }
+    },
+    {
+      "order_id": "CRM:O20260710000068",
+      "member_id": "U159893d3a26078cf1aeef2ac",
+      "store_id": "7303",
+      "ordered_at": "2026-07-10",
+      "status": "paid",
+      "gross_cents": 19203,
+      "paid_cents": 19203,
+      "refund_cents": 0,
+      "quantity": 4,
+      "channel": "小程序",
+      "provenance": {
+        "order_id": "CRM:O20260710000068",
+        "member_id": "U159893d3a26078cf1aeef2ac",
+        "source_id": "CRM:QH10029962",
+        "source_file": "crm_order_export.csv",
+        "source_row": "153474"
+      }
+    },
+    {
+      "order_id": "CRM:O20260731000009",
+      "member_id": "U159893d3a26078cf1aeef2ac",
+      "store_id": "9834",
+      "ordered_at": "2026-07-31",
+      "status": "cancelled",
+      "gross_cents": 20931,
+      "paid_cents": 0,
+      "refund_cents": 0,
+      "quantity": 5,
+      "channel": "商城",
+      "provenance": {
+        "order_id": "CRM:O20260731000009",
+        "member_id": "U159893d3a26078cf1aeef2ac",
+        "source_id": "CRM:QH10029962",
+        "source_file": "crm_order_export.csv",
+        "source_row": "159067"
+      }
+    }
+  ],
+  "cards": [],
+  "card_scope": "原始卡记录含财务隔离项；不表示这些卡进入原 W04 指标。",
+  "coverage": [
+    "2024-09-01",
+    "2026-09-01"
+  ],
+  "page": {
+    "total": 3,
+    "returned": 3,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true
+  },
+  "versions": {
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "ad525621221d36c0f69f30dde5a9357d158bf5c700dbc4cda3c560d5341115e1"
+  },
+  "evidence_id": "8ecbd997816bfbc511b5563fd9998065d3154d7b932406feee25df1704166449"
+}

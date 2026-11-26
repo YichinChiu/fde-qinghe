@@ -1,0 +1,30 @@
+{"listening": "http://127.0.0.1:8787/v1/chat/completions", "upstream": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"}
+{"time": "2026-11-27T02:19:34", "status": 200, "const_rewritten": 0, "seconds": 4.7}
+{"time": "2026-11-27T02:19:59", "status": 200, "const_rewritten": 5, "seconds": 17.3}
+{"time": "2026-11-27T02:20:36", "status": 200, "const_rewritten": 0, "seconds": 6.1}
+{"time": "2026-11-27T02:21:05", "status": 200, "const_rewritten": 5, "seconds": 21.1}
+{"time": "2026-11-27T02:21:36", "status": 200, "const_rewritten": 0, "seconds": 5.8}
+{"time": "2026-11-27T02:21:48", "status": 200, "const_rewritten": 5, "seconds": 4.7}
+{"time": "2026-11-27T02:22:15", "status": 200, "const_rewritten": 8, "seconds": 26.1}
+{"gateway_version": 2, "change": "object/conditional const listed verbatim in tool description"}
+{"listening": "http://127.0.0.1:8787/v1/chat/completions", "upstream": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"}
+{"time": "2026-11-27T02:23:31", "status": 200, "const_rewritten": 0, "seconds": 5.8}
+{"time": "2026-11-27T02:23:44", "status": 200, "const_rewritten": 5, "seconds": 5.0}
+{"time": "2026-11-27T02:24:07", "status": 200, "const_rewritten": 7, "seconds": 22.4}
+{"time": "2026-11-27T02:24:44", "status": 200, "const_rewritten": 0, "seconds": 4.7}
+{"time": "2026-11-27T02:24:59", "status": 200, "const_rewritten": 5, "seconds": 9.6}
+{"time": "2026-11-27T02:25:23", "status": 200, "const_rewritten": 0, "seconds": 6.6}
+{"time": "2026-11-27T02:25:39", "status": 200, "const_rewritten": 2, "seconds": 14.8}
+{"time": "2026-11-27T02:26:01", "status": 200, "const_rewritten": 0, "seconds": 5.1}
+{"time": "2026-11-27T02:26:20", "status": 200, "const_rewritten": 2, "seconds": 18.1}
+{"time": "2026-11-27T02:26:46", "status": 200, "const_rewritten": 0, "seconds": 7.1}
+{"time": "2026-11-27T02:26:55", "status": 200, "const_rewritten": 0, "seconds": 6.4}
+{"time": "2026-11-27T02:27:06", "status": 200, "const_rewritten": 0, "seconds": 5.9}
+{"time": "2026-11-27T02:27:14", "status": 200, "const_rewritten": 0, "seconds": 7.8}
+{"time": "2026-11-27T02:27:42", "status": 200, "const_rewritten": 0, "seconds": 8.4}
+{"time": "2026-11-27T02:28:22", "status": 200, "const_rewritten": 2, "seconds": 38.8}
+{"time": "2026-11-27T02:28:45", "status": 200, "const_rewritten": 0, "seconds": 6.3}
+{"time": "2026-11-27T02:28:55", "status": 200, "const_rewritten": 0, "seconds": 7.6}
+{"time": "2026-11-27T02:29:10", "status": 200, "const_rewritten": 1, "seconds": 9.9}
+{"time": "2026-11-27T02:29:59", "status": 200, "const_rewritten": 0, "seconds": 5.2}
+{"time": "2026-11-27T02:30:22", "status": 200, "const_rewritten": 2, "seconds": 21.5}

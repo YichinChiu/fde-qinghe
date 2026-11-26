@@ -1,0 +1,116 @@
+﻿{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "c98dacef-9f66-4729-8d84-5391ca6de9c3",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "unresolved_source_ids": [],
+    "blocked_member_ids": [],
+    "non_recommendations": [],
+    "member_ids": [],
+    "task_scope": {
+      "statement": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司购买人数，不分组",
+      "recommendations_requested": false
+    },
+    "unknown_member_ids": [],
+    "recommendations": [],
+    "status": "incomplete",
+    "evidence_ids": [
+      "daf2c1c2508f37248496a8d14365074a0f2f709413a082fe0f4d2c40aa235956"
+    ],
+    "summary": "本轮购买财务实体数（buyer_count）为 5859。统计窗口 [2026-06-01,2026-07-01)，按当轮工具的筛选条件汇总，未按维度分组。\n统计粒度为已核实统一会员与未决来源独立财务桶；有效净购买条件为 paid 且实付减退款大于零，按 member_id 去重，取消和全额退款不计；沿用原公式，运营排除不扣减经营记录。\n此数不是已确认自然人数，未决来源桶不能当作已核实自然人；精确自然人数及相关分母仍待补证，precise_person_total_acceptance=pending。该指标不证明身份已全量核实，也不构成实际联系授权。",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司购买人数，不分组"
+      },
+      "result": {
+        "status": "partial",
+        "intent": {
+          "metrics": [
+            "buyer_count"
+          ],
+          "start": "2026-06-01",
+          "end": "2026-07-01",
+          "group_by": [],
+          "filters": []
+        },
+        "sql": "SELECT\n  COUNT(DISTINCT CASE WHEN status = 'paid' AND paid_cents > refund_cents THEN member_id ELSE NULL END) AS buyer_count\nFROM \"data\".\"main\".\"orders\" orders_source_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-06-01' AND '2026-06-30'",
+        "columns": [
+          "buyer_count"
+        ],
+        "rows": [
+          [
+            5859
+          ]
+        ],
+        "seconds": 0.047,
+        "units": {
+          "buyer_count": "count"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "reason": "当前统计含未决来源的独立财务桶，不能验收为精确自然人数或相关分母；金额和订单保留。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "查询 2026 年 6 月（2026-06-01 至 2026-07-01）全公司购买人数，不分组",
+        "trace_id": "824033fd-af21-4952-a87a-fd3ec489d74a",
+        "elapsed_seconds": 12.391,
+        "model_usage": {
+          "prompt_tokens": 27391,
+          "completion_tokens": 126,
+          "total_tokens": 27517
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "daf2c1c2508f37248496a8d14365074a0f2f709413a082fe0f4d2c40aa235956"
+      },
+      "call_id": "call_11587481109163434610"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 34403,
+    "completion_tokens": 544,
+    "total_tokens": 34947
+  },
+  "trace_id": "12889d36ded3dce293a3465698b412fe"
+}

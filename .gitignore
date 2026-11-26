@@ -1,19 +1,23 @@
 .venv/
-.runtime/
+.cache/
 __pycache__/
 *.pyc
-.env*
-materials/data/large/
-
-# ---- 学员追加 ----
 .pytest_cache/
-# 构建检查时生成的可重建查询库
-**/validation-project/
-# 提交包与解压自查（由仓库内容打包生成）
-w04-submit.zip
+.env*
 # 密钥
 *.key
-# 青禾原始导出（含会员姓名、手机号、工作账），只在项目环境使用，不进公开仓库
-materials/data/qinghe-w04-v1.1/
-# 梧桐例题重放输出（可由 examples/w04/wutong/replay.py 重新生成）
-artifacts/wutong-*/
+
+# 青禾原始导出（含会员姓名、手机号、工作账），只在项目环境使用，不进公开仓库；按材料包版本与哈希定位
+data/
+# W04 清洗输出（含会员资料），可由 W04 适配器与 c3 原始数据重建
+artifacts/w04/cleaned/
+# 构建检查时生成的可重建查询库
+**/validation-project/
+
+# 可由提交代码、有效库与同版输入重建的准备／运行目录（含会员状态快照，单文件超过 100MB）
+work/prepared-*/
+work/home-*/
+work/submission-*/
+work/w05-submit.zip
+work/prepare-*.log
+work/prepare-*.start

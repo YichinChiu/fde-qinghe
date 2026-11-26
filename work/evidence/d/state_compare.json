@@ -1,0 +1,30 @@
+{
+ "state_files_identical_prepared2_vs_d": {
+  "mapping.json": true,
+  "order_sources.csv": true,
+  "policies.jsonl": true,
+  "identity_findings.json": true,
+  "unresolved_buckets.json": true,
+  "sources.jsonl": true,
+  "card_sources.jsonl": true,
+  "pos_quarantine.json": true,
+  "w04_quarantine.csv": true
+ },
+ "members_jsonl_identical": false,
+ "verified_member_conflicts": {
+  "prepared-2": {
+   "masked_mobile": 5756,
+   "tier": 14742,
+   "name": 4743
+  },
+  "prepared-d": {
+   "tier": 14742,
+   "name": 4743
+  }
+ },
+ "reconciliation_identical": true,
+ "customer_code_sha256": {
+  "formal": "c16acea7bce23baf451584aa13048a58e3568795a2215f1c8919e790d6242a0d",
+  "d_copy": "560b91890fca4124444557ef85cf14d6fb9b6243c21b99011da03f6f65121349"
+ }
+}

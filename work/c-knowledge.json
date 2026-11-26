@@ -1,0 +1,9 @@
+{
+  "name": "retrieve_knowledge",
+  "args": {
+    "query": "勿扰原因没有明确渠道 补充确认 待核 联系限制",
+    "level": "usage",
+    "reference_date": "2026-09-01",
+    "limit": 5
+  }
+}

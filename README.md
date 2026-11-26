@@ -1,9 +1,7 @@
-# W04 运营 Agent 与数据接入工具
+# W05 学员工程
 
-工程版本：w04-0.1.0；包修订：e15-c4。
+工程版本 `w05-linkml-candidate-20261014.2`（2026-10-14）。相对 `20261013.2`，圈选新增四类可选条件：会员等级、注册日期、一次多家注册门店、同一指标的两期对比（下降或上升）；其余表达不了的条件仍由 `unsupported_conditions` 申报并拒绝出名单，申报了就整条请求按 `CONDITION_NOT_SUPPORTED` 拒绝，其余条件字段可以留空，但 `reference_date`、`start`、`end` 仍然必填。原请求仍然有效，结果不变。3 个客户函数、YAML 模板、依赖锁、数据和业务规则保持。
 
-先读外层材料包的 00_使用说明.md 和 05_作业任务书.md。安装沿用 [W03 使用与安装](docs/w03/README.md)的环境准备，模型配置见 [模型说明](docs/model-configuration.md)。本周在新的解压目录新建虚拟环境，安装 requirements-w03.txt，运行 tools/w03.py doctor；W03 说明中的旧周作业步骤不代替本周任务书。
+先读 [docs/w05/README.md](docs/w05/README.md)，再读 [docs/w05/手工模型说明.md](docs/w05/手工模型说明.md)。你要完成 `customer/w05/solution.py` 里的 3 个客户函数，并填写同目录 `member.linkml.yaml` 里三个类的字段／关系列表，使用自己的 W03 指标库和 W04 c3 清洗结果。
 
-本周从 [W04 客户代码入口](customer/w04/README.md)、[契约和命令](contracts/w04/README.md)、[梧桐书店例题](examples/w04/wutong/README.md)开始。先重放起始与完成快照并运行反例。四份交付文档的空白模板在 templates/w04/documents/，在工程根目录执行 `tools/w04.py init --workspace .` 补齐模板，运行目录与命令见客户代码入口。
-
-W01～W03 工具与独立例题继续可用；本周青禾数据在外层数据包中。已有 W03 交付或 checkpoint 原样保留，在工作副本上承接；将 W03 业务模型复制为 docs/w04/business_model.md，按本周证据核对和修订，在 model_changes.md 记录依据，并与指标库核对一致。W04 截止后释放的 checkpoint 不在本包中。
+本包不含青禾客户答案、教师参考实现、访谈配置、模型凭据或运行状态。作业要求以材料包的《作业任务书》为准。

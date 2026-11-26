@@ -1,0 +1,24 @@
+PASS 59 天不满足沉睡  59
+PASS 60 天满足沉睡（gte）  60
+PASS 61 天满足沉睡  61
+PASS 全额退款订单不算最近有效购买  2026-05-01
+PASS 取消订单不算最近有效购买  2026-06-01
+PASS 导出内无有效购买为 unknown，不是 0 天也不是沉睡  NO_EFFECTIVE_PURCHASE_IN_EXPORT
+PASS 参考日当天订单不计入（含起点不含终点）  2026-06-15
+PASS 覆盖不足时沉睡判断为 unknown
+PASS 弱线索：A1／A2 同名同手机但无记录，不形成任何边
+PASS 失败迁移 M2 不形成边，并写入 findings
+PASS P2 只有失败迁移，不列为已核实独立开户
+PASS 无边且在覆盖内的 A1、A2 列为独立开户（不因同名同手机合并）
+PASS 有效依据冲突：P1-A3-A4 组件判 conflict，不强行合并  {'CRM:A1': 'singleton', 'CRM:A2': 'singleton', 'CRM:A3': 'conflict', 'CRM:A4': 'conflict', 'POS:P1': 'conflict', 'POS:P2': 'unresolved'}
+PASS 冲突同时写入客户发现
+PASS A1、A2 分别成为两个会员
+PASS POS 无注册门店：registered_stores 只来自 CRM
+PASS 同名同手机不产生冲突
+PASS “顾客”／NULL 是缺失，不作姓名也不算冲突
+PASS 缺失原值仍保留在 sources
+PASS 电话明确禁止 + 短信只有不明原因：电话 blocked、短信 unknown  {'telephone': 'blocked', 'sms': 'unknown'}
+PASS 有待核范围时 status=unknown，且不授权联系
+PASS 没有任何记录：no_known_restriction 但仍不授权
+
+22/22 passed

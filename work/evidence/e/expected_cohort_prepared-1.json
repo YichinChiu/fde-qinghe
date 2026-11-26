@@ -1,0 +1,32 @@
+{
+ "1203": {
+  "condition_hits": 1,
+  "excluded": 0,
+  "blocked_sms": 0,
+  "unknown_sms": 0,
+  "eligible_sms": 1,
+  "eligible_ids": [
+   "U485c6c17e0d34702cba0c2ca"
+  ],
+  "hit_ids": [
+   "U485c6c17e0d34702cba0c2ca"
+  ]
+ },
+ "1004": {
+  "condition_hits": 0,
+  "excluded": 0,
+  "blocked_sms": 0,
+  "unknown_sms": 0,
+  "eligible_sms": 0,
+  "eligible_ids": [],
+  "hit_ids": []
+ },
+ "company": {
+  "net_ge_3000": 123,
+  "dormant60": 54,
+  "active_lt60": 69,
+  "no_recency": 123,
+  "overlap": 0,
+  "union_eq_all": true
+ }
+}

@@ -6,6 +6,7 @@ import yaml,duckdb
 from .common import read,dump,digest
 _CONTEXT_LOCK=threading.RLock()
 _ACTIVE_PROJECT=None
+READ_ONLY={'access_mode':'READ_ONLY'}  # DuckDB configuration for Engine(read_only=True); other connections in the process must match
 ROOT=Path(__file__).resolve().parents[3]
 os.environ['DBT_SEND_ANONYMOUS_USAGE_STATS']='false'
 from dbt_metricflow.cli.cli_configuration import CLIConfiguration
@@ -19,10 +20,12 @@ TABLES={
 
 def build_project(library,data,project):
  library=Path(library).resolve();data=Path(data).resolve();p=Path(project).resolve()
- if p.exists():raise ValueError('PROJECT_ALREADY_EXISTS: '+str(p)+'；上次运行未完成或已存在，请换新的版本路径')
+ if p.exists():raise ValueError('PROJECT_ALREADY_EXISTS: use a new version path')
  from .builder import verify_library
  verify_library(library)
  manifest=read(data/'manifest.json')
+ entity_semantics=read(library/'entity_semantics.json') if (library/'entity_semantics.json').exists() else None
+ if entity_semantics and entity_semantics['grain_version']!=manifest.get('grain_version'):raise ValueError('DATA_ENTITY_GRAIN_VERSION_MISMATCH')
  from .coverage import validate_coverage_notes
  validate_coverage_notes(manifest)
  for date in manifest['coverage']:datetime.strptime(date,'%Y-%m-%d')
@@ -39,7 +42,9 @@ def build_project(library,data,project):
  for name in ['catalog.json','scope.json']:shutil.copy2(library/name,p/name)
  for name,default in [('dimension_targets.json',read(ROOT/'templates/w03/dimension_targets.json')),('grain_contract.json',{}),('unresolved.json',[])]:dump(p/name,read(library/name) if (library/name).exists() else default)
  library_hash=hashlib.sha256(json.dumps({f.name:digest(f) for f in sorted(library.iterdir()) if f.suffix in ['.json','.yml','.sql']},sort_keys=True).encode()).hexdigest()
- metadata={**manifest,'id':manifest.get('id',data.name),'library_sha256':library_hash}
+ if entity_semantics:
+  shutil.copy2(library/'entity_semantics.json',p/'entity_semantics.json')
+ metadata={**manifest,'id':manifest.get('id',data.name),'library_sha256':library_hash,**({'entity_semantics':entity_semantics} if entity_semantics else {})}
  dump(p/'dataset.json',metadata)
  con=duckdb.connect(str(p/'data.duckdb'))
  try:
@@ -88,15 +93,20 @@ def query_worker(project,intent):
   return result
 
 class Engine:
- def __init__(self,project):
+ def __init__(self,project,read_only=False):
   global _ACTIVE_PROJECT
   with _CONTEXT_LOCK:
-   self._initialize(project)
+   self._initialize(project,read_only)
    _ACTIVE_PROJECT=str(self.project.resolve())
- def _initialize(self,project):
+ def _initialize(self,project,read_only=False):
   self.project=Path(project)
   if not (self.project/'validation.json').exists() or not read(self.project/'validation.json').get('passed'):raise ValueError('PROJECT_NOT_VALIDATED')
-  self.cfg=CLIConfiguration();self.cfg.setup(dbt_profiles_path=self.project,dbt_project_path=self.project)
+  # The stored profiles.yml is for the build. Queries use a profile for this directory, so a copied
+  # or moved project reads its own data.duckdb; read_only lets concurrent workers share the file.
+  self._profile=tempfile.TemporaryDirectory(prefix='fde-w03-profile-')
+  output={'type':'duckdb','path':str(self.project.resolve()/'data.duckdb'),'schema':'main','threads':1,**({'config_options':READ_ONLY} if read_only else {})}
+  (Path(self._profile.name)/'profiles.yml').write_text(yaml.safe_dump({'w03':{'target':'dev','outputs':{'dev':output}}}))
+  self.cfg=CLIConfiguration();self.cfg.setup(dbt_profiles_path=Path(self._profile.name),dbt_project_path=self.project)
   self.dataset=json.loads((self.project/'dataset.json').read_text())
   self.dataset_hash=__import__('hashlib').sha256(json.dumps({k:v for k,v in self.dataset.items() if k!="library_sha256"},sort_keys=True).encode()).hexdigest()
   self.metric_names={m.name for m in self.cfg.mf.list_metrics()}
@@ -165,4 +175,3 @@ class Engine:
     for i,c in enumerate(df.column_names):
      if row[i] is None and self.definitions.get(c,{}).get('type')=='simple':row[i]=0
   return {'status':'ok','intent':intent,'sql':expl.sql_statement.without_descriptions.sql,'columns':[{mapping[k]:k for k in group}.get(c,c) for c in df.column_names],'rows':[[str(v) if hasattr(v,'isoformat') else v for v in row] for row in rows],'seconds':round(time.monotonic()-ts,3),'units':{m:self.units.get(m) for m in metrics},'data_version':self.dataset['id'],'data_sha256':self.dataset_hash,'catalog_sha256':self.dataset['library_sha256']}
-

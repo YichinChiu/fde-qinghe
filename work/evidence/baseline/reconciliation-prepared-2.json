@@ -1,0 +1,27 @@
+{
+ "version": "w05-reconciliation-1",
+ "data_version": "qinghe-w05-v2.0-candidate.2",
+ "source_accounts": 163666,
+ "verified_people": 75815,
+ "unresolved_source_accounts": 12007,
+ "metric_financial_buckets": 87822,
+ "orders": {
+  "source_CRM_read": 168253,
+  "CRM_accepted": 167665,
+  "CRM_quarantined": 252,
+  "CRM_deduplicated": 336,
+  "POS_read": 27671,
+  "POS_accepted": 27671,
+  "POS_quarantined": 0,
+  "combined_accepted": 195336,
+  "paid_cents": 2000744816,
+  "net_paid_cents": 1768627573
+ },
+ "precision_acceptance": "pending; no teacher target used",
+ "identity_finding_reasons": {
+  "INACTIVE_OR_UNCONFIRMED_RECORD": 3,
+  "EXPORT_EXTERNAL_REFERENCE": 11,
+  "REGISTRANT_NOT_CONFIRMED": 12001,
+  "EXTERNAL_REFERENCE_ONLY": 6
+ }
+}

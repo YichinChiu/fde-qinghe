@@ -1,0 +1,7 @@
+{
+  "customer": "青禾",
+  "statistics_unit": "已核实统一会员；未决来源单独保留财务桶，不能计作已核实自然人",
+  "scope": "青禾 v2 CRM＋旧 POS 导出（2024-09-01 至 2026-09-01）",
+  "business_model": "docs/w05/business_model.md",
+  "report": "artifacts/w05/mvp_v1_report.json"
+}

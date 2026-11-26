@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parents[3]
 NAME=re.compile(r'^[a-z][a-z0-9_]*$')
 def verify_library(folder):
  folder=Path(folder);body=yaml.safe_load((folder/'metrics.yml').read_text());catalog=read(folder/'catalog.json');scope=read(folder/'scope.json')
- if (folder/'dimension_targets.json').exists() and read(folder/'dimension_targets.json')!=read(ROOT/'templates/w03/dimension_targets.json'):raise ValueError('DIMENSION_TARGET_CONTRACT_MISMATCH')
+ from .semantic_contract import validate_targets
+ validate_targets(folder,read(ROOT/'templates/w03/dimension_targets.json'))
  names=[m['name'] for m in body['metrics']];ids=[m['id'] for m in catalog]
  if len(names)!=len(set(names)) or set(names)!=set(ids) or len(ids)!=len(set(ids)):raise ValueError('LIBRARY_METRIC_CATALOG_MISMATCH')
  if not all(NAME.fullmatch(x) for x in names):raise ValueError('METRIC_ID_INVALID')
@@ -75,6 +76,11 @@ def generate(config_path,out,selected=None,model=None):
  publish_candidate(response,cfg['scope'],dimension_targets,path('data'),out)
  return {'output':str(out),'defined':len(defined),'unresolved':len(pending),'checks_passed':True}
 
+def published_name(out,root=None):
+ out=Path(out).resolve()
+ try:return out.relative_to(Path(root or ROOT).resolve()).as_posix()
+ except ValueError:return '..'
+
 def publish_candidate(response,scope,targets,data,out):
  """Failed candidates are diagnostic-only; no root metrics.yml is published."""
  out=Path(out);candidate=out/'candidate';candidate.mkdir()
@@ -106,7 +112,8 @@ def publish_candidate(response,scope,targets,data,out):
  # Only executable inputs are copied; traces and credentials are never library inputs.
  for f in candidate.iterdir():
   if f.name!='candidate_only.json':shutil.copy2(f,out/f.name)
- dump(candidate/'candidate_only.json',{'status':'validated','published_to':str(out)})
+ # No machine path in a file learners hand in: relative to the project root, else the folder that holds this candidate.
+ dump(candidate/'candidate_only.json',{'status':'validated','published_to':published_name(out)})
 
 def merge(folders,out,data):
  out=Path(out);out.mkdir(parents=True,exist_ok=False);models={};metrics=[];catalog=[];provenance=[];scope=None;sqls={};grains={};targets=None;unresolved=[]

@@ -27,22 +27,6 @@ def new_folder(path):
     return path
 
 
-RERUN_HINT = '上次运行未完成或已存在，请换新的版本路径。'
-
-
-def require_new(code, *paths):
-    existing = [str(p) for p in paths if Path(p).exists()]
-    if existing:
-        raise ValueError(code + ': 已存在 ' + '、'.join(existing) + '。' + RERUN_HINT)
-
-
-def record_failure(folder, stage, exc, output, project):
-    # A failed run stays for diagnosis; the next run must use new paths.
-    dump(Path(folder) / 'import_failed.json', {'status': 'failed', 'stage': stage, 'reason': str(exc)[-5000:],
-         **({'output': str(output)} if output else {}), 'project': str(project), 'project_created': Path(project).exists(),
-         'next_step': '按原因修正后，用新的 --output 和 --project 路径重跑；本目录只保留作诊断，不能续跑。'})
-
-
 def profile(source, dictionary, code, output, data_version):
     source = Path(source).resolve()
     tables = read_inputs(source)
@@ -52,14 +36,10 @@ def profile(source, dictionary, code, output, data_version):
 
 
 def load(data, library, project):
-    require_new('PROJECT_ALREADY_EXISTS', Path(project).resolve())
     command = [sys.executable, str(ROOT / 'tools/w03.py'), 'load', '--data', str(Path(data).resolve()), '--library', str(Path(library).resolve()), '--project', str(Path(project).resolve())]
     process = subprocess.run(command, capture_output=True, text=True, timeout=600)
     if process.returncode:
-        error = ValueError('IMPORT_FAILED:' + (process.stdout + process.stderr)[-5000:])
-        if Path(project).is_dir():
-            record_failure(project, 'load', error, None, project)
-        raise error
+        raise ValueError('IMPORT_FAILED:' + (process.stdout + process.stderr)[-5000:])
     return read_json(Path(project) / 'dataset.json')
 
 
@@ -68,7 +48,8 @@ def adapt(source, rules_path, code, output, library, project):
     rules_path = Path(rules_path).resolve()
     output = Path(output).resolve()
     project = Path(project).resolve()
-    require_new('NEW_OUTPUT_AND_PROJECT_REQUIRED', output, project)
+    if output.exists() or project.exists():
+        raise ValueError('NEW_OUTPUT_AND_PROJECT_REQUIRED')
     # No auto-detection of encoding, separators or malformed rows.
     tables = read_inputs(source)
     rules = load_rules(rules_path)
@@ -77,34 +58,28 @@ def adapt(source, rules_path, code, output, library, project):
     from ..metrics.engine import TABLES
     from ..metrics.w04_import import OPTIONAL_TABLES, MEMBER_EXTENSIONS
     output = new_folder(output)
-    stage = 'write'
-    try:
-        shutil.copytree(source, output / 'raw')
-        (output / 'cleaning_rules.yaml').write_bytes(rules_path.read_bytes())
-        columns = {**TABLES, **OPTIONAL_TABLES}
-        for name, fields in columns.items():
-            records = result['tables'][name]
-            fields = dict(fields)
-            if name == 'members' and records:
-                fields.update({k: v for k, v in MEMBER_EXTENSIONS.items() if k in records[0]})
-            write_csv(output / 'cleaned' / (name + '.csv'), fields, records)
-        # File hashes and serialized row counts are transport facts. Business
-        # disposition counts and coverage claims are supplied by the learner.
-        manifest = {'id': rules['data_version'], 'contract_version': 'w04-data-0.1.0',
-                    'coverage': [result['coverage_notes']['time_range']['start'], result['coverage_notes']['time_range']['end_exclusive']],
-                    'reference_date': result['coverage_notes']['time_range']['end_exclusive'], 'timezone': 'Asia/Shanghai',
-                    'source_sha256': {p.name: sha(p) for p in sorted(source.glob('*.csv'))},
-                    'sha256': {p.name: sha(p) for p in sorted((output / 'cleaned').glob('*.csv'))},
-                    'counts': {k: len(v) for k, v in result['tables'].items()},
-                    'record_counts': result['record_counts'], 'coverage_notes': result['coverage_notes']}
-        dump(output / 'cleaned/manifest.json', manifest)
-        dump(output / 'adapter_metadata.json', {k: v for k, v in result.items() if k != 'tables'})
-        stage = 'load'
-        metadata = load(output / 'cleaned', library, project)
-        dump(output / 'import_run.json', {'project': str(project), 'data_version': metadata['id'], 'library_sha256': metadata['library_sha256']})
-    except Exception as exc:
-        record_failure(output, stage, exc, output, project)
-        raise
+    shutil.copytree(source, output / 'raw')
+    (output / 'cleaning_rules.yaml').write_bytes(rules_path.read_bytes())
+    columns = {**TABLES, **OPTIONAL_TABLES}
+    for name, fields in columns.items():
+        records = result['tables'][name]
+        fields = dict(fields)
+        if name == 'members' and records:
+            fields.update({k: v for k, v in MEMBER_EXTENSIONS.items() if k in records[0]})
+        write_csv(output / 'cleaned' / (name + '.csv'), fields, records)
+    # File hashes and serialized row counts are transport facts. Business
+    # disposition counts and coverage claims are supplied by the learner.
+    manifest = {'id': rules['data_version'], 'contract_version': 'w04-data-0.1.0',
+                'coverage': [result['coverage_notes']['time_range']['start'], result['coverage_notes']['time_range']['end_exclusive']],
+                'reference_date': result['coverage_notes']['time_range']['end_exclusive'], 'timezone': 'Asia/Shanghai',
+                'source_sha256': {p.name: sha(p) for p in sorted(source.glob('*.csv'))},
+                'sha256': {p.name: sha(p) for p in sorted((output / 'cleaned').glob('*.csv'))},
+                'counts': {k: len(v) for k, v in result['tables'].items()},
+                'record_counts': result['record_counts'], 'coverage_notes': result['coverage_notes']}
+    dump(output / 'cleaned/manifest.json', manifest)
+    dump(output / 'adapter_metadata.json', {k: v for k, v in result.items() if k != 'tables'})
+    metadata = load(output / 'cleaned', library, project)
+    dump(output / 'import_run.json', {'project': str(project), 'data_version': metadata['id'], 'library_sha256': metadata['library_sha256']})
     return {'output': str(output), 'project': str(project), 'counts': manifest['counts']}
 
 

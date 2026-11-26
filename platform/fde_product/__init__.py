@@ -1,3 +1,3 @@
-"""Membership Agent with W01 through W04 course tools."""
-VERSION="w04-0.1.0"
-CONTRACT_VERSION="w03-0.1.0"
+"""W1 standard membership Agent."""
+VERSION = "0.2.0-w1"
+CONTRACT_VERSION = "w01-0.2.0"
