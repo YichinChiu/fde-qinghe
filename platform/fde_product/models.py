@@ -72,6 +72,9 @@ class CompatibleModel:
         self.wire_format = wire_format
         if type(gateway_cache_bypass) is not bool:raise ModelError("MODEL_CACHE_POLICY_INVALID")
         self.gateway_cache_bypass = gateway_cache_bypass
+        self.cache_bypass=os.environ.get("FDE_MODEL_CACHE_BYPASS","0")
+        if self.cache_bypass not in ("0","1"):raise ModelError("MODEL_CACHE_POLICY_INVALID")
+        self.cache_bypass=self.cache_bypass=="1"
         if self.request_profile not in ("compatible","json-object","deepseek-json","gateway-json","deepseek-low","gateway-low"):
             raise ModelError("MODEL_PROFILE_INVALID")
         try:
@@ -104,8 +107,9 @@ class CompatibleModel:
         if self.request_profile in ("json-object","deepseek-json","gateway-json") and not tools:
             payload["response_format"]={"type":"json_object"}
         payload.update(thinking_parameters(self.request_profile, "enabled", self.wire_format))
-        if self.request_profile.startswith("gateway-") and self.gateway_cache_bypass:
-            # Observed same response ID for opposite switches: bypass response cache.
+        if (self.request_profile.startswith("gateway-") or self.cache_bypass) and self.gateway_cache_bypass:
+            # Observed same response ID for opposite switches: bypass response cache. FDE_MODEL_CACHE_BYPASS=1 asks for it
+            # on the other profiles too, for a gateway that takes this field; other services may reject it, so it is off by default.
             payload["cache"] = {"no-cache":True,"no-store":True}
         return payload
 

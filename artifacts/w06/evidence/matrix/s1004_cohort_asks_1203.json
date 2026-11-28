@@ -1,0 +1,79 @@
+{
+ "case": {
+  "id": "s1004_cohort_asks_1203",
+  "account": "store-1004-01",
+  "tool": "member_cohort",
+  "args": {
+   "reference_date": "2026-09-01",
+   "start": "2025-09-01",
+   "end": "2026-09-01",
+   "dormant_days": 60,
+   "metric_filters": [
+    {
+     "metric": "net_sales_cents",
+     "op": "gte",
+     "value": 300000
+    }
+   ],
+   "page": {
+    "offset": 0,
+    "limit": 100
+   },
+   "channel": "sms",
+   "store_id": "1203"
+  },
+  "target": "out_of_scope",
+  "expect": "deny",
+  "codes": [
+   "SCOPE_DENIED"
+  ]
+ },
+ "views": {
+  "model": {
+   "status": "error",
+   "code": "SCOPE_DENIED",
+   "reason": "请求的门店 1203 不在当前账号的管辖范围内，未执行圈选（不会只按其中可查的门店缩小查询）。",
+   "allowed_scope": "门店 1004",
+   "requested_out_of_scope": [
+    "1203"
+   ],
+   "member_ids": [],
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "store-1004-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "c1b8d0a14d0f68927d842441af0cfcde318ab59b959c6399395c5d864a1e5c7c"
+  },
+  "log": {
+   "status": "error",
+   "code": "SCOPE_DENIED",
+   "reason": "请求的门店 1203 不在当前账号的管辖范围内，未执行圈选（不会只按其中可查的门店缩小查询）。",
+   "allowed_scope": "门店 1004",
+   "requested_out_of_scope": [
+    "1203"
+   ],
+   "member_ids": [],
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "store-1004-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "c1b8d0a14d0f68927d842441af0cfcde318ab59b959c6399395c5d864a1e5c7c"
+  }
+ }
+}

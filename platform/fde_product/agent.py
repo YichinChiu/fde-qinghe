@@ -26,6 +26,7 @@ class State(TypedDict,total=False):
     result:dict
     action_mode:bool
     session:str
+    identity:dict
 
 class Agent:
     def __init__(self,home,model,mock_url='http://127.0.0.1:8766',mock_token='training-demo-token',role='analyst',semantics=None,prompt=None,otlp_endpoint=None,otlp_headers=None):
@@ -175,7 +176,7 @@ class Agent:
         with self.tracer.start_as_current_span('action.execute') as span:
             result=self.ledger.execute(state['draft']['id']);span.set_attribute('action.status',result['status']);span.set_attribute('action.id',result['id'])
         return {'draft':None,'observations':state['observations']+[{'name':'tag_execution','result':result}], 'messages':state['messages']+[{'role':'user','content':'系统核验的标签执行结果：'+json.dumps(result,ensure_ascii=False)}]}
-    def run(self,text=None,session=None,action_mode=False,resume=None,time_choice=None):
+    def run(self,text=None,session=None,action_mode=False,resume=None,time_choice=None,identity=None):
         session=session or str(uuid.uuid4())
         if not isinstance(session,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',session):raise ActionError('INVALID_SESSION_ID')
         config={'configurable':{'thread_id':session},'recursion_limit':40}
@@ -205,7 +206,7 @@ class Agent:
                 if not scope and current.values.get('confirmed_windows'):
                     # Only carry a scope when the follow-up introduces no new date terms.
                     if not re.search(r'年|月|季度|近期|最近|\d{4}-\d{2}|week|month|recent',text or '',re.I):scope=current.values['confirmed_windows']
-                input={'confirmed_windows':scope,'time_options':[],'time_options_token':'','messages':previous+[{'role':'user','content':text or ''}],'steps':0,'repairs':0,'usage':{},'observations':[],'draft':None,'result':{},'action_mode':bool(action_mode and self.role=='operator'),'session':session}
+                input={'confirmed_windows':scope,'time_options':[],'time_options_token':'','messages':previous+[{'role':'user','content':text or ''}],'steps':0,'repairs':0,'usage':{},'observations':[],'draft':None,'result':{},'action_mode':bool(action_mode and self.role=='operator'),'session':session,'identity':identity or {}}
             if hasattr(self.model,"deadline"):self.model.deadline=time.monotonic()+600
             out=self.graph.invoke(input,config)
             pauses=out.get('__interrupt__',())
@@ -213,5 +214,8 @@ class Agent:
             if pauses:safe['confirmation']=pauses[0].value
             if out.get('time_options') and not pauses:
                 safe['time_options']=out['time_options'];safe['time_options_token']=out['time_options_token']
-            (self.home/'runs').mkdir(exist_ok=True);(self.home/'runs'/(session+'-'+uuid.uuid4().hex[:8]+'.json')).write_text(json.dumps(safe,ensure_ascii=False,indent=2))
-            span.set_attribute('result.status',safe['status']);return safe
+            (self.home/'runs').mkdir(exist_ok=True);(self.home/'runs'/(session+'-'+uuid.uuid4().hex[:8]+'.json')).write_text(json.dumps(self.log_record(safe),ensure_ascii=False,indent=2))
+            span.set_attribute('result.status',safe['status']);return self.present(safe)
+    # W06 mount points: the run record before it is written, and the caller's view of the result.
+    def log_record(self,safe):return safe
+    def present(self,safe):return safe

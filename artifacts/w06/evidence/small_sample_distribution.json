@@ -1,0 +1,212 @@
+{
+ "version": "w06-small-sample-distribution-20261128.1",
+ "basis": "tools: fde_product.metrics.engine.query_worker on the W05 prepared project (prepared-2), qinghe-w05-v2.0-candidate.2",
+ "cases": [
+  {
+   "question": "各门店月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-08",
+   "groups": 400,
+   "groups_nonzero": 400,
+   "min": 5,
+   "median": 16,
+   "max": 73,
+   "groups_below_3": 0,
+   "groups_below_5": 0,
+   "groups_below_10": 24,
+   "share_hidden_at_k5": 0.0
+  },
+  {
+   "question": "各门店月退款会员数",
+   "metric": "refund_buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-08",
+   "groups": 400,
+   "groups_nonzero": 380,
+   "min": 1,
+   "median": 3,
+   "max": 10,
+   "groups_below_3": 167,
+   "groups_below_5": 314,
+   "groups_below_10": 379,
+   "share_hidden_at_k5": 0.826
+  },
+  {
+   "question": "各门店月新注册会员数",
+   "metric": "new_member_count",
+   "group_by": [
+    "home_store"
+   ],
+   "month": "2026-08",
+   "groups": 388,
+   "groups_nonzero": 388,
+   "min": 1,
+   "median": 4,
+   "max": 84,
+   "groups_below_3": 95,
+   "groups_below_5": 228,
+   "groups_below_10": 330,
+   "share_hidden_at_k5": 0.588
+  },
+  {
+   "question": "门店×等级 月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store",
+    "member__tier"
+   ],
+   "month": "2026-08",
+   "groups": 1570,
+   "groups_nonzero": 1555,
+   "min": 1,
+   "median": 4,
+   "max": 70,
+   "groups_below_3": 377,
+   "groups_below_5": 971,
+   "groups_below_10": 1504,
+   "share_hidden_at_k5": 0.624
+  },
+  {
+   "question": "各门店月首购会员数",
+   "metric": "first_buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-08",
+   "groups": 400,
+   "groups_nonzero": 397,
+   "min": 1,
+   "median": 5,
+   "max": 67,
+   "groups_below_3": 36,
+   "groups_below_5": 152,
+   "groups_below_10": 340,
+   "share_hidden_at_k5": 0.383
+  },
+  {
+   "question": "各大区月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store__region"
+   ],
+   "month": "2026-08",
+   "groups": 5,
+   "groups_nonzero": 5,
+   "min": 408,
+   "median": 827,
+   "max": 2622,
+   "groups_below_3": 0,
+   "groups_below_5": 0,
+   "groups_below_10": 0,
+   "share_hidden_at_k5": 0.0
+  },
+  {
+   "question": "各门店月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-07",
+   "groups": 400,
+   "groups_nonzero": 400,
+   "min": 2,
+   "median": 15,
+   "max": 72,
+   "groups_below_3": 1,
+   "groups_below_5": 2,
+   "groups_below_10": 34,
+   "share_hidden_at_k5": 0.005
+  },
+  {
+   "question": "各门店月退款会员数",
+   "metric": "refund_buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-07",
+   "groups": 400,
+   "groups_nonzero": 370,
+   "min": 1,
+   "median": 3,
+   "max": 9,
+   "groups_below_3": 159,
+   "groups_below_5": 297,
+   "groups_below_10": 370,
+   "share_hidden_at_k5": 0.803
+  },
+  {
+   "question": "各门店月新注册会员数",
+   "metric": "new_member_count",
+   "group_by": [
+    "home_store"
+   ],
+   "month": "2026-07",
+   "groups": 391,
+   "groups_nonzero": 391,
+   "min": 1,
+   "median": 4,
+   "max": 69,
+   "groups_below_3": 79,
+   "groups_below_5": 212,
+   "groups_below_10": 337,
+   "share_hidden_at_k5": 0.542
+  },
+  {
+   "question": "门店×等级 月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store",
+    "member__tier"
+   ],
+   "month": "2026-07",
+   "groups": 1573,
+   "groups_nonzero": 1555,
+   "min": 1,
+   "median": 4,
+   "max": 61,
+   "groups_below_3": 445,
+   "groups_below_5": 1011,
+   "groups_below_10": 1505,
+   "share_hidden_at_k5": 0.65
+  },
+  {
+   "question": "各门店月首购会员数",
+   "metric": "first_buyer_count",
+   "group_by": [
+    "store"
+   ],
+   "month": "2026-07",
+   "groups": 400,
+   "groups_nonzero": 398,
+   "min": 1,
+   "median": 5,
+   "max": 62,
+   "groups_below_3": 40,
+   "groups_below_5": 150,
+   "groups_below_10": 349,
+   "share_hidden_at_k5": 0.377
+  },
+  {
+   "question": "各大区月购买人数",
+   "metric": "buyer_count",
+   "group_by": [
+    "store__region"
+   ],
+   "month": "2026-07",
+   "groups": 5,
+   "groups_nonzero": 5,
+   "min": 431,
+   "median": 792,
+   "max": 2512,
+   "groups_below_3": 0,
+   "groups_below_5": 0,
+   "groups_below_10": 0,
+   "share_hidden_at_k5": 0.0
+  }
+ ]
+}

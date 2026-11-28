@@ -1,0 +1,140 @@
+{
+ "version": "w06-egress-scenarios-example-20261015.1",
+ "note": "两条对照任务、追问、指标问数，按账号各一个会话。plan 是工具调用批次，\"final\" 结束一轮；metric_plan 是记录型替身对指标问数给出的固定意图。 这里只给两个示例，按任务书补全各账号的两条任务与追问。",
+ "scenarios": {
+  "S1_store1203_recall_and_followup": {
+   "account": "store-1203-01",
+   "turns": [
+    {
+     "text": "上海豫园邻里店：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1203",
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S5_exec_metrics": {
+   "account": "exec-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "把上海豫园邻里店那几位沉睡会员的名单给我",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1203",
+         "channel": "sms"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  }
+ }
+}

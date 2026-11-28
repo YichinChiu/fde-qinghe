@@ -1,0 +1,385 @@
+{
+ "hq_sets_unchanged": true,
+ "scoped_results_are_subsets": true,
+ "basis": "W05 工程 w05-linkml-candidate-20261014.2 在同一准备目录 prepared-2 上对同一请求的 service-call 结果（work/regression/w05-*.out.json，复制到 evidence/regression/）；比较 member_ids、unknown_members、blocked_members、unresolved_sources 四个集合",
+ "cases": [
+  {
+   "case": "company_2000_90",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 135,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-east-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 76,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "region-north-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 23,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1203-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 0,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-9895-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 2,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1004-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 0,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  },
+  {
+   "case": "company_any",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 54,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-east-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 28,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "region-north-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 12,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1203-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-9895-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1004-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 0,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  },
+  {
+   "case": "company_sms",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 54,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-east-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 28,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "region-north-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 12,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1203-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-9895-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1004-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 0,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  },
+  {
+   "case": "company_tel",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 54,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-east-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 28,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "region-north-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 12,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1203-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-9895-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1004-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 0,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  },
+  {
+   "case": "store1203_sms",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 1,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-east-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-1203-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  },
+  {
+   "case": "store9895_any",
+   "hq_status": "ok",
+   "w05_status": "ok",
+   "hq_equal_w05": {
+    "member_ids": true,
+    "unknown_members": true,
+    "blocked_members": true,
+    "unresolved_sources": true
+   },
+   "sizes": {
+    "member_ids": 1,
+    "unknown_members": 0,
+    "blocked_members": 0,
+    "unresolved_sources": 0
+   },
+   "scoped": [
+    {
+     "account": "region-north-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    },
+    {
+     "account": "store-9895-01",
+     "status": "ok",
+     "equals_w05_filtered_by_scope": true,
+     "subset_of_w05": true,
+     "sizes": {
+      "member_ids": 1,
+      "unknown_members": 0,
+      "blocked_members": 0
+     }
+    }
+   ]
+  }
+ ]
+}

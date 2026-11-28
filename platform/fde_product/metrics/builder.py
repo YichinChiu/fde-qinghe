@@ -2,7 +2,7 @@
 import copy,json,re,hashlib,shutil
 from pathlib import Path
 import yaml
-from .common import read,dump,digest,call_json
+from .common import read,dump,digest,call_json,new_output,configured_model
 from .preflight import LibraryPreflightError
 ROOT=Path(__file__).resolve().parents[3]
 NAME=re.compile(r'^[a-z][a-z0-9_]*$')
@@ -36,7 +36,7 @@ def verify_library(folder):
  return {'metrics':len(names),'metric_ids':names,'customer':scope.get('customer')}
 
 def generate(config_path,out,selected=None,model=None):
- config_path=Path(config_path).resolve();cfg=read(config_path);base=config_path.parent
+ config_path=Path(config_path).resolve();cfg=read(config_path);base=config_path.parent;out=new_output(out)
  def path(key):return (base/cfg[key]).resolve()
  skill=path('skill').read_text()
  if not skill.strip() or 'UNIMPLEMENTED' in skill:raise ValueError('STUDENT_SKILL_REQUIRED')
@@ -55,7 +55,8 @@ def generate(config_path,out,selected=None,model=None):
  contract=read(ROOT/'contracts/w03/build_response.example.json')
  dimension_targets=read(ROOT/'templates/w03/dimension_targets.json')
  if not cfg.get('data'):raise ValueError('BUILD_DATA_REQUIRED_FOR_VALIDATION')
- out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
+ if model is None:model=configured_model(32768)
+ out.mkdir(parents=True,exist_ok=False)
  payload={'business_model_filename':'business_model.md','business_model':business,'materials':materials,'targets':targets,'access_tables':TABLES,'dimension_targets':dimension_targets,'native_format':'dbt semantic_models/measures; MetricFlow 0.213; DuckDB','contract':contract}
  dump(out/'input.json',payload)
  (out/'skill_used.md').write_text(skill)
@@ -116,7 +117,7 @@ def publish_candidate(response,scope,targets,data,out):
  dump(candidate/'candidate_only.json',{'status':'validated','published_to':published_name(out)})
 
 def merge(folders,out,data):
- out=Path(out);out.mkdir(parents=True,exist_ok=False);models={};metrics=[];catalog=[];provenance=[];scope=None;sqls={};grains={};targets=None;unresolved=[]
+ out=new_output(out);models={};metrics=[];catalog=[];provenance=[];scope=None;sqls={};grains={};targets=None;unresolved=[]
  for f in map(Path,folders):
   verify_library(f)
   p=read(f/'provenance.json')
@@ -139,7 +140,7 @@ def merge(folders,out,data):
   if targets is not None and targets!=current_targets:raise ValueError('BATCH_DIMENSION_TARGET_CONFLICT')
   targets=current_targets;unresolved.extend(read(f/'unresolved.json'))
  response={'semantic_models':list(models.values()),'metrics':metrics,'catalog':catalog,'model_sql':sqls,'grain_keys':grains,'unresolved':unresolved}
- dump(out/'response.json',response)
+ out.mkdir(parents=True,exist_ok=False);dump(out/'response.json',response)
  publish_candidate(response,scope,targets,data,out)
  dump(out/'provenance.json',{'batches':provenance})
  return verify_library(out)

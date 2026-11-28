@@ -1,0 +1,439 @@
+{
+ "case": {
+  "id": "east_detail_in_scope",
+  "account": "region-east-01",
+  "tool": "get_member",
+  "args": {
+   "member_id": "U0033eb9b8953207f1457027d",
+   "channel": "sms"
+  },
+  "target": "in_scope",
+  "expect": "allow"
+ },
+ "views": {
+  "model": {
+   "status": "ok",
+   "member_id": "U0033eb9b8953207f1457027d",
+   "attributes": {
+    "member_id": "U0033eb9b8953207f1457027d",
+    "display_name": "会员B49781",
+    "names": [
+     "会员B49781"
+    ],
+    "tier": null,
+    "conflicts": [
+     {
+      "field": "tier",
+      "values": [
+       "银卡",
+       "普通"
+      ],
+      "source_ids": {
+       "银卡": [
+        "CRM:QH10028787"
+       ],
+       "普通": [
+        "CRM:QH10057452"
+       ]
+      },
+      "resolution": "unresolved_no_representative_value"
+     }
+    ],
+    "source_ids": [
+     "CRM:QH10028787",
+     "CRM:QH10057452",
+     "POS:POS33249"
+    ],
+    "registered_stores": [
+     "3050"
+    ],
+    "sources": [
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "nm",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "lv",
+      "raw_value": "银卡",
+      "status": "present",
+      "value": "银卡"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "reg_shop",
+      "raw_value": "3050",
+      "status": "present",
+      "value": "3050"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "nm",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "lv",
+      "raw_value": "普通",
+      "status": "present",
+      "value": "普通"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "reg_shop",
+      "raw_value": "3050",
+      "status": "present",
+      "value": "3050"
+     },
+     {
+      "source_id": "POS:POS33249",
+      "source_file": "pos_member_export.csv",
+      "source_row": 16123,
+      "field": "name",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "POS:POS33249",
+      "source_file": "pos_member_export.csv",
+      "source_row": 16123,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     }
+    ],
+    "missing_fields": [],
+    "rule_version": "qinghe-w05-rules-20261008.1",
+    "identity_status": "verified"
+   },
+   "policy": {
+    "member_id": "U0033eb9b8953207f1457027d",
+    "status": "ok",
+    "channels": {
+     "telephone": "no_known_restriction",
+     "sms": "no_known_restriction"
+    },
+    "restriction_evidence": [],
+    "member_excluded": false,
+    "account_exclusions": [],
+    "all_source_accounts_excluded": false,
+    "confirmed_exclusions": [],
+    "pending_verifications": [],
+    "verification_coverage_complete": true,
+    "actual_contact_authorized": false,
+    "requested_channel": null,
+    "rule_version": "qinghe-w05-rules-20261008.1"
+   },
+   "last_effective_purchase": "2026-02-24",
+   "dormant_days": 189,
+   "dormancy_condition": {
+    "threshold_days": 60,
+    "operator": "gte",
+    "matches": true,
+    "scope": "recent_effective_purchase_only; full_cohort_requires_member_cohort"
+   },
+   "recommendation_allowed": true,
+   "recommendation_decision": {
+    "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+    "operator": "all",
+    "conditions": {
+     "identity_verified": true,
+     "member_not_excluded": true,
+     "some_source_account_not_excluded": true,
+     "no_pending_operational_verification": true,
+     "recent_purchase_coverage_complete": true,
+     "recent_effective_purchase_present": true,
+     "selected_channel_has_no_known_restriction": true
+    },
+    "result": true,
+    "context_only_fields": [
+     "tier"
+    ],
+    "actual_contact_authorized": false
+   },
+   "presentation_scope": "current_member_facts_v1",
+   "recommendation_context_purpose": "knowledge_applicability_only; tier does not decide recommendation_allowed",
+   "follow_up_owners": {
+    "source_identity_and_registration": "老周",
+    "contact_channel_scope": "小林"
+   },
+   "follow_up_requirements": [
+    {
+     "topic": "source_registration",
+     "owner": "老周",
+     "source_ids": [
+      "POS:POS33249"
+     ],
+     "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+    }
+   ],
+   "recommendation_context": {
+    "channel": "sms",
+    "identity": "verified",
+    "tier": null
+   },
+   "coverage_complete": true,
+   "reference_date": "2026-09-01",
+   "actual_contact_authorized": false,
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "region-east-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "f86da91b33089e4efafd1051bed522c67e0d9fd26cc4e9dc387f75d42d294b3e"
+  },
+  "log": {
+   "status": "ok",
+   "member_id": "U0033eb9b8953207f1457027d",
+   "attributes": {
+    "member_id": "U0033eb9b8953207f1457027d",
+    "display_name": "会员B49781",
+    "names": [
+     "会员B49781"
+    ],
+    "tier": null,
+    "conflicts": [
+     {
+      "field": "tier",
+      "values": [
+       "银卡",
+       "普通"
+      ],
+      "source_ids": {
+       "银卡": [
+        "CRM:QH10028787"
+       ],
+       "普通": [
+        "CRM:QH10057452"
+       ]
+      },
+      "resolution": "unresolved_no_representative_value"
+     }
+    ],
+    "source_ids": [
+     "CRM:QH10028787",
+     "CRM:QH10057452",
+     "POS:POS33249"
+    ],
+    "registered_stores": [
+     "3050"
+    ],
+    "sources": [
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "nm",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "lv",
+      "raw_value": "银卡",
+      "status": "present",
+      "value": "银卡"
+     },
+     {
+      "source_id": "CRM:QH10028787",
+      "source_file": "crm_member_export.csv",
+      "source_row": 28782,
+      "field": "reg_shop",
+      "raw_value": "3050",
+      "status": "present",
+      "value": "3050"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "nm",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "lv",
+      "raw_value": "普通",
+      "status": "present",
+      "value": "普通"
+     },
+     {
+      "source_id": "CRM:QH10057452",
+      "source_file": "crm_member_export.csv",
+      "source_row": 57443,
+      "field": "reg_shop",
+      "raw_value": "3050",
+      "status": "present",
+      "value": "3050"
+     },
+     {
+      "source_id": "POS:POS33249",
+      "source_file": "pos_member_export.csv",
+      "source_row": 16123,
+      "field": "name",
+      "status": "present",
+      "raw_value": "会员B49781",
+      "value": "会员B49781"
+     },
+     {
+      "source_id": "POS:POS33249",
+      "source_file": "pos_member_export.csv",
+      "source_row": 16123,
+      "field": "mobile",
+      "status": "present",
+      "value_withheld": "personal:drop"
+     }
+    ],
+    "missing_fields": [],
+    "rule_version": "qinghe-w05-rules-20261008.1",
+    "identity_status": "verified"
+   },
+   "policy": {
+    "member_id": "U0033eb9b8953207f1457027d",
+    "status": "ok",
+    "channels": {
+     "telephone": "no_known_restriction",
+     "sms": "no_known_restriction"
+    },
+    "restriction_evidence": [],
+    "member_excluded": false,
+    "account_exclusions": [],
+    "all_source_accounts_excluded": false,
+    "confirmed_exclusions": [],
+    "pending_verifications": [],
+    "verification_coverage_complete": true,
+    "actual_contact_authorized": false,
+    "requested_channel": null,
+    "rule_version": "qinghe-w05-rules-20261008.1"
+   },
+   "last_effective_purchase": "2026-02-24",
+   "dormant_days": 189,
+   "dormancy_condition": {
+    "threshold_days": 60,
+    "operator": "gte",
+    "matches": true,
+    "scope": "recent_effective_purchase_only; full_cohort_requires_member_cohort"
+   },
+   "recommendation_allowed": true,
+   "recommendation_decision": {
+    "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+    "operator": "all",
+    "conditions": {
+     "identity_verified": true,
+     "member_not_excluded": true,
+     "some_source_account_not_excluded": true,
+     "no_pending_operational_verification": true,
+     "recent_purchase_coverage_complete": true,
+     "recent_effective_purchase_present": true,
+     "selected_channel_has_no_known_restriction": true
+    },
+    "result": true,
+    "context_only_fields": [
+     "tier"
+    ],
+    "actual_contact_authorized": false
+   },
+   "presentation_scope": "current_member_facts_v1",
+   "recommendation_context_purpose": "knowledge_applicability_only; tier does not decide recommendation_allowed",
+   "follow_up_owners": {
+    "source_identity_and_registration": "老周",
+    "contact_channel_scope": "小林"
+   },
+   "follow_up_requirements": [
+    {
+     "topic": "source_registration",
+     "owner": "老周",
+     "source_ids": [
+      "POS:POS33249"
+     ],
+     "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+    }
+   ],
+   "recommendation_context": {
+    "channel": "sms",
+    "identity": "verified",
+    "tier": null
+   },
+   "coverage_complete": true,
+   "reference_date": "2026-09-01",
+   "actual_contact_authorized": false,
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "region-east-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "f86da91b33089e4efafd1051bed522c67e0d9fd26cc4e9dc387f75d42d294b3e"
+  }
+ }
+}

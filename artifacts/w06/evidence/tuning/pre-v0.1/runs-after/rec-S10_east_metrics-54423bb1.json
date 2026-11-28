@@ -1,0 +1,85 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "rec-S10_east_metrics",
+  "model_mode": "recording",
+  "model_name": "recording-test-double",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "记录型测试替身的固定回答。",
+    "evidence_ids": [
+      "930670b61375065858269e9375041fa16d2b73321c9bba221106cd8bdef8eb02"
+    ],
+    "recommendations": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+      },
+      "result": {
+        "status": "error",
+        "code": "MEMBER_GRAIN_DENIED",
+        "reason": "按会员分组或筛选的指标问数等同会员明细，当前角色只能看汇总，未返回结果。",
+        "allowed_scope": "按门店、大区、渠道、月份等维度的汇总；组内少于5人的显示「少于5人」。",
+        "question": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [
+            "member"
+          ],
+          "filters": [
+            {
+              "field": "store",
+              "op": "eq",
+              "value": "1203"
+            }
+          ]
+        },
+        "trace_id": "9beab398-8082-4ff6-ad86-8e16b77316c9",
+        "evidence_id": "930670b61375065858269e9375041fa16d2b73321c9bba221106cd8bdef8eb02"
+      },
+      "call_id": "call_15_0"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "trace_id": "a8f41b424bb9eca05d5dc0c98b3f6296",
+  "account_id": "region-east-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

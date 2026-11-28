@@ -15,6 +15,10 @@ class Presentation(unittest.TestCase):
   self.assertEqual(validate_final(r,obs),(False,'FACT_SUMMARY_SCOPE_MISMATCH'))
  def test_pending_blocked_can_coexist_with_no_candidates(self):
   obs=self.cohort();obs[0]['result'].update(unknown_members=['u'],blocked_members=['b'],status='partial');s=fact_summary(obs);self.assertIn('候选总集为空',s);self.assertIn('待核会员 1 名、阻断会员 1 名',s)
+ def test_account_scope_is_not_called_company(self):
+  obs=self.cohort();obs[0]['args'].pop('store_id');obs[0]['result']['store_scope']={'store_ids':['1203'],'mode':'account_scope'}
+  s=fact_summary(obs);self.assertIn('当前账号管辖范围（1 家门店）',s);self.assertNotIn('全公司范围',s)
+  obs[0]['result']['store_scope']={'store_ids':None,'mode':'company'};self.assertIn('全公司范围',fact_summary(obs))
  def test_empty_page_is_not_empty_total(self):
   obs=self.cohort();obs[0]['result']['page'].update(total=3,offset=4,complete=False);self.assertIn('不能把空页称为空名单',fact_summary(obs))
  def test_unknown_registration_is_range_not_per_store_queue(self):

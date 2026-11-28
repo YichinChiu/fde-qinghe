@@ -1,0 +1,156 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "8e3e1f5b-fa92-47e9-aeaf-9e00a0abc68e",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "blocked_member_ids": [],
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "查询本店 2026 年 8 月的购买人数和净销售额，不涉及会员圈选或触达建议。"
+    },
+    "unknown_member_ids": [],
+    "non_recommendations": [],
+    "summary": "这一轮的回答没有通过程序校验（PARTIAL_RESULT_CANNOT_COMPLETE），不能采用。请换个问法重新提问；问题还在的话，把校验码告诉维护人员。",
+    "status": "incomplete",
+    "evidence_ids": [
+      "88dffa0a32d251756f16204aed824b80180bf996254a85bbbc6d0a45d0cba7b8"
+    ],
+    "unresolved_source_ids": [],
+    "recommendations": [],
+    "member_ids": [],
+    "validation_passed": false,
+    "validation_code": "PARTIAL_RESULT_CANNOT_COMPLETE",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "model_claim": {
+      "blocked_member_ids": [],
+      "task_scope": {
+        "recommendations_requested": false,
+        "statement": "查询本店 2026 年 8 月的购买人数和净销售额，不涉及会员圈选或触达建议。"
+      },
+      "unknown_member_ids": [],
+      "non_recommendations": [],
+      "summary": "本店（门店 1203）2026 年 8 月（2026-08-01 至 2026-09-01）的净销售额为 1,534.54 元（153,454 分）；购买人数统计值为 11（注：当前结果状态为 partial，统计中包含身份未决来源的独立财务桶，购买人数不能直接验收为精确自然人数，金额指标正常保留）。",
+      "status": "completed",
+      "evidence_ids": [
+        "88dffa0a32d251756f16204aed824b80180bf996254a85bbbc6d0a45d0cba7b8"
+      ],
+      "unresolved_source_ids": [],
+      "recommendations": [],
+      "member_ids": []
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "本店 2026 年 8 月的购买人数和净销售额是多少？"
+      },
+      "result": {
+        "status": "partial",
+        "intent": {
+          "metrics": [
+            "buyer_count",
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": [
+            {
+              "field": "store",
+              "op": "eq",
+              "value": "1203"
+            }
+          ]
+        },
+        "sql": "SELECT\n  COUNT(DISTINCT buyer_count) AS buyer_count\n  , SUM(net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    store_id AS store\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS net_sales_cents\n    , CASE WHEN status = 'paid' AND paid_cents > refund_cents THEN member_id ELSE NULL END AS buyer_count\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_5\nWHERE store in ('1203')",
+        "columns": [
+          "buyer_count",
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            11,
+            153454
+          ]
+        ],
+        "seconds": 0.046,
+        "units": {
+          "buyer_count": "count",
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "reason": "当前统计含未决来源的独立财务桶，不能验收为精确自然人数或相关分母；金额和订单保留。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "本店 2026 年 8 月的购买人数和净销售额是多少？",
+        "trace_id": "336f99b6-82a2-4851-9914-8d83e8b6f36e",
+        "elapsed_seconds": 9.297,
+        "model_usage": {
+          "prompt_tokens": 27425,
+          "completion_tokens": 101,
+          "total_tokens": 27526
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "88dffa0a32d251756f16204aed824b80180bf996254a85bbbc6d0a45d0cba7b8",
+        "small_sample_notice": {
+          "k": 5,
+          "suppressed_rows": 0,
+          "rule": "非总部角色：组内人数少于 5 人的分组只显示「少于5人」；人数类指标按本行人数，其他指标按同一分组的购买人数判断。"
+        }
+      },
+      "call_id": "call_3945430625546616975"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 34353,
+    "completion_tokens": 410,
+    "total_tokens": 34763
+  },
+  "trace_id": "77a00e3e37094b9ae65f99a8bb44c256",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.2",
+    "policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "ref": "qinghe-member-boundary@0.2"
+  }
+}

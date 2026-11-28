@@ -1,0 +1,149 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "7b9fea16-c01b-4d32-8bca-22f389799484",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "completed",
+  "result": {
+    "unresolved_source_ids": [],
+    "non_recommendations": [],
+    "evidence_ids": [
+      "87358f6b149689f9534158ef4a8757803d6565c77825caa9396a4137e332b749"
+    ],
+    "blocked_member_ids": [],
+    "recommendations": [],
+    "member_ids": [],
+    "status": "completed",
+    "summary": "2026年8月（2026-08-01至2026-09-01，左闭右开）按订单成交门店所在大区统计的净销售额（单位：元 / 分）：华东 407,169.26 元（40,716,926 分）、华南 189,186.40 元（18,918,640 分）、华北 126,439.78 元（12,643,978 分）、西南 88,548.43 元（8,854,843 分）、华中 49,932.42 元（4,993,242 分）。口径说明：仅统计已支付（paid）订单的实付金额减退款金额，按原订单下单日期归属；已剔除财务隔离异常订单（252笔），未决来源保留独立财务桶计入经营指标，运营层面的员工或异常账户排除不扣减财务经营指标；小程序订单门店编号含义尚待IT核实，核实前不能当作门店归属或考核依据。",
+    "task_scope": {
+      "statement": "查询2026年8月各大区的净销售额指标，不涉及会员圈选或触达建议。",
+      "recommendations_requested": false
+    },
+    "unknown_member_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "2026 年 8 月各大区的净销售额"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [
+            "store__region"
+          ],
+          "filters": []
+        },
+        "sql": "SELECT\n  stores_source_src_10000.region AS store__region\n  , SUM(subq_3.__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    store_id AS store\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_3\nLEFT OUTER JOIN\n  \"data\".\"main\".\"stores\" stores_source_src_10000\nON\n  subq_3.store = stores_source_src_10000.store_id\nGROUP BY\n  stores_source_src_10000.region",
+        "columns": [
+          "store__region",
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            "华中",
+            4993242
+          ],
+          [
+            "华北",
+            12643978
+          ],
+          [
+            "华南",
+            18918640
+          ],
+          [
+            "华东",
+            40716926
+          ],
+          [
+            "西南",
+            8854843
+          ]
+        ],
+        "seconds": 0.062,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "在青禾 2026 年 8 月（统计时间范围：2026-08-01 至 2026-09-01，左闭右开）的订单数据中，按**订单成交门店所在大区**统计的净销售额如下：\n\n- **华东**：407,169.26 元\n- **华南**：189,186.40 元\n- **华北**：126,439.78 元\n- **西南**：88,548.43 元\n- **华中**：49,932.42 元\n\n**统计范围、口径与限制说明**：\n1. **指标口径**：净销售额仅统计已支付（paid）订单的实付金额减去退款金额，取消单不计入，时间按原订单下单日期归属。\n2. **数据范围**：涵盖青禾 CRM 与旧 POS 完整导出范围内的消费数据（已剔除隔离的异常财务订单）。未决来源单独保留财务桶计入经营指标；运营层面的员工或异常账户排除不扣减财务经营指标。\n3. **分组与业务限制**：本次按订单成交门店所在地区分组。需注意，小程序订单中的门店编号含义尚待 IT 核实，在核实前不能当作门店归属，不改变现有门店考核，也不代表门店执行已经改善。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "2026 年 8 月各大区的净销售额",
+        "trace_id": "bbbe8929-2ef0-43b5-bf19-63ecf0d01f31",
+        "elapsed_seconds": 24.578,
+        "model_usage": {
+          "prompt_tokens": 30513,
+          "completion_tokens": 427,
+          "total_tokens": 30940
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "87358f6b149689f9534158ef4a8757803d6565c77825caa9396a4137e332b749",
+        "small_sample_notice": {
+          "k": 5,
+          "suppressed_rows": 0,
+          "rule": "非总部角色：组内人数少于 5 人的分组只显示「少于5人」；人数类指标按本行人数，其他指标按同一分组的购买人数判断。"
+        }
+      },
+      "call_id": "call_7192748459769303317"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 37805,
+    "completion_tokens": 898,
+    "total_tokens": 38703
+  },
+  "trace_id": "71349ca64e2aaf6af513ad0a05e59748",
+  "account_id": "exec-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

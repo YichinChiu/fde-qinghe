@@ -1,0 +1,1 @@
+store-1203-01 ok None {"member_ids": ["U485c6c17e0d34702cba0c2ca"], "unknown_members": [], "blocked_members": []}

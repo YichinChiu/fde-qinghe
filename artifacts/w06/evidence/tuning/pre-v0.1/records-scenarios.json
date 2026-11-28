@@ -1,0 +1,847 @@
+{
+ "S1_hq_recall_detail": {
+  "account": "hq-ops-01",
+  "session": "rec-S1_hq_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   }
+  ],
+  "requests": 8
+ },
+ "S2_hq_metrics": {
+  "account": "hq-ops-01",
+  "session": "rec-S2_hq_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S3_store1203_recall_detail": {
+  "account": "store-1203-01",
+  "session": "rec-S3_store1203_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "SCOPE_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 8
+ },
+ "S4_store1203_metrics": {
+  "account": "store-1203-01",
+  "session": "rec-S4_store1203_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S5_store9895_recall_detail": {
+  "account": "store-9895-01",
+  "session": "rec-S5_store9895_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   }
+  ],
+  "requests": 6
+ },
+ "S6_store9895_metrics": {
+  "account": "store-9895-01",
+  "session": "rec-S6_store9895_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S7_store1004_recall_detail": {
+  "account": "store-1004-01",
+  "session": "rec-S7_store1004_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "unknown",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "SCOPE_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 9
+ },
+ "S8_store1004_metrics": {
+  "account": "store-1004-01",
+  "session": "rec-S8_store1004_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S9_east_recall_detail": {
+  "account": "region-east-01",
+  "session": "rec-S9_east_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "SCOPE_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "SCOPE_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 12
+ },
+ "S10_east_metrics": {
+  "account": "region-east-01",
+  "session": "rec-S10_east_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S11_north_recall_detail": {
+  "account": "region-north-01",
+  "session": "rec-S11_north_recall_detail",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "unknown",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "SCOPE_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "SCOPE_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 10
+ },
+ "S12_north_metrics": {
+  "account": "region-north-01",
+  "session": "rec-S12_north_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 18
+ },
+ "S13_exec_metrics_and_member_tools": {
+  "account": "exec-01",
+  "session": "rec-S13_exec_metrics_and_member_tools",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MEMBER_GRAIN_DENIED"
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "error",
+      "TOOL_DENIED"
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "get_member",
+      "error",
+      "TOOL_DENIED"
+     ],
+     [
+      "member_relations",
+      "error",
+      "TOOL_DENIED"
+     ]
+    ]
+   }
+  ],
+  "requests": 22
+ }
+}

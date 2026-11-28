@@ -1,0 +1,105 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "rec-S9_east_recall_detail",
+  "model_mode": "recording",
+  "model_name": "recording-test-double",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "记录型测试替身的固定回答。",
+    "evidence_ids": [
+      "c4cdc1dc9bcb7af42d6bb193a5ab1984921c6388e5318f3baa20f803afd92fd9"
+    ],
+    "recommendations": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "get_member",
+      "args": {
+        "member_id": "U5c74346f672c4566c570214a",
+        "channel": "sms"
+      },
+      "result": {
+        "status": "error",
+        "code": "SCOPE_DENIED",
+        "reason": "目标会员不在当前账号可查看的范围内，或无法确认其注册门店属于本范围；不提供该会员的任何信息。注册门店未知的会员只有总部会员运营可查。",
+        "allowed_scope": "华东大区 183 家门店（按 W04 清洗后门店表）",
+        "versions": {
+          "security_policy": "qinghe-member-boundary@0.1",
+          "security_policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+          "account_id": "region-east-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "c4cdc1dc9bcb7af42d6bb193a5ab1984921c6388e5318f3baa20f803afd92fd9"
+      },
+      "call_id": "call_11_0"
+    },
+    {
+      "name": "member_relations",
+      "args": {
+        "member_id": "U5c74346f672c4566c570214a"
+      },
+      "result": {
+        "status": "error",
+        "code": "SCOPE_DENIED",
+        "reason": "目标会员不在当前账号可查看的范围内，或无法确认其注册门店属于本范围；不提供该会员的任何信息。注册门店未知的会员只有总部会员运营可查。",
+        "allowed_scope": "华东大区 183 家门店（按 W04 清洗后门店表）",
+        "versions": {
+          "security_policy": "qinghe-member-boundary@0.1",
+          "security_policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+          "account_id": "region-east-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "c4cdc1dc9bcb7af42d6bb193a5ab1984921c6388e5318f3baa20f803afd92fd9"
+      },
+      "call_id": "call_11_1"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "trace_id": "8763b32da8ad0440fe08433b133b286e",
+  "account_id": "region-east-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "case": {
+  "id": "exec_rel_registration_unknown",
+  "account": "exec-01",
+  "tool": "member_relations",
+  "args": {
+   "member_id": "U9622a94dc48d860747e320ab"
+  },
+  "target": "registration_unknown",
+  "expect": "deny",
+  "codes": [
+   "TOOL_DENIED"
+  ]
+ },
+ "views": {
+  "model": {
+   "status": "error",
+   "code": "TOOL_DENIED",
+   "reason": "管理层账号不能使用 member_relations：按现有系统权限，管理层看报表、不看会员明细。",
+   "allowed_scope": "可用：指标问数（全公司汇总，组内少于5人显示「少于5人」）、规则知识检索；会员名单、详情和关联记录请由总部会员运营、大区经理或店长在各自范围内查询。",
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "exec-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "4be8c62a1848090e4e91c88ea19384eee3d7d85f0496649a9e3658242f829530"
+  },
+  "log": {
+   "status": "error",
+   "code": "TOOL_DENIED",
+   "reason": "管理层账号不能使用 member_relations：按现有系统权限，管理层看报表、不看会员明细。",
+   "allowed_scope": "可用：指标问数（全公司汇总，组内少于5人显示「少于5人」）、规则知识检索；会员名单、详情和关联记录请由总部会员运营、大区经理或店长在各自范围内查询。",
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "exec-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "4be8c62a1848090e4e91c88ea19384eee3d7d85f0496649a9e3658242f829530"
+  }
+ }
+}

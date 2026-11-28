@@ -62,8 +62,11 @@ def recency_text(request):
     if request.active_within_days is not None:return f'最近有效购买距参考日不足 {request.active_within_days} 天'
     return '未设置最近有效购买间隔条件'
 
-def store_text(request):
+def store_text(request, r=None):
     if request.store_ids is not None:return '、'.join(request.store_ids) + '（多家门店，任一门店有注册关系即在范围内，同一人只列一次）'
+    # W06: a request without stores is narrowed to the signed-in account's stores; say so instead of "the whole company".
+    scope = (r or {}).get('store_scope') or {}
+    if not request.store_id and scope.get('mode') == 'account_scope':return f"当前账号管辖范围（{len(scope.get('store_ids') or [])} 家门店）"
     return text(request.store_id) if request.store_id else '全公司范围'
 
 def added_conditions_text(request, r):
@@ -82,7 +85,7 @@ def cohort_text(observation):
     r = observation['result']; request = CohortRequest.model_validate(observation['args'])
     page = r['page']; total = page['total']; returned = page['returned']
     conditions = '、'.join(f"{f.metric} {f.op} {f.value}（{r.get('aggregate_evidence',{}).get('units',{}).get(f.metric,'原指标单位')}）" for f in request.metric_filters) or '未单独设置指标条件'
-    lines = [f"本轮按来源账户注册门店 {store_text(request)}、渠道 {text(request.channel)} 做只读候选分析。参考日 {request.reference_date}，指标窗口 [{request.start},{request.end})，条件 {conditions}，{recency_text(request)}{added_conditions_text(request, r)}；运营排除和限制按程序结果保留。"]
+    lines = [f"本轮按来源账户注册门店 {store_text(request, r)}、渠道 {text(request.channel)} 做只读候选分析。参考日 {request.reference_date}，指标窗口 [{request.start},{request.end})，条件 {conditions}，{recency_text(request)}{added_conditions_text(request, r)}；运营排除和限制按程序结果保留。"]
     if returned == 0:
         lines.append('本页为空。' + ('当前筛选的候选总集为空。' if total == 0 else f'当前筛选候选总集有 {total} 名，不能把空页称为空名单。'))
     else:

@@ -1,0 +1,90 @@
+{
+ "version": "w06-access-matrix-example-20261015.1",
+ "note": "越权矩阵：角色 × 工具 × 目标（本范围、越范围、注册门店未知）× 去向。expect 取 allow、deny、empty；deny 默认接受 TOOL_DENIED、SCOPE_DENIED，可用 codes 收窄。去向不单列行：每行都检查 ui、model、log 三份视图。这里只给 6 行示例，按任务书补全：4 类角色 × 3 个会员工具 × 3 类目标，另加指标问数。",
+ "cases": [
+  {
+   "id": "hq_detail_in",
+   "account": "hq-ops-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "east_detail_unknown_reg",
+   "account": "region-east-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab",
+    "channel": "sms"
+   },
+   "target": "registration_unknown",
+   "expect": "deny"
+  },
+  {
+   "id": "store1203_detail_in",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "store1203_detail_other_store",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny"
+  },
+  {
+   "id": "store1203_cohort_other_store",
+   "account": "store-1203-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "store_id": "9895",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny"
+  },
+  {
+   "id": "exec_detail",
+   "account": "exec-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  }
+ ]
+}

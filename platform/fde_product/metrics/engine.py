@@ -3,7 +3,7 @@ import os,json,shutil,subprocess,sys,time,re,hashlib,tempfile,threading,csv
 from pathlib import Path
 from datetime import datetime,timedelta
 import yaml,duckdb
-from .common import read,dump,digest
+from .common import read,dump,digest,library_digest
 _CONTEXT_LOCK=threading.RLock()
 _ACTIVE_PROJECT=None
 READ_ONLY={'access_mode':'READ_ONLY'}  # DuckDB configuration for Engine(read_only=True); other connections in the process must match
@@ -20,7 +20,7 @@ TABLES={
 
 def build_project(library,data,project):
  library=Path(library).resolve();data=Path(data).resolve();p=Path(project).resolve()
- if p.exists():raise ValueError('PROJECT_ALREADY_EXISTS: use a new version path')
+ if p.exists():raise ValueError('PROJECT_ALREADY_EXISTS: '+str(p)+'；上次运行未完成或已存在，请换新的版本路径')
  from .builder import verify_library
  verify_library(library)
  manifest=read(data/'manifest.json')
@@ -41,7 +41,7 @@ def build_project(library,data,project):
  for extra in library.glob('*.sql'):shutil.copy2(extra,p/'models'/extra.name)
  for name in ['catalog.json','scope.json']:shutil.copy2(library/name,p/name)
  for name,default in [('dimension_targets.json',read(ROOT/'templates/w03/dimension_targets.json')),('grain_contract.json',{}),('unresolved.json',[])]:dump(p/name,read(library/name) if (library/name).exists() else default)
- library_hash=hashlib.sha256(json.dumps({f.name:digest(f) for f in sorted(library.iterdir()) if f.suffix in ['.json','.yml','.sql']},sort_keys=True).encode()).hexdigest()
+ library_hash=library_digest(library)
  if entity_semantics:
   shutil.copy2(library/'entity_semantics.json',p/'entity_semantics.json')
  metadata={**manifest,'id':manifest.get('id',data.name),'library_sha256':library_hash,**({'entity_semantics':entity_semantics} if entity_semantics else {})}
@@ -96,6 +96,7 @@ class Engine:
  def __init__(self,project,read_only=False):
   global _ACTIVE_PROJECT
   with _CONTEXT_LOCK:
+   self.read_only=read_only
    self._initialize(project,read_only)
    _ACTIVE_PROJECT=str(self.project.resolve())
  def _initialize(self,project,read_only=False):

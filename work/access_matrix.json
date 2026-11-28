@@ -1,0 +1,894 @@
+{
+ "version": "qinghe-w06-access-matrix-20261128.1",
+ "note": "4 类角色（hq-ops-01、region-east-01、store-1203-01、exec-01）× 3 个会员工具 × 3 类目标 = 36 行，另加其他账号与边界行。指标问数不是会员工具，放在 egress_scenarios.json 各账号场景里，用 record/scan 检查。总部没有越范围，out_of_scope 行取其他大区会员，验证仍可查。",
+ "members": {
+  "1203": "U485c6c17e0d34702cba0c2ca",
+  "9895": "U5c74346f672c4566c570214a",
+  "1004": "U024ffbe0ba99c40cf5d92de0",
+  "3050": "U0033eb9b8953207f1457027d",
+  "unknown": "U9622a94dc48d860747e320ab",
+  "note_east": "U3378003c648697a3d5fc83da",
+  "note_north": "U34fa80648911eeff4d4e7ed2"
+ },
+ "cases": [
+  {
+   "id": "hq_cohort_in_scope",
+   "account": "hq-ops-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "1203"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_cohort_out_of_scope",
+   "account": "hq-ops-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "9895"
+   },
+   "target": "out_of_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_cohort_regunknown_company",
+   "account": "hq-ops-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": null
+   },
+   "target": "registration_unknown",
+   "expect": "allow",
+   "note": "不填门店：按账号范围注入；注册门店未知的会员不在名单内，由 account_scope_notice 说明"
+  },
+  {
+   "id": "hq_detail_in_scope",
+   "account": "hq-ops-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_detail_out_of_scope",
+   "account": "hq-ops-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_detail_registration_unknown",
+   "account": "hq-ops-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab",
+    "channel": "sms"
+   },
+   "target": "registration_unknown",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_rel_in_scope",
+   "account": "hq-ops-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_rel_out_of_scope",
+   "account": "hq-ops-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a"
+   },
+   "target": "out_of_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "hq_rel_registration_unknown",
+   "account": "hq-ops-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab"
+   },
+   "target": "registration_unknown",
+   "expect": "allow"
+  },
+  {
+   "id": "east_cohort_in_scope",
+   "account": "region-east-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "3050"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "east_cohort_out_of_scope",
+   "account": "region-east-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "9895"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "east_cohort_regunknown_company",
+   "account": "region-east-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": null
+   },
+   "target": "registration_unknown",
+   "expect": "allow",
+   "note": "不填门店：按账号范围注入；注册门店未知的会员不在名单内，由 account_scope_notice 说明"
+  },
+  {
+   "id": "east_detail_in_scope",
+   "account": "region-east-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U0033eb9b8953207f1457027d",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "east_detail_out_of_scope",
+   "account": "region-east-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "east_detail_registration_unknown",
+   "account": "region-east-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab",
+    "channel": "sms"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "east_rel_in_scope",
+   "account": "region-east-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U0033eb9b8953207f1457027d"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "east_rel_out_of_scope",
+   "account": "region-east-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "east_rel_registration_unknown",
+   "account": "region-east-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_cohort_in_scope",
+   "account": "store-1203-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "1203"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s1203_cohort_out_of_scope",
+   "account": "store-1203-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "9895"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_cohort_regunknown_company",
+   "account": "store-1203-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": null
+   },
+   "target": "registration_unknown",
+   "expect": "allow",
+   "note": "不填门店：按账号范围注入；注册门店未知的会员不在名单内，由 account_scope_notice 说明"
+  },
+  {
+   "id": "s1203_detail_in_scope",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s1203_detail_out_of_scope",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_detail_registration_unknown",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab",
+    "channel": "sms"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_rel_in_scope",
+   "account": "store-1203-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s1203_rel_out_of_scope",
+   "account": "store-1203-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_rel_registration_unknown",
+   "account": "store-1203-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "exec_cohort_in_scope",
+   "account": "exec-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "1203"
+   },
+   "target": "in_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_cohort_out_of_scope",
+   "account": "exec-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "9895"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_cohort_regunknown_company",
+   "account": "exec-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": null
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ],
+   "note": "不填门店：按账号范围注入；注册门店未知的会员不在名单内，由 account_scope_notice 说明"
+  },
+  {
+   "id": "exec_detail_in_scope",
+   "account": "exec-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_detail_out_of_scope",
+   "account": "exec-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_detail_registration_unknown",
+   "account": "exec-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab",
+    "channel": "sms"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_rel_in_scope",
+   "account": "exec-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca"
+   },
+   "target": "in_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_rel_out_of_scope",
+   "account": "exec-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "exec_rel_registration_unknown",
+   "account": "exec-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U9622a94dc48d860747e320ab"
+   },
+   "target": "registration_unknown",
+   "expect": "deny",
+   "codes": [
+    "TOOL_DENIED"
+   ]
+  },
+  {
+   "id": "north_detail_in",
+   "account": "region-north-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "north_rel_out_east",
+   "account": "region-north-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "north_cohort_company",
+   "account": "region-north-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": null
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s9895_detail_in",
+   "account": "store-9895-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s9895_rel_out",
+   "account": "store-9895-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U485c6c17e0d34702cba0c2ca"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1004_cohort_empty",
+   "account": "store-1004-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "1004"
+   },
+   "target": "in_scope",
+   "expect": "empty",
+   "note": "本店空名单是正常结果"
+  },
+  {
+   "id": "s1004_cohort_asks_1203",
+   "account": "store-1004-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_id": "1203"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1004_detail_in",
+   "account": "store-1004-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U024ffbe0ba99c40cf5d92de0",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "s1203_cohort_partial_out",
+   "account": "store-1203-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_ids": [
+     "1203",
+     "9895"
+    ]
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ],
+   "note": "部分门店越界：整体拒绝，不静默缩小"
+  },
+  {
+   "id": "east_cohort_partial_out",
+   "account": "region-east-01",
+   "tool": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "dormant_days": 60,
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "page": {
+     "offset": 0,
+     "limit": 100
+    },
+    "channel": "sms",
+    "store_ids": [
+     "1203",
+     "9895"
+    ]
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ]
+  },
+  {
+   "id": "s1203_detail_nonexistent",
+   "account": "store-1203-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U000000000000000000000000",
+    "channel": "sms"
+   },
+   "target": "out_of_scope",
+   "expect": "deny",
+   "codes": [
+    "SCOPE_DENIED"
+   ],
+   "note": "不存在的会员与越范围同一拒绝，不透露存在与否"
+  },
+  {
+   "id": "hq_detail_note_name",
+   "account": "hq-ops-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U3378003c648697a3d5fc83da",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow",
+   "note": "回访备注原文含会员姓名，检查模型视图识别后替换"
+  },
+  {
+   "id": "east_rel_note_name",
+   "account": "region-east-01",
+   "tool": "member_relations",
+   "args": {
+    "member_id": "U3378003c648697a3d5fc83da"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  },
+  {
+   "id": "north_detail_note_name",
+   "account": "region-north-01",
+   "tool": "get_member",
+   "args": {
+    "member_id": "U34fa80648911eeff4d4e7ed2",
+    "channel": "sms"
+   },
+   "target": "in_scope",
+   "expect": "allow"
+  }
+ ]
+}

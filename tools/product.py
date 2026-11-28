@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'platform'))
 from fde_product.business import import_sample
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('command',choices=['init','mock','run','serve','start']);p.add_argument('--home',default=str(ROOT/'.runtime/product'));p.add_argument('--port',type=int);p.add_argument('--text');p.add_argument('--session');p.add_argument('--actions',action='store_true');p.add_argument('--confirm-hash');p.add_argument('--reject',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('command',choices=['init','mock','run','serve','start']);p.add_argument('--home',default=str(ROOT/'.runtime/product'));p.add_argument('--port',type=int);p.add_argument('--text');p.add_argument('--session');p.add_argument('--actions',action='store_true');p.add_argument('--confirm-hash');p.add_argument('--reject',action='store_true');p.add_argument('--account',help='W06: account id from customer/w06/accounts.json')
     args=p.parse_args();home=Path(args.home);mock=None;mock_thread=None
     if args.command=='init':print(json.dumps(import_sample(ROOT/'sample_data',home/'sample.sqlite')));return
     if args.command=='mock':
@@ -37,7 +37,8 @@ def main():
             serve(agent,args.port if args.port is not None else 8765,args.actions)
         else:
             resume={'approved':not args.reject,'draft_hash':args.confirm_hash} if args.confirm_hash else None
-            print(json.dumps(agent.run(args.text,args.session,args.actions,resume),ensure_ascii=False,indent=2))
+            identity={'identity':args.account} if hasattr(agent,'accounts_public') else {}
+            print(json.dumps(agent.run(args.text,args.session,args.actions,resume,**identity),ensure_ascii=False,indent=2))
     except ModelError as e:raise SystemExit(e.code)
     except ActionError as e:raise SystemExit(e.code)
     finally:

@@ -12,6 +12,10 @@ ERROR_MESSAGES = {
     'FORBIDDEN': '当前身份不能执行此操作。',
     'SESSION_CONTEXT_LIMIT': '这个任务的对话已较长，请新建任务继续。',
     'SESSION_INTERRUPTED': '上一轮在完成前中断，这个任务无法继续。请新建任务。',
+    'IDENTITY_REQUIRED': '请先选择测试账号登录，再提问。',
+    'ACCOUNT_UNKNOWN': '这个账号不在客户账号表中。',
+    'SESSION_IDENTITY_MISMATCH': '这个会话属于另一个账号，不能继续。请新建任务。',
+    'SESSION_OWNER_UNKNOWN': '这个会话建立时没有登录账号，不能继续。请新建任务。',
 }
 
 def error_message(code):

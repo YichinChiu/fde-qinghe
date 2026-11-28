@@ -1,0 +1,185 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "rec-S2_hq_metrics",
+  "model_mode": "recording",
+  "model_name": "recording-test-double",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "记录型测试替身的固定回答。",
+    "evidence_ids": [
+      "f8f693b6070bf7cfd043e11953862179acba5e3062cea117cde6ccfee6065888"
+    ],
+    "recommendations": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [
+            "member"
+          ],
+          "filters": [
+            {
+              "field": "store",
+              "op": "eq",
+              "value": "1203"
+            }
+          ]
+        },
+        "sql": "SELECT\n  member\n  , SUM(net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , store_id AS store\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_4\nWHERE store in ('1203')\nGROUP BY\n  member",
+        "columns": [
+          "member",
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            "Uab75a6209a013f0200901567",
+            19435
+          ],
+          [
+            "Ua85ad9cdaf7190301a4259a0",
+            13706
+          ],
+          [
+            "U4a85f72776dfea16080b6b91",
+            7954
+          ],
+          [
+            "Uedd1f7f1b7f306a0836ad962",
+            15210
+          ],
+          [
+            "U90e3eead135d7ad0a6626d91",
+            0
+          ],
+          [
+            "U8adf46a731a41b30ae407f6c",
+            0
+          ],
+          [
+            "Ubdfb952f409102526f2c7d82",
+            7804
+          ],
+          [
+            "Uc2b4722802921ceda12c6834",
+            13485
+          ],
+          [
+            "U410d7c707c14a2d94b6e2574",
+            14244
+          ],
+          [
+            "Ucf64fc851124624db49a077a",
+            8458
+          ],
+          [
+            "Uec5cad20e709ed7334cbcfaf",
+            31412
+          ],
+          [
+            "U40d553859ffdb99f6e6cb134",
+            0
+          ],
+          [
+            "U28fafdecb2bed1bad419f252",
+            0
+          ],
+          [
+            "Uc08a23cd841f7dfde9c00d17",
+            0
+          ],
+          [
+            "U0051d9c4ac667fffd07de125",
+            6368
+          ],
+          [
+            "Uf6daffb428e1c50517b06a43",
+            15378
+          ]
+        ],
+        "seconds": 0.062,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "记录型测试替身不生成解读。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+        "trace_id": "ba69a135-3523-4f41-b3bd-b115dfc43844",
+        "elapsed_seconds": 4.875,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "f8f693b6070bf7cfd043e11953862179acba5e3062cea117cde6ccfee6065888"
+      },
+      "call_id": "call_15_0"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "trace_id": "90bf1ad8d54c560eba510a914a83cf5c",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

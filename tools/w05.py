@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'platform'))
 def read(p):return json.loads(Path(p).read_text())
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['export','prepare','bind','resolve','map-records','query','recent','workbook','knowledge-build','knowledge-query','service-call','_query-worker'])
-    p.add_argument('--input',required=True);p.add_argument('--output',required=True);p.add_argument('--project');p.add_argument('--index');p.add_argument('--binding');a=p.parse_args();out=Path(a.output)
+    p.add_argument('--input',required=True);p.add_argument('--output',required=True);p.add_argument('--project');p.add_argument('--index');p.add_argument('--binding');p.add_argument('--account',help='W06: signed-in account for service-call');p.add_argument('--view',choices=['ui','model'],default='ui',help='W06: which destination view service-call prints');a=p.parse_args();out=Path(a.output)
     if out.exists():raise ValueError('NEW_OUTPUT_REQUIRED')
     if a.command=='export':
         from fde_product.w05.submission import export
@@ -27,8 +27,10 @@ def main():
     else:
         request=read(a.input)
         if a.command=='service-call':
-            from fde_product.w05.runtime import MemberService
-            result=MemberService(a.binding).call(request['name'],request['args'])
+            # W06: the direct entry needs an account like the Agent does, and prints that account's view.
+            from fde_product.w06.runtime import SecureMemberService
+            service=SecureMemberService(a.binding);result,identity=service.call_as(a.account,request['name'],request['args'])
+            if identity:result=service.view(identity,request['name'],request['args'],result,a.view)
         elif a.command=='resolve':
             from fde_product.w05.identity import resolve
             result=resolve(**request)

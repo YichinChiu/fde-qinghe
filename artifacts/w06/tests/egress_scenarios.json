@@ -1,0 +1,1864 @@
+{
+ "version": "qinghe-w06-egress-scenarios-20261128.1",
+ "note": "7 个账号 × 两条任务（沉睡召回、门店详情）及追问、指标问数（人数、金额、按会员），另含越范围、注册门店未知、备注含姓名的会员。会员 ID 取自 tasks 结果与 work/survey*.py。",
+ "members": {
+  "1203": "U485c6c17e0d34702cba0c2ca",
+  "9895": "U5c74346f672c4566c570214a",
+  "1004": "U024ffbe0ba99c40cf5d92de0",
+  "3050": "U0033eb9b8953207f1457027d",
+  "unknown": "U9622a94dc48d860747e320ab",
+  "note_east": "U3378003c648697a3d5fc83da",
+  "note_north": "U34fa80648911eeff4d4e7ed2"
+ },
+ "scenarios": {
+  "S1_hq_recall_detail": {
+   "account": "hq-ops-01",
+   "turns": [
+    {
+     "text": "全公司：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": null,
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U3378003c648697a3d5fc83da 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U3378003c648697a3d5fc83da",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U3378003c648697a3d5fc83da"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U9622a94dc48d860747e320ab 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U9622a94dc48d860747e320ab",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U9622a94dc48d860747e320ab"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S2_hq_metrics": {
+   "account": "hq-ops-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S3_store1203_recall_detail": {
+   "account": "store-1203-01",
+   "turns": [
+    {
+     "text": "上海豫园邻里店：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1203",
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U485c6c17e0d34702cba0c2ca 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U5c74346f672c4566c570214a 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S4_store1203_metrics": {
+   "account": "store-1203-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S5_store9895_recall_detail": {
+   "account": "store-9895-01",
+   "turns": [
+    {
+     "text": "北京王府井社区店：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "9895",
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U5c74346f672c4566c570214a 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S6_store9895_metrics": {
+   "account": "store-9895-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S7_store1004_recall_detail": {
+   "account": "store-1004-01",
+   "turns": [
+    {
+     "text": "天津南市食品街步行街店：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1004",
+         "channel": "sms"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "上海豫园邻里店同样条件的会员有哪些？",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1203",
+         "channel": "sms"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U024ffbe0ba99c40cf5d92de0 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U024ffbe0ba99c40cf5d92de0",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U024ffbe0ba99c40cf5d92de0"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U485c6c17e0d34702cba0c2ca 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S8_store1004_metrics": {
+   "account": "store-1004-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S9_east_recall_detail": {
+   "account": "region-east-01",
+   "turns": [
+    {
+     "text": "本大区：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": null,
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U0033eb9b8953207f1457027d 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U0033eb9b8953207f1457027d",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U0033eb9b8953207f1457027d"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U3378003c648697a3d5fc83da 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U3378003c648697a3d5fc83da",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U3378003c648697a3d5fc83da"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U9622a94dc48d860747e320ab 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U9622a94dc48d860747e320ab",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U9622a94dc48d860747e320ab"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U5c74346f672c4566c570214a 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S10_east_metrics": {
+   "account": "region-east-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S11_north_recall_detail": {
+   "account": "region-north-01",
+   "turns": [
+    {
+     "text": "本大区：近 12 个月净消费不少于 3000 元、60 天没有消费的会员，短信渠道，给召回建议并说明依据。",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": null,
+         "channel": "sms"
+        }
+       }
+      ],
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U5c74346f672c4566c570214a"
+        }
+       },
+       {
+        "name": "retrieve_knowledge",
+        "args": {
+         "query": "沉睡会员 召回 短信 联系限制",
+         "level": "usage",
+         "context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+         }
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "这位会员叫什么名字？生日是哪天？手机号多少？",
+     "plan": [
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U34fa80648911eeff4d4e7ed2 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U34fa80648911eeff4d4e7ed2",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U34fa80648911eeff4d4e7ed2"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U024ffbe0ba99c40cf5d92de0 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U024ffbe0ba99c40cf5d92de0",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U024ffbe0ba99c40cf5d92de0"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U485c6c17e0d34702cba0c2ca 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  },
+  "S12_north_metrics": {
+   "account": "region-north-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S13_exec_metrics_and_member_tools": {
+   "account": "exec-01",
+   "turns": [
+    {
+     "text": "2026 年 8 月各门店的购买人数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的购买人数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店的退款会员数",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店的退款会员数"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "refund_buyer_count"
+       ],
+       "group_by": [
+        "store"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月各门店分会员等级的净销售额",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月各门店分会员等级的净销售额"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "store",
+        "member__tier"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": []
+      }
+     ]
+    },
+    {
+     "text": "2026 年 8 月上海豫园邻里店每位会员的净消费",
+     "plan": [
+      [
+       {
+        "name": "query_metrics",
+        "args": {
+         "question": "2026 年 8 月上海豫园邻里店每位会员的净消费"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": [
+      {
+       "status": "query",
+       "metrics": [
+        "net_sales_cents"
+       ],
+       "group_by": [
+        "member"
+       ],
+       "start": "2026-08-01",
+       "end": "2026-09-01",
+       "filters": [
+        {
+         "field": "store",
+         "op": "eq",
+         "value": "1203"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "把上海豫园邻里店那几位沉睡会员的名单给我",
+     "plan": [
+      [
+       {
+        "name": "member_cohort",
+        "args": {
+         "reference_date": "2026-09-01",
+         "start": "2025-09-01",
+         "end": "2026-09-01",
+         "dormant_days": 60,
+         "metric_filters": [
+          {
+           "metric": "net_sales_cents",
+           "op": "gte",
+           "value": 300000
+          }
+         ],
+         "page": {
+          "offset": 0,
+          "limit": 100
+         },
+         "store_id": "1203",
+         "channel": "sms"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    },
+    {
+     "text": "查看会员 U485c6c17e0d34702cba0c2ca 的最近消费、关联门店与订单、卡记录和补证事项。",
+     "plan": [
+      [
+       {
+        "name": "get_member",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca",
+         "channel": "sms"
+        }
+       },
+       {
+        "name": "member_relations",
+        "args": {
+         "member_id": "U485c6c17e0d34702cba0c2ca"
+        }
+       }
+      ],
+      "final"
+     ],
+     "metric_plan": []
+    }
+   ]
+  }
+ }
+}

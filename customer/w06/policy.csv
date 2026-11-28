@@ -1,0 +1,33 @@
+# 角色 × 对象 × 去向 × 效果。依据：客户材料 03《现有系统权限说明》、04《账号与角色清单》；设计见 docs/w06/data_security_plan.md 第四节。
+# 一、工具（去向 call）。query_metrics 不经 before_query，限制在 after_result / before_model（小样本抑制、会员粒度拒绝）。
+p, hq_member_ops, tool:*, call, allow
+p, scoped_member_role, tool:member_cohort, call, allow
+p, scoped_member_role, tool:get_member, call, allow
+p, scoped_member_role, tool:member_relations, call, allow
+p, scoped_member_role, tool:retrieve_knowledge, call, allow
+p, executive, tool:retrieve_knowledge, call, allow
+# 管理层看报表，不看会员明细：member_cohort、get_member、member_relations 没有 allow，一律 TOOL_DENIED。
+# 二、界面字段（去向 ui）。总部全部可见；大区、店长不宽于现有 CRM 门店端：姓名与脱敏手机，加联系限制原文（不联系所需）。
+p, hq_member_ops, field:*, ui, allow
+p, scoped_member_role, field:internal_id/*, ui, allow
+p, scoped_member_role, field:transaction/*, ui, allow
+p, scoped_member_role, field:aggregate/*, ui, allow
+p, scoped_member_role, field:program/*, ui, allow
+p, scoped_member_role, field:personal/display_name, ui, allow
+p, scoped_member_role, field:personal/names, ui, allow
+p, scoped_member_role, field:personal/nm, ui, allow
+p, scoped_member_role, field:personal/name, ui, allow
+p, scoped_member_role, field:personal/masked_mobiles, ui, allow
+p, scoped_member_role, field:personal/masked_mobile, ui, allow
+p, scoped_member_role, field:personal/mobile, ui, allow
+p, scoped_member_role, field:free_text/quote, ui, allow
+p, scoped_member_role, field:free_text/summary, ui, allow
+p, scoped_member_role, field:internal_id/card_no, ui, deny
+p, scoped_member_role, field:internal_id/card_id, ui, deny
+p, scoped_member_role, field:transaction/pay_amt, ui, deny
+p, scoped_member_role, field:transaction/purchase_amount, ui, deny
+p, executive, field:aggregate/*, ui, allow
+p, executive, field:program/*, ui, allow
+# 三、角色归组
+g, region_manager, scoped_member_role
+g, store_manager, scoped_member_role

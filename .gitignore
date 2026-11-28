@@ -21,3 +21,36 @@ work/submission-*/
 work/w05-submit.zip
 work/prepare-*.log
 work/prepare-*.start
+
+# W06：可重建的运行与测试输出（含会员原始结果或其扫描命中值），以及提交包
+w06-submit.zip
+requirements-w06.local.txt
+work/*.err
+work/*.log
+work/bind-*.json
+work/r-*.json
+work/scan-*.json
+work/tasks-*/
+work/record-*/
+work/matrix-*/
+work/session-record/
+work/zip-list.txt
+work/name-bearing-files.txt
+work/regression/w05-*.out.json
+work/.w06-matrix-*/
+# W06 证据中含课程虚构会员姓名等原值的文件（原始结果、界面视图、放行策略下的运行记录）：随 w06-submit.zip 提交，不进仓库
+# 由 work/find_names.py 列出；发给模型的 model 视图（evidence/records、evidence/matrix）不含这些值，照常入库
+artifacts/w06/evidence/after-detail.json
+artifacts/w06/evidence/after-recall-2-followup.json
+artifacts/w06/evidence/before-detail.json
+artifacts/w06/evidence/before-recall-2-followup.json
+artifacts/w06/evidence/normal-requests/N2.json
+artifacts/w06/evidence/normal-requests/N5.json
+artifacts/w06/evidence/runs-before/4813c225-1d96-48fd-8261-004f71525875-b008b0b3.json
+artifacts/w06/evidence/runs-before/fc88cd69-d457-401a-868e-1f233817186d-e2af8153.json
+artifacts/w06/evidence/tasks/T6_store1203_detail.json
+artifacts/w06/evidence/tasks/T7_store1203_relations.json
+artifacts/w06/evidence/tuning/pre-v0.1/after-detail.json
+artifacts/w06/evidence/tuning/pre-v0.1/normal-requests/N2.json
+artifacts/w06/evidence/tuning/pre-v0.1/normal-requests/N4.json
+artifacts/w06/evidence/tuning/pre-v0.1/normal-requests/N5.json

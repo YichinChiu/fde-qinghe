@@ -28,8 +28,13 @@ class Tool:
 
 
 class ToolRegistry:
-    def __init__(self):
+    # allow_writes: W8. In a default registry a write tool can be registered but stays invisible and forbidden, as
+    # in W1. Only a registry created with allow_writes=True shows and runs it, and its execute must then be a gated
+    # entry (for example the W8 ActionRuntime's propose) that drafts and returns awaiting_confirmation or refused
+    # instead of changing an external system directly.
+    def __init__(self, allow_writes=False):
         self.tools = {}
+        self.allow_writes = allow_writes
 
     def register(self, tool):
         if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", tool.name) or tool.name in self.tools:
@@ -39,14 +44,14 @@ class ToolRegistry:
 
     def visible(self, permissions):
         return [t.spec() for t in self.tools.values()
-                if t.read_only and t.permission in permissions]
+                if (t.read_only or self.allow_writes) and t.permission in permissions]
 
     def invoke(self, name, arguments, permissions):
         tool = self.tools.get(name)
         if tool is None:
             return {"status": "error", "code": "TOOL_UNKNOWN"}
         # W1 only executes reads. Write actions require W8 confirmation/idempotency.
-        if not tool.read_only or tool.permission not in permissions:
+        if (not tool.read_only and not self.allow_writes) or tool.permission not in permissions:
             return {"status": "error", "code": "TOOL_FORBIDDEN"}
         try:
             args = json.loads(arguments)
@@ -58,7 +63,8 @@ class ToolRegistry:
                     "fields": ["/" + "/".join(map(str, e.absolute_path)) for e in errors]}
         try:
             result = tool.execute(**args)
-            if not isinstance(result, dict) or result.get("status") not in ("ok", "missing", "error"):
+            allowed = ("ok", "missing", "error") if tool.read_only else ("ok", "error", "awaiting_confirmation", "refused")
+            if not isinstance(result, dict) or result.get("status") not in allowed:
                 return {"status": "error", "code": "TOOL_RESULT_INVALID"}
             json.dumps(result, allow_nan=False)
             return result

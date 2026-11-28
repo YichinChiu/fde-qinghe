@@ -1,0 +1,371 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "437c9f08-2e02-484c-808d-755c5a011df8",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "recommendations": [],
+    "member_ids": [],
+    "unknown_member_ids": [],
+    "blocked_member_ids": [],
+    "summary": "已查询 2026 年 8 月（2026-08-01 至 2026-08-31）华北区域各门店的退款会员数（refund_buyer_count），共返回 59 家门店。其中具体数值门店为：D626（8）、2382（7）、4803（7）、1004（6）、4442（6）、4545（6）、7043（6）、A369（6）、3006（5）、6955（5）、8037（5）、1010（0）、9895（0）；另有 46 家门店因小样本保护规则（k=5，组内人数少于 5 人）显示为“少于5人”。注意：当前结果状态为 partial，由于统计中包含 12,007 个身份未决来源的独立财务桶，且有 252 笔订单处于财务隔离状态，该人数指标不能验收为精确自然人数（precise_person_total_acceptance=pending）。",
+    "non_recommendations": [],
+    "evidence_ids": [
+      "278626ea2ba0fe75bd9177b572ac69149a75d13fc5806c6f0668d559aea8a733"
+    ],
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "查询 2026 年 8 月华北各门店的退款会员数，不涉及会员圈选或营销建议。"
+    },
+    "status": "incomplete",
+    "unresolved_source_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "2026 年 8 月华北各门店的退款会员数。"
+      },
+      "result": {
+        "status": "partial",
+        "intent": {
+          "metrics": [
+            "refund_buyer_count"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [
+            "store"
+          ],
+          "filters": [
+            {
+              "field": "store__region",
+              "op": "eq",
+              "value": "华北"
+            }
+          ]
+        },
+        "sql": "SELECT\n  store\n  , COUNT(DISTINCT refund_buyer_count) AS refund_buyer_count\nFROM (\n  SELECT\n    subq_3.store AS store\n    , stores_source_src_10000.region AS store__region\n    , subq_3.__refund_buyer_count AS refund_buyer_count\n  FROM (\n    SELECT\n      store_id AS store\n      , CASE WHEN status = 'paid' AND refund_cents > 0 THEN member_id ELSE NULL END AS __refund_buyer_count\n    FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n    WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n  ) subq_3\n  LEFT OUTER JOIN\n    \"data\".\"main\".\"stores\" stores_source_src_10000\n  ON\n    subq_3.store = stores_source_src_10000.store_id\n) subq_7\nWHERE store__region in ('华北')\nGROUP BY\n  store",
+        "columns": [
+          "store",
+          "refund_buyer_count"
+        ],
+        "rows": [
+          [
+            "2588",
+            "少于5人"
+          ],
+          [
+            "8125",
+            "少于5人"
+          ],
+          [
+            "4454",
+            "少于5人"
+          ],
+          [
+            "9788",
+            "少于5人"
+          ],
+          [
+            "8285",
+            "少于5人"
+          ],
+          [
+            "1806",
+            "少于5人"
+          ],
+          [
+            "2707",
+            "少于5人"
+          ],
+          [
+            "8037",
+            5
+          ],
+          [
+            "D877",
+            "少于5人"
+          ],
+          [
+            "9284",
+            "少于5人"
+          ],
+          [
+            "5190",
+            "少于5人"
+          ],
+          [
+            "7575",
+            "少于5人"
+          ],
+          [
+            "D588",
+            "少于5人"
+          ],
+          [
+            "8311",
+            "少于5人"
+          ],
+          [
+            "3860",
+            "少于5人"
+          ],
+          [
+            "5752",
+            "少于5人"
+          ],
+          [
+            "7043",
+            6
+          ],
+          [
+            "J946",
+            "少于5人"
+          ],
+          [
+            "6355",
+            "少于5人"
+          ],
+          [
+            "1004",
+            6
+          ],
+          [
+            "4442",
+            6
+          ],
+          [
+            "2655",
+            "少于5人"
+          ],
+          [
+            "D626",
+            8
+          ],
+          [
+            "1689",
+            "少于5人"
+          ],
+          [
+            "F052",
+            "少于5人"
+          ],
+          [
+            "7358",
+            "少于5人"
+          ],
+          [
+            "7159",
+            "少于5人"
+          ],
+          [
+            "8019",
+            "少于5人"
+          ],
+          [
+            "6955",
+            5
+          ],
+          [
+            "7584",
+            "少于5人"
+          ],
+          [
+            "6587",
+            "少于5人"
+          ],
+          [
+            "1639",
+            "少于5人"
+          ],
+          [
+            "5374",
+            "少于5人"
+          ],
+          [
+            "6147",
+            "少于5人"
+          ],
+          [
+            "2382",
+            7
+          ],
+          [
+            "5470",
+            "少于5人"
+          ],
+          [
+            "6410",
+            "少于5人"
+          ],
+          [
+            "6802",
+            "少于5人"
+          ],
+          [
+            "6350",
+            "少于5人"
+          ],
+          [
+            "3940",
+            "少于5人"
+          ],
+          [
+            "1938",
+            "少于5人"
+          ],
+          [
+            "2003",
+            "少于5人"
+          ],
+          [
+            "2354",
+            "少于5人"
+          ],
+          [
+            "4004",
+            "少于5人"
+          ],
+          [
+            "4803",
+            7
+          ],
+          [
+            "1010",
+            0
+          ],
+          [
+            "J445",
+            "少于5人"
+          ],
+          [
+            "9939",
+            "少于5人"
+          ],
+          [
+            "8568",
+            "少于5人"
+          ],
+          [
+            "5185",
+            "少于5人"
+          ],
+          [
+            "7843",
+            "少于5人"
+          ],
+          [
+            "A369",
+            6
+          ],
+          [
+            "7515",
+            "少于5人"
+          ],
+          [
+            "L924",
+            "少于5人"
+          ],
+          [
+            "9895",
+            0
+          ],
+          [
+            "1125",
+            "少于5人"
+          ],
+          [
+            "4545",
+            6
+          ],
+          [
+            "3006",
+            5
+          ],
+          [
+            "G943",
+            "少于5人"
+          ]
+        ],
+        "seconds": 0.063,
+        "units": {
+          "refund_buyer_count": "count"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "reason": "当前统计含未决来源的独立财务桶，不能验收为精确自然人数或相关分母；金额和订单保留。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "2026 年 8 月华北各门店的退款会员数。",
+        "trace_id": "aee1756a-3897-4da8-8b95-49e5cc6701b4",
+        "elapsed_seconds": 11.016,
+        "model_usage": {
+          "prompt_tokens": 27342,
+          "completion_tokens": 88,
+          "total_tokens": 27430
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "278626ea2ba0fe75bd9177b572ac69149a75d13fc5806c6f0668d559aea8a733",
+        "small_sample_notice": {
+          "k": 5,
+          "suppressed_rows": 46,
+          "rule": "非总部角色：组内人数少于 5 人的分组只显示「少于5人」；人数类指标按本行人数，其他指标按同一分组的购买人数判断。"
+        }
+      },
+      "call_id": "call_8683566366800286433"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 35008,
+    "completion_tokens": 541,
+    "total_tokens": 35549
+  },
+  "trace_id": "ec2eb08110ac327c7450e4aa124693c9",
+  "account_id": "region-north-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

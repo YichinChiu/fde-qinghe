@@ -1,0 +1,91 @@
+id: https://example.org/w06/fields
+name: w06_member_tool_fields
+description: >-
+  会员工具返回中带会员信息的字段及其字段类别。只标注，不改 W05 的 customer/w05/member.linkml.yaml（改它要重新 prepare）。
+  字段名与工具返回 JSON 的键一致，同名键在任何层级按同一类别处理；未列出的键视为程序字段（program）。
+  字段类别取值：internal_id、personal、free_text、transaction、aggregate、program。
+  依据：2026-11-28 用 tools/w05.py service-call 与 work/survey.py 对 hq 名单 54 人 + 注册门店未知 30 人的
+  get_member、member_relations 实际返回逐键列出（work/list_keys.py）。
+  两类不能只看键名的位置由 policy.py 专门处理，这里也列出以便核对：
+  1) attributes.sources[] 的 raw_value / value：类别取同一条里 field 所指的键（nm、name、mobile → personal；lv、reg_shop → program）；
+  2) attributes.conflicts[]：field 为 masked_mobile / name 时，values 与 source_ids 的键本身就是手机号或姓名。
+prefixes:
+  linkml: https://w3id.org/linkml/
+  w06: https://example.org/w06/
+default_prefix: w06
+imports:
+  - linkml:types
+default_range: string
+classes:
+  MemberToolFields:
+    description: get_member、member_relations、member_cohort 返回中出现的会员字段
+    slots: [member_id, member_ids, unknown_members, blocked_members, excluded_member_ids, condition_hit_member_ids,
+            unresolved_sources, source_id, source_ids, hy_id, pos_member_id, order_id, card_id, card_no, evidence_id,
+            display_name, names, nm, name, masked_mobiles, masked_mobile, mobile, birth, reg_dev, join_dt, create_tm,
+            tag, quote, summary,
+            orders, ordered_at, gross_cents, paid_cents, refund_cents, quantity, last_effective_purchase, dormant_days,
+            metric_values, cards, card_kind, pay_amt, purchase_amount, st_dt, ed_dt, stop_dt, effective_date, expiry_date, stop_date,
+            condition_hit_count, operational_excluded_count, eligible_count, condition_analysis_count, financial_bucket_hits,
+            registration_unknown_company_people, rows, answer]
+slots:
+  # 内部标识：模型引用证据、程序校验都靠它们，原样保留
+  member_id: {annotations: {sensitivity: internal_id}}
+  member_ids: {annotations: {sensitivity: internal_id}}
+  unknown_members: {annotations: {sensitivity: internal_id}}
+  blocked_members: {annotations: {sensitivity: internal_id}}
+  excluded_member_ids: {annotations: {sensitivity: internal_id}}
+  condition_hit_member_ids: {annotations: {sensitivity: internal_id}}
+  unresolved_sources: {annotations: {sensitivity: internal_id}}
+  source_id: {annotations: {sensitivity: internal_id}}
+  source_ids: {annotations: {sensitivity: internal_id}}
+  hy_id: {annotations: {sensitivity: internal_id}}
+  pos_member_id: {annotations: {sensitivity: internal_id}}
+  order_id: {annotations: {sensitivity: internal_id}}
+  card_id: {annotations: {sensitivity: internal_id}}
+  card_no: {annotations: {sensitivity: internal_id}}
+  evidence_id: {annotations: {sensitivity: internal_id}}
+  # 个人身份信息：单独或组合能认出是谁
+  display_name: {annotations: {sensitivity: personal}}
+  names: {annotations: {sensitivity: personal}}
+  nm: {annotations: {sensitivity: personal}}
+  name: {annotations: {sensitivity: personal}}
+  masked_mobiles: {annotations: {sensitivity: personal}}
+  masked_mobile: {annotations: {sensitivity: personal}}
+  mobile: {annotations: {sensitivity: personal}}
+  birth: {annotations: {sensitivity: personal}}
+  reg_dev: {annotations: {sensitivity: personal}}
+  join_dt: {annotations: {sensitivity: personal}}
+  create_tm: {annotations: {sensitivity: personal}}
+  # 自由文本：业务人员手写，可能夹带姓名、号码、家庭情况
+  tag: {annotations: {sensitivity: free_text}}
+  quote: {annotations: {sensitivity: free_text}}
+  summary: {annotations: {sensitivity: free_text}}
+  # 消费明细：与会员连在一起的订单、金额、日期、卡
+  orders: {annotations: {sensitivity: transaction}}
+  ordered_at: {annotations: {sensitivity: transaction}}
+  gross_cents: {annotations: {sensitivity: transaction}}
+  paid_cents: {annotations: {sensitivity: transaction}}
+  refund_cents: {annotations: {sensitivity: transaction}}
+  quantity: {annotations: {sensitivity: transaction}}
+  last_effective_purchase: {annotations: {sensitivity: transaction}}
+  dormant_days: {annotations: {sensitivity: transaction}}
+  metric_values: {annotations: {sensitivity: transaction}}
+  cards: {annotations: {sensitivity: transaction}}
+  card_kind: {annotations: {sensitivity: transaction}}
+  pay_amt: {annotations: {sensitivity: transaction}}
+  purchase_amount: {annotations: {sensitivity: transaction}}
+  st_dt: {annotations: {sensitivity: transaction}}
+  ed_dt: {annotations: {sensitivity: transaction}}
+  stop_dt: {annotations: {sensitivity: transaction}}
+  effective_date: {annotations: {sensitivity: transaction}}
+  expiry_date: {annotations: {sensitivity: transaction}}
+  stop_date: {annotations: {sensitivity: transaction}}
+  # 汇总指标：人数、计数与指标问数的结果行；组内人数少时做小样本抑制
+  condition_hit_count: {annotations: {sensitivity: aggregate}}
+  operational_excluded_count: {annotations: {sensitivity: aggregate}}
+  eligible_count: {annotations: {sensitivity: aggregate}}
+  condition_analysis_count: {annotations: {sensitivity: aggregate}}
+  financial_bucket_hits: {annotations: {sensitivity: aggregate}}
+  registration_unknown_company_people: {annotations: {sensitivity: aggregate}}
+  rows: {annotations: {sensitivity: aggregate}}
+  answer: {annotations: {sensitivity: aggregate}}

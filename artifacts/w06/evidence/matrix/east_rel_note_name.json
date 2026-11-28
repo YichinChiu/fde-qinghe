@@ -1,0 +1,262 @@
+{
+ "case": {
+  "id": "east_rel_note_name",
+  "account": "region-east-01",
+  "tool": "member_relations",
+  "args": {
+   "member_id": "U3378003c648697a3d5fc83da"
+  },
+  "target": "in_scope",
+  "expect": "allow"
+ },
+ "views": {
+  "model": {
+   "status": "ok",
+   "member_id": "U3378003c648697a3d5fc83da",
+   "accounts": [
+    {
+     "source_id": "CRM:QH10033906",
+     "system": "CRM",
+     "source_file": "crm_member_export.csv",
+     "source_row": 33898,
+     "registered_store": "7086",
+     "raw": {
+      "hy_id": "QH10033906",
+      "nm": "会员BA94FA",
+      "lv": "银卡",
+      "stat": "1",
+      "src_ch": "小程序",
+      "reg_shop": "7086",
+      "tag": "勿发短信-本人要求"
+     }
+    },
+    {
+     "source_id": "CRM:QH10043163",
+     "system": "CRM",
+     "source_file": "crm_member_export.csv",
+     "source_row": 43154,
+     "registered_store": "7086",
+     "raw": {
+      "hy_id": "QH10043163",
+      "nm": "会员BA94FA",
+      "lv": "普通",
+      "stat": "0",
+      "src_ch": "系统导入",
+      "reg_shop": "7086",
+      "tag": ""
+     }
+    },
+    {
+     "source_id": "POS:POS36767",
+     "system": "POS",
+     "source_file": "pos_member_export.csv",
+     "source_row": 17811,
+     "registered_store": null,
+     "raw": {
+      "pos_member_id": "POS36767",
+      "name": "会员BA94FA"
+     }
+    }
+   ],
+   "registered_stores": [
+    "7086"
+   ],
+   "orders": [
+    {
+     "order_id": "CRM:O20250618000002",
+     "member_id": "U3378003c648697a3d5fc83da",
+     "store_id": "7086",
+     "ordered_at": "2025-06-18",
+     "status": "paid",
+     "gross_cents": 13215,
+     "paid_cents": 9893,
+     "refund_cents": 3698,
+     "quantity": 4,
+     "channel": "小程序",
+     "provenance": {
+      "order_id": "CRM:O20250618000002",
+      "member_id": "U3378003c648697a3d5fc83da",
+      "source_id": "CRM:QH10033906",
+      "source_file": "crm_order_export.csv",
+      "source_row": "56595"
+     }
+    },
+    {
+     "order_id": "CRM:O20260113000071",
+     "member_id": "U3378003c648697a3d5fc83da",
+     "store_id": "8998",
+     "ordered_at": "2026-01-13",
+     "status": "paid",
+     "gross_cents": 19712,
+     "paid_cents": 14755,
+     "refund_cents": 0,
+     "quantity": 5,
+     "channel": "小程序",
+     "provenance": {
+      "order_id": "CRM:O20260113000071",
+      "member_id": "U3378003c648697a3d5fc83da",
+      "source_id": "CRM:QH10033906",
+      "source_file": "crm_order_export.csv",
+      "source_row": "104406"
+     }
+    }
+   ],
+   "cards": [],
+   "card_scope": "原始卡记录含财务隔离项；不表示这些卡进入原 W04 指标。",
+   "coverage": [
+    "2024-09-01",
+    "2026-09-01"
+   ],
+   "page": {
+    "total": 2,
+    "returned": 2,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true
+   },
+   "orders_scope_notice": {
+    "account_scope": "华东大区 183 家门店（按 W04 清洗后门店表）",
+    "other_store_orders_hidden": 1,
+    "message": "按现有系统权限，只展示本账号管辖门店的订单；该会员在其他门店的订单明细不展示。召回资格按全公司口径判断（跨店消费计入），本账号只看到是否满足条件，看不到含跨店消费的金额和日期（老周 MSG-06841、MSG-06843）。"
+   },
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "region-east-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "fa5793b4d2b92e6e1d2408ceab1977d0109e02c481a7e9a06a35c5eea4280076"
+  },
+  "log": {
+   "status": "ok",
+   "member_id": "U3378003c648697a3d5fc83da",
+   "accounts": [
+    {
+     "source_id": "CRM:QH10033906",
+     "system": "CRM",
+     "source_file": "crm_member_export.csv",
+     "source_row": 33898,
+     "registered_store": "7086",
+     "raw": {
+      "hy_id": "QH10033906",
+      "nm": "会员BA94FA",
+      "lv": "银卡",
+      "stat": "1",
+      "src_ch": "小程序",
+      "reg_shop": "7086",
+      "tag": "勿发短信-本人要求"
+     }
+    },
+    {
+     "source_id": "CRM:QH10043163",
+     "system": "CRM",
+     "source_file": "crm_member_export.csv",
+     "source_row": 43154,
+     "registered_store": "7086",
+     "raw": {
+      "hy_id": "QH10043163",
+      "nm": "会员BA94FA",
+      "lv": "普通",
+      "stat": "0",
+      "src_ch": "系统导入",
+      "reg_shop": "7086",
+      "tag": ""
+     }
+    },
+    {
+     "source_id": "POS:POS36767",
+     "system": "POS",
+     "source_file": "pos_member_export.csv",
+     "source_row": 17811,
+     "registered_store": null,
+     "raw": {
+      "pos_member_id": "POS36767",
+      "name": "会员BA94FA"
+     }
+    }
+   ],
+   "registered_stores": [
+    "7086"
+   ],
+   "orders": [
+    {
+     "order_id": "CRM:O20250618000002",
+     "member_id": "U3378003c648697a3d5fc83da",
+     "store_id": "7086",
+     "ordered_at": "2025-06-18",
+     "status": "paid",
+     "gross_cents": 13215,
+     "paid_cents": 9893,
+     "refund_cents": 3698,
+     "quantity": 4,
+     "channel": "小程序",
+     "provenance": {
+      "order_id": "CRM:O20250618000002",
+      "member_id": "U3378003c648697a3d5fc83da",
+      "source_id": "CRM:QH10033906",
+      "source_file": "crm_order_export.csv",
+      "source_row": "56595"
+     }
+    },
+    {
+     "order_id": "CRM:O20260113000071",
+     "member_id": "U3378003c648697a3d5fc83da",
+     "store_id": "8998",
+     "ordered_at": "2026-01-13",
+     "status": "paid",
+     "gross_cents": 19712,
+     "paid_cents": 14755,
+     "refund_cents": 0,
+     "quantity": 5,
+     "channel": "小程序",
+     "provenance": {
+      "order_id": "CRM:O20260113000071",
+      "member_id": "U3378003c648697a3d5fc83da",
+      "source_id": "CRM:QH10033906",
+      "source_file": "crm_order_export.csv",
+      "source_row": "104406"
+     }
+    }
+   ],
+   "cards": [],
+   "card_scope": "原始卡记录含财务隔离项；不表示这些卡进入原 W04 指标。",
+   "coverage": [
+    "2024-09-01",
+    "2026-09-01"
+   ],
+   "page": {
+    "total": 2,
+    "returned": 2,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true
+   },
+   "orders_scope_notice": {
+    "account_scope": "华东大区 183 家门店（按 W04 清洗后门店表）",
+    "other_store_orders_hidden": 1,
+    "message": "按现有系统权限，只展示本账号管辖门店的订单；该会员在其他门店的订单明细不展示。召回资格按全公司口径判断（跨店消费计入），本账号只看到是否满足条件，看不到含跨店消费的金额和日期（老周 MSG-06841、MSG-06843）。"
+   },
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "region-east-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "fa5793b4d2b92e6e1d2408ceab1977d0109e02c481a7e9a06a35c5eea4280076"
+  }
+ }
+}

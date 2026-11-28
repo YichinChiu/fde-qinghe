@@ -1,0 +1,116 @@
+# 青禾会员数据边界策略。产品读取 policy_id、version；policy.py 读取其余各项并按此执行。
+policy_id: qinghe-member-boundary
+version: "0.2"
+approved_by:            # 老周确认前不预填
+  name: 待确认
+  role: 待确认（老周，IT 负责人兼个人信息保护负责人）
+  record: 待确认
+  date: 待确认
+
+roles:                  # 依据：客户材料 03《现有系统权限说明》、04《账号与角色清单》
+  hq_member_ops:
+    name: 总部会员运营
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]
+    member_scope: company            # 全公司，含注册门店未知的旧 POS 会员
+    ui_fields: all                   # 与现有系统「可查全公司的会员」一致
+    names_restored_in_ui: true
+  region_manager:
+    name: 大区经理
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]
+    member_scope: region             # 本大区门店（产品从 W04 清洗后门店表读取）
+    ui_fields: 与店长相同（现有系统大区可见字段清单老周不掌握，MSG-06843，按较窄的做）：姓名、脱敏手机、等级、注册门店、联系限制原文、本大区订单、卡种与有效期
+    names_restored_in_ui: true
+  store_manager:
+    name: 门店店长
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge, query_metrics]
+    member_scope: store              # 本店注册会员
+    ui_fields: 与现有 CRM 门店端一致：姓名、脱敏手机；另给联系限制原文（不联系所需，比现有系统多出的一项，待老周审）、本店订单、卡种与有效期
+    names_restored_in_ui: true
+  executive:
+    name: 管理层
+    tools: [retrieve_knowledge, query_metrics]   # 看报表，不看会员明细：三个会员级工具一律 TOOL_DENIED
+    member_scope: none
+    ui_fields: none
+    names_restored_in_ui: false
+  query_metrics_scope: company       # 课程默认：各角色可问全公司汇总；非总部角色做小样本抑制（待老周确认）
+
+row_scope:              # 在 customer/w06/service.py 的查询层执行
+  out_of_scope: >-
+    圈选：请求的门店有任何一家超出账号范围即整体拒绝 SCOPE_DENIED，并说明允许的范围，不静默缩小；不填门店时按账号范围注入。
+    详情与关系：目标会员的注册门店与账号门店无交集时 SCOPE_DENIED，不说明会员是否存在；会员不存在时非总部账号返回同一拒绝。
+    请求的门店不存在时返回 STORE_NOT_FOUND，不当作越权。
+  registration_unknown: >-
+    注册门店未知的会员只有总部会员运营能看详情与关系；其他角色调用详情、关系返回 SCOPE_DENIED。
+    其他角色的圈选结果附 account_scope_notice：说明本账号范围不含这些会员，以及本次条件下这类会员有多少（少于 k 人显示「少于 k 人」），
+    转总部核查；空名单不代表没有人。
+  other_store_orders: >-
+    不给（老周 2026-11-28 访谈 MSG-06841、MSG-06843 确认的现有权限）：店长看不到本店会员在其他门店的订单明细、金额、最近消费，
+    也看不到包含跨店消费的近一年总额；大区经理看不到本大区以外门店的订单和消费。关系结果只给范围内门店的订单，隐去笔数写在 orders_scope_notice。
+    召回资格仍按全公司近 12 个月净消费判断（跨店消费计入，老周同条确认）：圈选结果里含范围外消费的金额、最近有效购买日期，
+    以及详情里发生在范围外门店的最近有效购买，换成「是否满足条件」的说明，不给数值（cross_scope_figures）。
+  cards: >-
+    卡记录没有门店字段（材料：输入与工程说明第三节；老周 MSG-06845 未核过、不掌握卡与门店对应）。会员在本账号范围内时，
+    非总部角色界面只给卡种、有效期和财务状态，卡号、购卡金额不显示；模型视图保留卡号作为证据标识。
+    店长、大区经理在现有系统能看卡的哪些字段，老周不掌握（MSG-06845），按较窄的做，待按现有系统权限清单核实。
+
+field_treatment:        # 每个字段类别 × 去向：keep 保留、drop 删除、code 换稳定代号、redact 识别后替换
+  internal_id: {ui: keep, model: keep, log: keep}
+  personal: {ui: keep, model: drop, log: drop}       # ui 的 keep 再按 policy.csv 的 field:personal/* 规则按角色裁剪
+  free_text: {ui: keep, model: redact, log: redact}  # ui 同样按 policy.csv 按角色裁剪
+  transaction: {ui: keep, model: keep, log: keep}    # 行范围（跨店订单）在查询层处理
+  aggregate: {ui: keep, model: keep, log: keep}      # 非总部角色另做小样本抑制
+  program: {ui: keep, model: keep, log: keep}
+field_overrides:        # 同一类别里个别字段的去向不同
+  display_name: {model: code, log: code}
+  names: {model: code, log: code}
+  nm: {model: code, log: code}
+  name: {model: code, log: code}
+free_text_rules:
+  recognizers: [KNOWN_MEMBER, CN_MOBILE, CN_MOBILE_MASKED, CN_ID_CARD]   # 来源账户编号 QH/POS 原样保留
+  replacements: {KNOWN_MEMBER: 稳定代号, CN_MOBILE: "[手机号]", CN_MOBILE_MASKED: "[手机号]", CN_ID_CARD: "[证件号]"}
+  tag_segments_to_model: >-
+    tag 按「, ， ; ； 、 /」切段，只把联系限制段（含 勿/不再联系/电话/短信/打不通/没接/下班后）和服务段（以「服务-」开头）发给模型；
+    家庭与画像类标签（母婴-*、学生、宠物、价格敏感、高价值等）不发给模型，也不写入运行记录。
+
+pseudonym:
+  method: HMAC-SHA256(密钥, member_id) 取前 6 位十六进制大写，代号形如「会员7F3A21」
+  key_storage: 部署目录 home 下的 w06-pseudonym.key（首次使用时随机生成 32 字节，不进提交、不进提示词；属于客户环境本地文件）
+  same_scope: 同一 home（同一部署）内同一会员代号相同，跨会话、跨工具返回都稳定；换密钥即全部换代号
+  names_in_text: 自由文本里出现的该会员已知姓名换成同一代号；本会话已知、但归属不清的姓名换成「[姓名]」
+  restore: >-
+    只在展示层回填：restore_for_ui 按进程内代号表把最终结果里的代号换回姓名，只对 policy.csv 允许在界面看姓名的角色；
+    不写回对话状态，检查点、运行记录和后续发给模型的历史里一直是代号。
+
+small_sample:
+  k: 5
+  roles: [region_manager, store_manager, executive]   # 总部会员运营不抑制
+  dimensions: 指标问数的任何分组或筛选结果；门店（store、home_store 及其名称）、日、会员等级等细分最常触发
+  metrics: >-
+    人数类（buyer_count、refund_buyer_count、new_member_count、first_buyer_count、monthly_*buyer_count）按本行数值判断；
+    金额、订单数、比率等其他指标按同一分组、同一时间和筛选下的 buyer_count 判断组内人数；取不到组内人数时整行抑制。
+  display: 组内人数少于 k 时，该行所有指标值显示「少于5人」；回答文字 answer 换成程序说明，解释请求里也是抑制后的结果
+  member_grain: 按会员分组（group_by member）或按会员筛选的指标问数等同会员明细，非总部角色返回 MEMBER_GRAIN_DENIED，不给结果
+  evidence: artifacts/w06/evidence/small_sample_distribution.json
+
+egress:
+  checks: >-
+    before_model 对发往模型服务的每个请求（Agent 与指标问数两类）逐条消息再扫一次：本会话已知姓名 → 代号或「[姓名]」，
+    手机号、脱敏手机号 → 「[手机号]」，身份证号 →「[证件号]」；指标问数请求另做小样本抑制。
+    不改工具定义和结构约束里的固定摘要（它们由已处理的 model 视图生成）。
+  on_hit: 替换后照常发送，并在 home 下 w06-egress-alerts.jsonl 追加一行（时间、账号、会话、请求类别、命中类别与次数，不记原文），用于发现上游视图漏处理
+  metrics_account_note: >-
+    0.2 起（调优一轮，2026-11-28）：指标问数的理解请求在系统提示末尾加当前账号说明（「本店」「本大区」对应的门店编号或大区与筛选写法）；
+    只帮助理解问题，不改变指标问数按全公司可问、非总部角色小样本抑制的规则。根因与回归见 security_test_report.json 的 false_refusals。
+  model_view_is_single_source: 发给模型的消息、对话状态中的工具结果、最终结果结构约束共用 after_result 的 model 视图
+
+retention:
+  run_records: {location: "home/runs/", content: model 视图 + before_log 再扫一次, keep: 6 个月（比照制度第十八条，待老周确认）, delete: 按 member_id、会话 ID 检索删除整条记录}
+  metric_runs: {location: "home/metric-runs/<trace_id>/", content: 问题、意图、查询结果（before_log 后非总部为抑制结果）, keep: 6 个月, delete: 按 trace_id 删除目录, risk: 产品先写原文后经 before_log 改写，有短暂原文落盘}
+  checkpoints: {location: "home/checkpoints.sqlite", content: 对话状态（model 视图，姓名为代号）, keep: 会话结束后 30 天, delete: 按 thread_id 删除 checkpoints 与 w06_session_owner 行}
+  cache: {location: 进程内存（圈选聚合缓存为全公司按会员结果，与用户无关）, keep: 进程生命周期, delete: 重启进程}
+  knowledge_index: {location: "prepared/knowledge-index", content: 规则与制度文档片段，不含会员数据, keep: 随版本, delete: 重新 prepare}
+  pseudonym_key: {location: "home/w06-pseudonym.key", keep: 与运行记录同期, delete: 删除密钥后旧代号不可再回填}
+  model_provider: {location: 模型服务商, keep: 以服务条款为准（见方案第五节）, delete: 待确认}
+  member_erasure: 会员要求删除时：删运行记录与指标运行记录中含其 member_id 的条目、相关会话检查点；W05 准备目录需重新 prepare（客户源数据先删除）
+
+decision_record: artifacts/w06/decisions/W06-data-boundary.json

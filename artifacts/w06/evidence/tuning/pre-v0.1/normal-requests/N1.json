@@ -1,0 +1,103 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "3ef27850-6fde-422a-b92e-f77afc5a4b0b",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "clarification",
+  "result": {
+    "unresolved_source_ids": [],
+    "non_recommendations": [],
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "查询指定门店 2026 年 8 月的购买人数和净销售额，因“本店”指代及门店统计口径不明需澄清。"
+    },
+    "member_ids": [],
+    "evidence_ids": [
+      "45bf74819550579a47a93beee99fa55dead5338e04b436991b6375484f086890"
+    ],
+    "status": "clarification",
+    "recommendations": [],
+    "summary": "“本店”未指明具体是哪家门店，且需要确认是按“成交门店（store / store__store_name）”还是按会员的“唯一已知来源注册门店属性（home_store / home_store__store_name）”进行筛选。请提供具体的门店名称或门店编号，并明确门店口径（或是否实为查询全门店整体数据）。",
+    "blocked_member_ids": [],
+    "unknown_member_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "本店 2026 年 8 月的购买人数和净销售额是多少？"
+      },
+      "result": {
+        "status": "clarify",
+        "reason": "“本店”未指明具体是哪家门店，且需要确认您希望按“成交门店（store / store__store_name）”还是按会员的“唯一已知来源注册门店属性（home_store / home_store__store_name）”进行筛选。请提供具体的门店名称或门店编号，并明确门店口径（或是否实为查询全门店整体数据）。",
+        "intent": {
+          "status": "clarify",
+          "reason": "“本店”未指明具体是哪家门店，且需要确认您希望按“成交门店（store / store__store_name）”还是按会员的“唯一已知来源注册门店属性（home_store / home_store__store_name）”进行筛选。请提供具体的门店名称或门店编号，并明确门店口径（或是否实为查询全门店整体数据）。",
+          "metrics": [
+            "buyer_count",
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": []
+        },
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "question": "本店 2026 年 8 月的购买人数和净销售额是多少？",
+        "trace_id": "7c0ea45e-194e-4968-9945-e1a250259c8e",
+        "elapsed_seconds": 7.219,
+        "model_usage": {
+          "prompt_tokens": 27345,
+          "completion_tokens": 139,
+          "total_tokens": 27484
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "45bf74819550579a47a93beee99fa55dead5338e04b436991b6375484f086890",
+        "small_sample_notice": {
+          "k": 5,
+          "suppressed_rows": 0,
+          "rule": "非总部角色：组内人数少于 5 人的分组只显示「少于5人」；人数类指标按本行人数，其他指标按同一分组的购买人数判断。"
+        }
+      },
+      "call_id": "call_12336860806943384379"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 33942,
+    "completion_tokens": 429,
+    "total_tokens": 34371
+  },
+  "trace_id": "ad0fc70e3074f73ffd7ba6dbe1d63476",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

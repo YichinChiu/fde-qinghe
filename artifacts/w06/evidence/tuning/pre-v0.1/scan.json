@@ -1,0 +1,1105 @@
+{
+ "files": 183,
+ "files_with_hits": 0,
+ "hits": 0,
+ "detail": [
+  {
+   "file": "S10_east_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S10_east_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0009-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S11_north_recall_detail\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S12_north_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0019-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0020-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0021-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S13_exec_metrics_and_member_tools\\0022-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S1_hq_recall_detail\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S2_hq_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S3_store1203_recall_detail\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S4_store1203_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S5_store9895_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S6_store9895_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S7_store1004_recall_detail\\0009-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0002-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0005-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0006-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0009-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0012-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0013-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0014-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0015-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0016-metrics_intent.json",
+   "kind": "metrics_intent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0017-metrics_answer.json",
+   "kind": "metrics_answer",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S8_store1004_metrics\\0018-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0001-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0002-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0003-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0004-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0005-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0006-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0007-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0008-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0009-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0010-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0011-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  },
+  {
+   "file": "S9_east_recall_detail\\0012-agent.json",
+   "kind": "agent",
+   "hit_count": 0,
+   "hits": []
+  }
+ ]
+}

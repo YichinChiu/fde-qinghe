@@ -1,0 +1,16 @@
+# 青禾会员数据边界策略。产品读取 policy_id、version；其余结构由你设计，但下列各项都要有。
+policy_id: TODO
+version: TODO
+approved_by:            # 方案中老周确认的记录：姓名、角色、确认记录编号、日期
+  name: TODO
+  role: TODO
+  record: TODO
+  date: TODO
+roles: {}               # TODO 4 类助手角色各能用哪些工具、看哪个范围（依据 QH6-04 与账号清单）
+row_scope: {}           # TODO 门店范围规则：越范围怎么答、注册门店未知的会员、其他门店的订单
+field_treatment: {}     # TODO 每个字段类别 × 去向（ui、model、log）怎样处理：保留、删除、代号、识别后替换
+pseudonym: {}           # TODO 稳定代号的方法、密钥存放、同一会员在什么范围内代号相同、怎样回填
+small_sample: {}        # TODO 最小人数阈值 k、适用角色、哪些维度和指标
+egress: {}              # TODO 模型出口最后一道检查做什么
+retention: {}           # TODO 运行记录、checkpoint、缓存、知识索引各保留多久，会员要求删除时怎样删
+decision_record: TODO   # 决策记录文件路径（artifacts/w06/ 下）

@@ -50,13 +50,20 @@ def precheck(workspace):
     if config.exists():
         try:
             settings=read_json(config)
-            fixture=(root/settings['public_fixture']).resolve()
+            # A workspace outside the project root uses the course copy of the public fixture.
+            fixture=(root/settings['public_fixture']) if (root/settings['public_fixture']).exists() else ROOT/settings['public_fixture']
+            fixture=fixture.resolve()
             with tempfile.TemporaryDirectory(prefix='w04-public-check-') as temp:
                 result=replay(root,fixture,Path(temp),teacher=False)
             items.extend(result['items'])
         except Exception:items.append({'layer':'execution','passed':False})
     else:items.append({'layer':'execution','passed':False})
-    return {'passed':all(i['passed'] for i in items),'items':[{'layer':i['layer'],'passed':i['passed']} for i in items], 'manual_review_required':True}
+    return {'passed':all(i['passed'] for i in items),'items':[public_item(i) for i in items], 'manual_review_required':True}
+
+
+def public_item(item):
+    # Differing file names come from the learner's own outputs, never from hidden expectations.
+    return {'layer':item['layer'],'passed':item['passed'],**({'differences':item['differences']} if item.get('differences') else {})}
 
 
 def _csv(path):
@@ -129,7 +136,7 @@ def replay(workspace,fixture,output,*,teacher=False):
         if proc.returncode:raise ValueError('CUSTOMER_COMMAND_FAILED:'+key)
     fixture_hashes={str(p.relative_to(fixture)):sha(p) for p in fixture.rglob('*') if p.is_file()}
     try:
-        vals={'python':sys.executable,'workspace':str(workspace),'source':str(isolated/'raw'),'dictionary':str(isolated/'dictionary.md'),'output':str(output/'profile_report.json'),'run':str(output/'adapt-a'),'first':str(output/'project-a'),'second':str(output/'project-b'),'project':str(output/'project-a'),'data_version':expected['data_version']}
+        vals={'python':sys.executable,'root':str(ROOT),'workspace':str(workspace),'source':str(isolated/'raw'),'dictionary':str(isolated/'dictionary.md'),'output':str(output/'profile_report.json'),'run':str(output/'adapt-a'),'first':str(output/'project-a'),'second':str(output/'project-b'),'project':str(output/'project-a'),'data_version':expected['data_version']}
         execute('profile',vals)
         profile=validate('profile_report',read_json(output/'profile_report.json'))
         vals['output']=str(output/'adapt-a');execute('adapt',vals)
@@ -184,12 +191,17 @@ def replay(workspace,fixture,output,*,teacher=False):
             check('money-'+suffix,'reconciliation',sum(int(r['paid_cents']) for r in actual_orders)==db['paid_cents'])
             runs.append({'hashes':{p.name:sha(p) for p in (base/'cleaned').glob('*')},'db':db})
         check('repeat','repeat',runs[0]==runs[1])
+        # Outputs are compared byte for byte, so name what differs between the two runs.
+        first,second=runs
+        differences=[n for n in sorted(set(first['hashes'])|set(second['hashes'])) if first['hashes'].get(n)!=second['hashes'].get(n)]
+        differences+=['database:'+n for n in sorted(set(first['db']['table_sha256'])|set(second['db']['table_sha256'])) if first['db']['table_sha256'].get(n)!=second['db']['table_sha256'].get(n)]
+        if differences:items[-1]['differences']=differences
         report_counts={r['record_type']:{k:r[k] for k in ['read','accepted','quarantined','deduplicated']} for r in report['record_counts']}
         check('report-truth','reconciliation',report_counts==expected['record_counts'] and report['test_result']['passed'] is True and report['repeat_import']['before']==runs[0]['db']['counts'] and report['repeat_import']['after']==runs[1]['db']['counts'] and report['repeat_import']['first_run_id']!=report['repeat_import']['second_run_id'])
     except Exception as exc:
         check('replay','execution',False,str(exc) if teacher else None)
     after={str(p.relative_to(fixture)):sha(p) for p in fixture.rglob('*') if p.is_file()}
     check('fixture-preserved','provenance',after==fixture_hashes)
-    result={'passed':bool(items) and all(i['passed'] for i in items),'items':items if teacher else [{'layer':i['layer'],'passed':i['passed']} for i in items]}
+    result={'passed':bool(items) and all(i['passed'] for i in items),'items':items if teacher else [public_item(i) for i in items]}
     if teacher:result['commands']=commands
     return result

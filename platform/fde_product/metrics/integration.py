@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib
 from ..agent import Agent
-from .agent import MetricsAgent
+from .agent import MetricsAgent,limit_rows
 from .common import read
 
 class UpgradedAgent(Agent):
@@ -30,7 +30,7 @@ class UpgradedAgent(Agent):
      result=self.metrics.ask(args['question'],history)
     except (ValueError,TypeError,KeyError):result={'status':'error','code':'INVALID_ARGUMENTS'}
    observations.append({'name':c['function']['name'],'result':result,'call_id':c.get('id','invalid')})
-   messages.append({'role':'tool','tool_call_id':c.get('id','invalid'),'content':json.dumps(result,ensure_ascii=False)})
+   messages.append({'role':'tool','tool_call_id':c.get('id','invalid'),'content':json.dumps(limit_rows(result),ensure_ascii=False)})
   usage=dict(state.get('usage',{}))
   for observation in observations[len(state['observations']):]:
    for key,value in observation['result'].get('model_usage',{}).items():
@@ -41,7 +41,7 @@ class UpgradedAgent(Agent):
   if not evidence:return super().model_node(state)
   actual=evidence[-1];status={'ok':'completed','clarify':'clarification','unsupported':'refused','error':'incomplete'}.get(actual.get('status'),'incomplete')
   result={'status':status,'summary':actual.get('answer') or actual.get('reason') or actual.get('code','查询未完成'),'recommendations':[],'evidence_ids':[actual['trace_id']] if actual.get('trace_id') else [],'metric_query':actual}
-  return {'result':result,'time_options':[],'time_options_token':'','messages':state['messages']+[{'role':'assistant','content':json.dumps(result,ensure_ascii=False)}]}
+  return {'result':result,'time_options':[],'time_options_token':'','messages':state['messages']+[{'role':'assistant','content':json.dumps({**result,'metric_query':limit_rows(actual)},ensure_ascii=False)}]}
 
 def active_project(home):
  path=Path(home)/'metrics-binding.json'

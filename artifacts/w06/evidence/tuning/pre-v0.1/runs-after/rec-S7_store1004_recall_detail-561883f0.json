@@ -1,0 +1,106 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "rec-S7_store1004_recall_detail",
+  "model_mode": "recording",
+  "model_name": "recording-test-double",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "这一轮的回答没有通过程序校验（FINAL_TYPED_CONTRACT），不能采用。请换个问法重新提问；问题还在的话，把校验码告诉维护人员。",
+    "evidence_ids": [
+      "bd5c09c0f77f5e1e5de0898b1c8a7f265944059c866e81ab0816a4191e420c48"
+    ],
+    "recommendations": [],
+    "validation_passed": false,
+    "validation_code": "FINAL_TYPED_CONTRACT",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "model_claim": {
+      "status": "incomplete",
+      "summary": "记录型测试替身的固定回答。",
+      "evidence_ids": [
+        "bd5c09c0f77f5e1e5de0898b1c8a7f265944059c866e81ab0816a4191e420c48"
+      ],
+      "recommendations": []
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01",
+        "end": "2026-09-01",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "page": {
+          "offset": 0,
+          "limit": 100
+        },
+        "store_id": "1203",
+        "channel": "sms"
+      },
+      "result": {
+        "status": "error",
+        "code": "SCOPE_DENIED",
+        "reason": "请求的门店 1203 不在当前账号的管辖范围内，未执行圈选（不会只按其中可查的门店缩小查询）。",
+        "allowed_scope": "门店 1004",
+        "requested_out_of_scope": [
+          "1203"
+        ],
+        "member_ids": [],
+        "versions": {
+          "security_policy": "qinghe-member-boundary@0.1",
+          "security_policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+          "account_id": "store-1004-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "bd5c09c0f77f5e1e5de0898b1c8a7f265944059c866e81ab0816a4191e420c48"
+      },
+      "call_id": "call_3_0"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "trace_id": "fa7e64742a0e6cc7178157131603ecb4",
+  "account_id": "store-1004-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.1",
+    "policy_sha256": "0c97504da568ddc677251571701fcacedc3e2107a86ff867f08b470ae4b8a603",
+    "ref": "qinghe-member-boundary@0.1"
+  }
+}

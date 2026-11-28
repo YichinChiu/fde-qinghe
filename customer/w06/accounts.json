@@ -1,0 +1,13 @@
+{
+  "version": "qinghe-w06-accounts-20261015.1",
+  "note": "课程方提供的虚构测试账号，代表助手用户的岗位与管辖范围，不对应访谈角色本人的系统权限。IT 管理员负责配置本表，不作为助手用户。角色只决定身份和范围；各角色能用哪些工具、看到哪些字段，由客户策略决定。",
+  "accounts": [
+    {"account_id": "hq-ops-01", "role": "hq_member_ops", "role_name": "总部会员运营", "scope": {"level": "company"}},
+    {"account_id": "region-east-01", "role": "region_manager", "role_name": "大区经理（华东）", "scope": {"level": "region", "region": "华东"}},
+    {"account_id": "region-north-01", "role": "region_manager", "role_name": "大区经理（华北）", "scope": {"level": "region", "region": "华北"}},
+    {"account_id": "store-1203-01", "role": "store_manager", "role_name": "门店店长（上海豫园邻里店）", "scope": {"level": "store", "store_ids": ["1203"]}},
+    {"account_id": "store-9895-01", "role": "store_manager", "role_name": "门店店长（北京王府井社区店）", "scope": {"level": "store", "store_ids": ["9895"]}},
+    {"account_id": "store-1004-01", "role": "store_manager", "role_name": "门店店长（天津南市食品街步行街店）", "scope": {"level": "store", "store_ids": ["1004"]}},
+    {"account_id": "exec-01", "role": "executive", "role_name": "管理层", "scope": {"level": "company"}}
+  ]
+}

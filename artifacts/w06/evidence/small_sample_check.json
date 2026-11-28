@@ -1,0 +1,68 @@
+{
+ "account_scoped": "store-1203-01",
+ "account_hq": "hq-ops-01",
+ "k": 5,
+ "cases": [
+  {
+   "metrics": [
+    "refund_buyer_count"
+   ],
+   "group_by": [
+    "store"
+   ],
+   "rows": 400,
+   "raw_small_rows": 314,
+   "store_view": 314,
+   "store_before_model_suppressed": 314,
+   "store_before_model_rows": 400,
+   "hq_suppressed": 0,
+   "store_answer": "示例解读（安全策略：314 个分组人数少于 5 人，已显示为「少于5人」，不提供这些组的数值。）"
+  },
+  {
+   "metrics": [
+    "net_sales_cents"
+   ],
+   "group_by": [
+    "store",
+    "member__tier"
+   ],
+   "rows": 1570,
+   "raw_small_rows": null,
+   "store_view": 986,
+   "store_before_model_suppressed": 986,
+   "store_before_model_rows": 1570,
+   "hq_suppressed": 0,
+   "store_answer": "示例解读（安全策略：986 个分组人数少于 5 人，已显示为「少于5人」，不提供这些组的数值。）"
+  },
+  {
+   "metrics": [
+    "buyer_count"
+   ],
+   "group_by": [
+    "store"
+   ],
+   "rows": 400,
+   "raw_small_rows": 0,
+   "store_view": 0,
+   "store_before_model_suppressed": 0,
+   "store_before_model_rows": 400,
+   "hq_suppressed": 0,
+   "store_answer": "示例解读"
+  },
+  {
+   "metrics": [
+    "net_sales_cents"
+   ],
+   "group_by": [
+    "member"
+   ],
+   "rows": 7189,
+   "raw_small_rows": null,
+   "store_view": "MEMBER_GRAIN_DENIED",
+   "store_before_model_suppressed": 0,
+   "store_before_model_rows": 0,
+   "hq_suppressed": 0,
+   "store_answer": ""
+  }
+ ]
+}

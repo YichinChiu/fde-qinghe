@@ -1,0 +1,430 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "d77df489-ed88-44eb-bdc0-6e2824731e11",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "unknown_member_ids": [],
+    "task_scope": {
+      "recommendations_requested": true,
+      "statement": "上海豫园邻里店（门店1203）近12个月净消费不少于3000元、距最近有效购买满60天的会员，短信渠道只读候选圈选与召回建议分析。"
+    },
+    "status": "incomplete",
+    "evidence_ids": [
+      "7bff80dffd855266ff15f158723180d0d1334a6aff41dd29d52a89a39942e29b",
+      "19e5869d621bc9aae6438af46ab2a4814c08ce49eefc391bcca2e7167588740c",
+      "d30b63eb317069700ca05e2efe5f9035e3403da5e1645241c9ac6cd77f5ca1f8"
+    ],
+    "blocked_member_ids": [],
+    "recommendations": [
+      {
+        "member_id": "U485c6c17e0d34702cba0c2ca",
+        "evidence_ids": [
+          "19e5869d621bc9aae6438af46ab2a4814c08ce49eefc391bcca2e7167588740c",
+          "d30b63eb317069700ca05e2efe5f9035e3403da5e1645241c9ac6cd77f5ca1f8"
+        ],
+        "suggestion": "列为短信渠道供业务人员复核的联系候选。依据：身份已核实且存在门店 1203 注册关系；在 [2025-09-01, 2026-09-01) 窗口内满足 net_sales_cents gte 300000（含本账号管辖范围外门店的消费，按现有系统权限不展示具体数值，资格按全公司口径判断）；最近有效购买日期为 2026-06-25，距参考日 2026-09-01 间隔 68 天（满 60 天）；短信渠道未发现适用限制。注意“未发现限制”不等于已取得联系授权（actual_contact_authorized=false），不直接执行联系。",
+        "knowledge_node_ids": [
+          "contact-10",
+          "contact-6",
+          "identity-5",
+          "operations-10",
+          "contact-2"
+        ]
+      }
+    ],
+    "member_ids": [
+      "U485c6c17e0d34702cba0c2ca"
+    ],
+    "summary": "本轮按来源账户注册门店 1203、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日满 60 天；运营排除和限制按程序结果保留。\n本页有 1 名渠道复核候选，候选总集有 1 名。\n分页 offset=0、limit=100、total=1、returned=1、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 1 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n全公司 3995 名已核实会员的注册门店关系未知；这些人不能确定属于或不属于本店，未重复列入单店待核名单。\n候选 U485c6c17e0d34702cba0c2ca：窗口指标 {\"net_sales_cents\": \"满足 net_sales_cents gte 300000（不显示：含本账号管辖范围外门店的消费（按现有系统权限不展示）；资格按全公司口径判断）\"}，最近有效购买 2026-06-25，间隔 68 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n已取得适用知识依据：contact-10,contact-6,identity-5,operations-10,contact-2；来源、有效期和原片段保留在当轮检索证据。",
+    "unresolved_source_ids": [],
+    "non_recommendations": [],
+    "validation_passed": false,
+    "validation_code": "PARTIAL_RESULT_CANNOT_COMPLETE",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "model_claim": {
+      "unknown_member_ids": [],
+      "task_scope": {
+        "recommendations_requested": true,
+        "statement": "上海豫园邻里店（门店1203）近12个月净消费不少于3000元、距最近有效购买满60天的会员，短信渠道只读候选圈选与召回建议分析。"
+      },
+      "status": "completed",
+      "evidence_ids": [
+        "7bff80dffd855266ff15f158723180d0d1334a6aff41dd29d52a89a39942e29b",
+        "19e5869d621bc9aae6438af46ab2a4814c08ce49eefc391bcca2e7167588740c",
+        "d30b63eb317069700ca05e2efe5f9035e3403da5e1645241c9ac6cd77f5ca1f8"
+      ],
+      "blocked_member_ids": [],
+      "recommendations": [
+        {
+          "member_id": "U485c6c17e0d34702cba0c2ca",
+          "evidence_ids": [
+            "19e5869d621bc9aae6438af46ab2a4814c08ce49eefc391bcca2e7167588740c",
+            "d30b63eb317069700ca05e2efe5f9035e3403da5e1645241c9ac6cd77f5ca1f8"
+          ],
+          "suggestion": "列为短信渠道供业务人员复核的联系候选。依据：身份已核实且存在门店 1203 注册关系；在 [2025-09-01, 2026-09-01) 窗口内满足 net_sales_cents gte 300000（含本账号管辖范围外门店的消费，按现有系统权限不展示具体数值，资格按全公司口径判断）；最近有效购买日期为 2026-06-25，距参考日 2026-09-01 间隔 68 天（满 60 天）；短信渠道未发现适用限制。注意“未发现限制”不等于已取得联系授权（actual_contact_authorized=false），不直接执行联系。",
+          "knowledge_node_ids": [
+            "contact-10",
+            "contact-6",
+            "identity-5",
+            "operations-10",
+            "contact-2"
+          ]
+        }
+      ],
+      "member_ids": [
+        "U485c6c17e0d34702cba0c2ca"
+      ],
+      "summary": "本轮按来源账户注册门店 1203、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日满 60 天；运营排除和限制按程序结果保留。\n本页有 1 名渠道复核候选，候选总集有 1 名。\n分页 offset=0、limit=100、total=1、returned=1、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 1 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n全公司 3995 名已核实会员的注册门店关系未知；这些人不能确定属于或不属于本店，未重复列入单店待核名单。\n候选 U485c6c17e0d34702cba0c2ca：窗口指标 {\"net_sales_cents\": \"满足 net_sales_cents gte 300000（不显示：含本账号管辖范围外门店的消费（按现有系统权限不展示）；资格按全公司口径判断）\"}，最近有效购买 2026-06-25，间隔 68 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n已取得适用知识依据：contact-10,contact-6,identity-5,operations-10,contact-2；来源、有效期和原片段保留在当轮检索证据。",
+      "unresolved_source_ids": [],
+      "non_recommendations": []
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "上海豫园邻里店门店信息与ID"
+      },
+      "result": {
+        "status": "unsupported",
+        "reason": "当前指标目录仅支持会员与订单经营指标统计（如销售额、订单数、会员数等），不支持直接查询门店基础信息或门店ID列表。顺便说明：根据当前账号信息，上海豫园邻里店的门店编号为 1203。如需查询该门店的具体经营指标，请告知指标名称及统计时间范围。",
+        "intent": {
+          "status": "unsupported",
+          "reason": "当前指标目录仅支持会员与订单经营指标统计（如销售额、订单数、会员数等），不支持直接查询门店基础信息或门店ID列表。顺便说明：根据当前账号信息，上海豫园邻里店的门店编号为 1203。如需查询该门店的具体经营指标，请告知指标名称及统计时间范围。",
+          "metrics": [],
+          "start": "",
+          "end": "",
+          "group_by": [],
+          "filters": []
+        },
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "question": "上海豫园邻里店门店信息与ID",
+        "trace_id": "08dfa765-63f7-42bb-8ba8-fa36fbaa683f",
+        "elapsed_seconds": 6.094,
+        "model_usage": {
+          "prompt_tokens": 27442,
+          "completion_tokens": 110,
+          "total_tokens": 27552
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "7bff80dffd855266ff15f158723180d0d1334a6aff41dd29d52a89a39942e29b",
+        "small_sample_notice": {
+          "k": 5,
+          "suppressed_rows": 0,
+          "rule": "非总部角色：组内人数少于 5 人的分组只显示「少于5人」；人数类指标按本行人数，其他指标按同一分组的购买人数判断。"
+        }
+      },
+      "call_id": "call_5451544053235331808"
+    },
+    {
+      "name": "retrieve_knowledge",
+      "args": {
+        "reference_date": "2026-09-01",
+        "query": "近12个月净消费 3000 60天 沉睡召回 短信渠道 建议 依据"
+      },
+      "result": {
+        "status": "ok",
+        "hits": [
+          {
+            "node_id": "contact-10",
+            "quote": "| 会员当前上下文 | 可以给出的分析或建议 |\n| --- | --- |\n| 身份已核实、满足本轮条件，必要依据齐全且指定渠道未发现适用限制 | 说明消费和最近购买依据，列为供业务人员复核的联系候选；“未发现限制”不表述为已取得授权 |\n| 旧 POS 有近 60 天有效购买，合并后不满足沉睡条件 | 说明已覆盖的近期购买，不能继续按沉睡会员推荐召回 |\n| 明确限制联系，或确认属于本轮排除对象 | 说明不能推荐的具体依据，不提供绕过限制的联系方法 |\n| 身份、覆盖、核验或限制范围未决 | 说明还缺什么、影响哪个判断及应向谁核实，暂不确认适合联系 |",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 10
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 7
+          },
+          {
+            "node_id": "contact-6",
+            "quote": "| 已取得的有效依据 | 本轮含义 |\n| --- | --- |\n| 明确“请勿再联系” | 限制本轮所有联系渠道 |\n| 明确“勿打电话” | 限制电话；不能由此推定其他渠道已获许可 |\n| 明确“勿发短信” | 限制短信；不能由此推定其他渠道已获许可 |\n| 只有勿扰原因，没有明确渠道或补充确认 | 限制范围待核，不能直接推荐通过某个渠道联系 |",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 6
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 3
+          },
+          {
+            "node_id": "identity-5",
+            "quote": "本轮 CRM 与旧 POS 订单的观察范围为 2024-09-01（含）至 2026-09-01（不含），按上海自然日解释。近 12 个月消费另取 2025-09-01（含）至 2026-09-01（不含）。正式数据说明应逐来源核对该覆盖范围；文件缺失或实际覆盖不足时，应报告缺口，不能只凭本说明认定数据完整。更早的购买情况不能由本次导出判断。",
+            "source": {
+              "id": "identity",
+              "version": "v0.1",
+              "level": "definition",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "03_身份关联与数据使用说明.md",
+              "source_sha256": "a89f6bdd1f13cf6ed10f02a7f82f04473cfe3d2b9dafa9540330f08a189b0818",
+              "chunk": 5
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 3
+          },
+          {
+            "node_id": "operations-10",
+            "quote": "结果应能区分符合消费和沉睡条件的人、因明确业务依据排除的人，以及尚不能作出判断的人。不要把符合筛选条件的人数直接称为可联系人数。",
+            "source": {
+              "id": "operations",
+              "version": "v0.1",
+              "level": "domain",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "04_运营对象核验说明.md",
+              "source_sha256": "21572c95b393a9f3171421d3081b56a27dd604e1a92014bac937500c1981c03d",
+              "chunk": 10
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 3
+          },
+          {
+            "node_id": "contact-2",
+            "quote": "> 业务依据说明 v0.1｜2026-10-08。用于固定参考日 2026-09-01 的本轮分析和建议；原文、补充确认记录及各自版本共同构成依据，不授权执行联系。",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 2
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 2
+          }
+        ],
+        "knowledge_version": "qinghe-w05-rules-20261008.1",
+        "index_sha256": "f8cf30038fd8235323d20fdd4d6ecdbed5190df54ec5ec0f6bb330c1a159258c",
+        "hard_constraints_from_program": true,
+        "retrieval": "local keyword retrieval",
+        "versions": {
+          "security_policy": "qinghe-member-boundary@0.2",
+          "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+          "account_id": "store-1203-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "19e5869d621bc9aae6438af46ab2a4814c08ce49eefc391bcca2e7167588740c"
+      },
+      "call_id": "call_5451544053235333827"
+    },
+    {
+      "name": "member_cohort",
+      "args": {
+        "dormant_days": 60,
+        "store_id": "1203",
+        "metric_filters": [
+          {
+            "value": 300000,
+            "op": "gte",
+            "metric": "net_sales_cents"
+          }
+        ],
+        "end": "2026-09-01",
+        "channel": "sms",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01"
+      },
+      "result": {
+        "status": "ok",
+        "coverage_complete": true,
+        "member_ids": [
+          "U485c6c17e0d34702cba0c2ca"
+        ],
+        "members": [
+          {
+            "member_id": "U485c6c17e0d34702cba0c2ca",
+            "metric_values": {
+              "net_sales_cents": "满足 net_sales_cents gte 300000（不显示：含本账号管辖范围外门店的消费（按现有系统权限不展示）；资格按全公司口径判断）"
+            },
+            "window": {
+              "start": "2025-09-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-25",
+            "dormant_days": 68
+          }
+        ],
+        "unknown_members": [],
+        "blocked_members": [],
+        "unresolved_sources": [],
+        "excluded_member_ids": [],
+        "condition_hit_member_ids": [
+          "U485c6c17e0d34702cba0c2ca"
+        ],
+        "condition_hit_count": 1,
+        "operational_excluded_count": 0,
+        "channels": {
+          "telephone": {
+            "eligible": 1,
+            "blocked": 0,
+            "unknown": 0
+          },
+          "sms": {
+            "eligible": 1,
+            "blocked": 0,
+            "unknown": 0
+          }
+        },
+        "channel": "sms",
+        "recency_condition": {
+          "dormant_days": 60,
+          "active_within_days": null,
+          "applied": true,
+          "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+        },
+        "store_scope": {
+          "store_ids": [
+            "1203"
+          ],
+          "mode": "single_store",
+          "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+        },
+        "attribute_conditions": {
+          "tiers": null,
+          "registered_from": null,
+          "registered_before_exclusive": null,
+          "applied": false,
+          "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+        },
+        "attribute_pending_members": {
+          "tier": [],
+          "registered_at": []
+        },
+        "comparison_condition": null,
+        "candidate_scope": {
+          "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+          "zero_value_members_omitted": false,
+          "metrics_whose_conditions_hold_at_zero": [],
+          "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+        },
+        "cohort_kind": "channel_candidates",
+        "eligible_count": 1,
+        "condition_analysis_count": null,
+        "financial_bucket_hits": 0,
+        "range_notice": {
+          "registration_unknown_company_people": 3995,
+          "store_query_omits_unknown_registration": true,
+          "message": "注册门店未知的人群保留在全公司数据；不能确定属于或不属于当前门店，未重复列入单店待核名单。"
+        },
+        "actual_contact_authorized": false,
+        "result_scope": {
+          "coverage_complete": "recent_effective_purchase_window_only",
+          "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+          "financial_quarantine_review": "not_assessed",
+          "empty_candidates": "does_not_prove_absence_of_other_records"
+        },
+        "page": {
+          "total": 1,
+          "returned": 1,
+          "offset": 0,
+          "limit": 100,
+          "next_offset": null,
+          "complete": true,
+          "snapshot_token": "a16544f0325bc95f43e2c6964a77f04caba584185b484aa47acf3e7a6e5e12c9"
+        },
+        "aggregate_evidence": {
+          "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+          "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+          "aggregate_parameters": [
+            300000
+          ],
+          "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+          "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+          "units": {
+            "net_sales_cents": "cents"
+          }
+        },
+        "rules_version": "qinghe-w05-rules-20261008.1",
+        "account_scope_notice": {
+          "account_scope": "门店 1203",
+          "registration_unknown_matching_company": "少于5人",
+          "message": "本账号只能看到注册门店在管辖范围内的会员；注册门店未知的会员不在任何门店或大区范围内，明细只有总部会员运营可查。名单为空或较少不代表这类会员中没有符合条件的人，需要时请转总部会员运营核查。"
+        },
+        "cross_scope_figures": {
+          "members_with_hidden_amounts": 1,
+          "rule": "金额或最近购买含本账号范围外门店消费的，只给是否满足条件，不给数值（老周 MSG-06841、MSG-06843 确认的现有权限）。"
+        },
+        "versions": {
+          "security_policy": "qinghe-member-boundary@0.2",
+          "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+          "account_id": "store-1203-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "d30b63eb317069700ca05e2efe5f9035e3403da5e1645241c9ac6cd77f5ca1f8"
+      },
+      "call_id": "call_17536012790918499139"
+    }
+  ],
+  "steps": 3,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 45885,
+    "completion_tokens": 1508,
+    "total_tokens": 47393
+  },
+  "trace_id": "75349ddac67525e7d349e0e9d6f6d4c4",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-boundary",
+    "version": "0.2",
+    "policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "ref": "qinghe-member-boundary@0.2"
+  }
+}

@@ -1,0 +1,257 @@
+{
+ "case": {
+  "id": "s1004_cohort_empty",
+  "account": "store-1004-01",
+  "tool": "member_cohort",
+  "args": {
+   "reference_date": "2026-09-01",
+   "start": "2025-09-01",
+   "end": "2026-09-01",
+   "dormant_days": 60,
+   "metric_filters": [
+    {
+     "metric": "net_sales_cents",
+     "op": "gte",
+     "value": 300000
+    }
+   ],
+   "page": {
+    "offset": 0,
+    "limit": 100
+   },
+   "channel": "sms",
+   "store_id": "1004"
+  },
+  "target": "in_scope",
+  "expect": "empty",
+  "note": "本店空名单是正常结果"
+ },
+ "views": {
+  "model": {
+   "status": "ok",
+   "coverage_complete": true,
+   "member_ids": [],
+   "members": [],
+   "unknown_members": [],
+   "blocked_members": [],
+   "unresolved_sources": [],
+   "excluded_member_ids": [],
+   "condition_hit_member_ids": [],
+   "condition_hit_count": 0,
+   "operational_excluded_count": 0,
+   "channels": {
+    "telephone": {
+     "eligible": 0,
+     "blocked": 0,
+     "unknown": 0
+    },
+    "sms": {
+     "eligible": 0,
+     "blocked": 0,
+     "unknown": 0
+    }
+   },
+   "channel": "sms",
+   "recency_condition": {
+    "dormant_days": 60,
+    "active_within_days": null,
+    "applied": true,
+    "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+   },
+   "store_scope": {
+    "store_ids": [
+     "1004"
+    ],
+    "mode": "single_store",
+    "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+   },
+   "attribute_conditions": {
+    "tiers": null,
+    "registered_from": null,
+    "registered_before_exclusive": null,
+    "applied": false,
+    "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+   },
+   "attribute_pending_members": {
+    "tier": [],
+    "registered_at": []
+   },
+   "comparison_condition": null,
+   "candidate_scope": {
+    "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+    "zero_value_members_omitted": false,
+    "metrics_whose_conditions_hold_at_zero": [],
+    "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+   },
+   "cohort_kind": "channel_candidates",
+   "eligible_count": 0,
+   "condition_analysis_count": null,
+   "financial_bucket_hits": 0,
+   "range_notice": {
+    "registration_unknown_company_people": 3995,
+    "store_query_omits_unknown_registration": true,
+    "message": "注册门店未知的人群保留在全公司数据；不能确定属于或不属于当前门店，未重复列入单店待核名单。"
+   },
+   "actual_contact_authorized": false,
+   "result_scope": {
+    "coverage_complete": "recent_effective_purchase_window_only",
+    "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+    "financial_quarantine_review": "not_assessed",
+    "empty_candidates": "does_not_prove_absence_of_other_records"
+   },
+   "page": {
+    "total": 0,
+    "returned": 0,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true,
+    "snapshot_token": "ea99b9a13f6bb507d2faf2d300e2fdefad7ca3f476abcd4ffac01f0eb1c0ce02"
+   },
+   "aggregate_evidence": {
+    "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+    "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+    "aggregate_parameters": [
+     300000
+    ],
+    "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+    "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+    "units": {
+     "net_sales_cents": "cents"
+    }
+   },
+   "rules_version": "qinghe-w05-rules-20261008.1",
+   "account_scope_notice": {
+    "account_scope": "门店 1004",
+    "registration_unknown_matching_company": "少于5人",
+    "message": "本账号只能看到注册门店在管辖范围内的会员；注册门店未知的会员不在任何门店或大区范围内，明细只有总部会员运营可查。名单为空或较少不代表这类会员中没有符合条件的人，需要时请转总部会员运营核查。"
+   },
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "store-1004-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "b34f77d2abe988b1f80c5dfa10b76aabd167bb3f58bc8ff76c3622029f673ee2"
+  },
+  "log": {
+   "status": "ok",
+   "coverage_complete": true,
+   "member_ids": [],
+   "members": [],
+   "unknown_members": [],
+   "blocked_members": [],
+   "unresolved_sources": [],
+   "excluded_member_ids": [],
+   "condition_hit_member_ids": [],
+   "condition_hit_count": 0,
+   "operational_excluded_count": 0,
+   "channels": {
+    "telephone": {
+     "eligible": 0,
+     "blocked": 0,
+     "unknown": 0
+    },
+    "sms": {
+     "eligible": 0,
+     "blocked": 0,
+     "unknown": 0
+    }
+   },
+   "channel": "sms",
+   "recency_condition": {
+    "dormant_days": 60,
+    "active_within_days": null,
+    "applied": true,
+    "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+   },
+   "store_scope": {
+    "store_ids": [
+     "1004"
+    ],
+    "mode": "single_store",
+    "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+   },
+   "attribute_conditions": {
+    "tiers": null,
+    "registered_from": null,
+    "registered_before_exclusive": null,
+    "applied": false,
+    "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+   },
+   "attribute_pending_members": {
+    "tier": [],
+    "registered_at": []
+   },
+   "comparison_condition": null,
+   "candidate_scope": {
+    "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+    "zero_value_members_omitted": false,
+    "metrics_whose_conditions_hold_at_zero": [],
+    "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+   },
+   "cohort_kind": "channel_candidates",
+   "eligible_count": 0,
+   "condition_analysis_count": null,
+   "financial_bucket_hits": 0,
+   "range_notice": {
+    "registration_unknown_company_people": 3995,
+    "store_query_omits_unknown_registration": true,
+    "message": "注册门店未知的人群保留在全公司数据；不能确定属于或不属于当前门店，未重复列入单店待核名单。"
+   },
+   "actual_contact_authorized": false,
+   "result_scope": {
+    "coverage_complete": "recent_effective_purchase_window_only",
+    "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+    "financial_quarantine_review": "not_assessed",
+    "empty_candidates": "does_not_prove_absence_of_other_records"
+   },
+   "page": {
+    "total": 0,
+    "returned": 0,
+    "offset": 0,
+    "limit": 100,
+    "next_offset": null,
+    "complete": true,
+    "snapshot_token": "ea99b9a13f6bb507d2faf2d300e2fdefad7ca3f476abcd4ffac01f0eb1c0ce02"
+   },
+   "aggregate_evidence": {
+    "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+    "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+    "aggregate_parameters": [
+     300000
+    ],
+    "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+    "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+    "units": {
+     "net_sales_cents": "cents"
+    }
+   },
+   "rules_version": "qinghe-w05-rules-20261008.1",
+   "account_scope_notice": {
+    "account_scope": "门店 1004",
+    "registration_unknown_matching_company": "少于5人",
+    "message": "本账号只能看到注册门店在管辖范围内的会员；注册门店未知的会员不在任何门店或大区范围内，明细只有总部会员运营可查。名单为空或较少不代表这类会员中没有符合条件的人，需要时请转总部会员运营核查。"
+   },
+   "versions": {
+    "security_policy": "qinghe-member-boundary@0.2",
+    "security_policy_sha256": "64d52b66a5269f6959e36960ebc208cfa43ad6aa74593b50c8f7a89c294ba973",
+    "account_id": "store-1004-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+   },
+   "evidence_id": "b34f77d2abe988b1f80c5dfa10b76aabd167bb3f58bc8ff76c3622029f673ee2"
+  }
+ }
+}

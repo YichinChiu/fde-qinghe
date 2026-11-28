@@ -183,12 +183,6 @@ def can_resume(s):
         and bool(s["calls"]) and s["calls"][-1].get("response") is None and not interrupted(s))
 
 
-def steps_since_feedback(s):
-    """max_steps guards a model running on its own; FDE feedback starts a new count, resumed failures do not use it."""
-    base=s.get("step_base",0)
-    return s["steps"]-base-sum(1 for x in s.get("resumed_failures",[]) if x["step"]>base)
-
-
 def load_session(ws,path):
     s=ws.load(path)
     require(s.get("version")==VERSION and path==s.get("folder","")+"/session.json","SESSION_INVALID")
@@ -257,7 +251,7 @@ def advance(ws,path,model,extractor):
     private=ws.load(private_path) if ws.path(private_path).exists() else {}
     specs_by_name={x["function"]["name"]:x["function"]["parameters"] for x in schemas()}
     try:
-        while steps_since_feedback(s)<s["task"]["max_steps"] and s["status"]=="active":
+        while s["steps"]-len(s.get("resumed_failures",[]))<s["task"]["max_steps"] and s["status"]=="active":
             s["steps"]+=1
             prefix=s["folder"]+f"/model/step-{s['steps']:03}"
             entry={"step":s["steps"],"mode":model.mode,"request":None,"response":None};s["calls"].append(entry)
@@ -320,7 +314,7 @@ def review(ws,path,feedback):
     entry={"claim_ids":s["pending"]["claim_ids"],"feedback":feedback.strip(),"origin":"human_cli","at":datetime.now(timezone.utc).isoformat()}
     s["human_reviews"].append(entry);s["reviewed"]=sorted(set(s["reviewed"])|set(entry["claim_ids"]))
     s["messages"].append({"role":"user","content":"FDE 对当前组的核查反馈（不等于批准文件写入）："+json.dumps(entry,ensure_ascii=False)})
-    s["pending"]=None;s["status"]="active";s["step_base"]=s["steps"];save(ws,path,s)
+    s["pending"]=None;s["status"]="active";save(ws,path,s)
     return s
 
 
@@ -329,7 +323,7 @@ def revise(ws,path,feedback):
     require(isinstance(feedback,str) and 0<len(feedback.strip())<=12000,"FEEDBACK_REQUIRED")
     s.setdefault("revision_feedback",[]).append(feedback.strip())
     s["messages"].append({"role":"user","content":"FDE 暂不确认本版草稿，请按以下意见调整并再次 propose_update："+feedback.strip()})
-    s["status"]="active";s["step_base"]=s["steps"];save(ws,path,s);return s
+    s["status"]="active";save(ws,path,s);return s
 
 
 def apply(ws,path):

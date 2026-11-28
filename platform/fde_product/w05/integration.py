@@ -2,10 +2,13 @@
 import hashlib,json,re
 from pathlib import Path
 from ..metrics.integration import UpgradedAgent
+from ..metrics.agent import limit_rows
 from ..models import ModelError,public_message
 from .runtime import MemberService,NAMES,digest
 from .semantics import critical_facts,VALIDATION_SCOPE
 from .presentation import fact_summary,suggestion_text
+# W07: the customer's own prompt requirements, kept in the customer area and appended after the product prompt.
+CUSTOMER_PROMPT=Path(__file__).resolve().parents[3]/'customer/w07/prompt.md'
 
 REASONS=['program_blocked','facts_pending','no_applicable_knowledge','not_requested','evidence_missing']
 # Reasons that leave a fact or a step open: the answer can record them but cannot be completed.
@@ -159,8 +162,9 @@ def validate_final(result,observations):
     return True,'GROUNDED'
 
 class MemberAgent(UpgradedAgent):
+    service_class=MemberService
     def __init__(self,*args,member_binding,**kwargs):
-        self.member_service=MemberService(member_binding)
+        self.member_service=self.service_class(member_binding)
         configured=kwargs.get('metrics_project')
         if configured and Path(configured).resolve()!=self.member_service.project:raise ValueError('METRICS_MEMBER_CUSTOMER_BINDING_MISMATCH')
         kwargs['metrics_project']=self.member_service.project
@@ -175,6 +179,8 @@ class MemberAgent(UpgradedAgent):
         self.prompt+='\n关键事实契约：当响应 schema 含 critical_facts，按当前工具原值完整填写卡语义及 recommendation_decisions。summary 中卡的购卡金额和单位引用 purchase_amount；生效日引用 effective_date，到期日引用 expiry_date，停卡日引用 stop_date。缺失／非法为未知，不用金额表示日期，也不由卡种推定年限。原始来源及 W04 隔离状态保留；卡金额不自动计入订单净消费。程序详情资格依据仅引用 recommendation_decision.conditions；recommendation_context 只供知识适用，等级等上下文不能说成资格条件，详情安全条件不等于完整主条件圈选。\n业务表达：名单称渠道复核候选，不称已授权可联系人数；未发现限制不等于授权。注册门店与身份来源补证找老周，联系渠道范围确认找小林，分开说清。含未决来源的购买统计直接称购买财务实体，不先称已验证自然人数。summary 用易读业务语言，不复述无助判断的内部校验字段；必要的限制原文、来源行、确认状态、金额和日期保留。GROUNDED／validation_passed 只表示所列结构、证据与程序约束通过，未验证全部自由文字事实或完成业务验收。'
         self.prompt+='\n补证事项以 get_member.follow_up_requirements 的具体 topic、source_ids 和 owner 为准：身份 verified 时保持已核实关系，不能因注册门店未知再要求核实是否同一会员。注册门店待核须明确是哪一来源账户找老周，渠道范围待核须携原限制记录找小林。关联核查摘要保留已返回的实际订单要点、最近有效购买与沉睡条件，以及原卡来源文件和行；无需重复所有程序字段或校验代码。购买统计首句直接称购买财务实体数；后续解释已核实统一会员与未决来源桶，不先称自然人数。'
         self.prompt+='\n会员事实说明由当轮结构化结果生成。最终 schema 的 summary／suggestion 若带 const，须完整使用该原值，不自由改写；这不是原答替换或字符串删除。空名单、空页、待核／阻断、注册关系未知与财务隔离范围各不相同；圈选未做隔离核查。当前补证事项只按程序列出的实际 topic，不能把角色一般分工增加为当前待办。模型继续取得工具、选择适用知识并提交状态／集合／引用；无数据支持的额外补证或隔离结论会被契约拒绝。'
+        custom=CUSTOMER_PROMPT.read_text().strip() if CUSTOMER_PROMPT.is_file() else ''
+        if custom:self.prompt+='\n客户要求（customer/w07/prompt.md，不改变以上产品约定）：\n'+custom
         self.prompt_hash=hashlib.sha256(self.prompt.encode()).hexdigest()
     def schemas(self,action_mode):
         return [x for x in super().schemas(False) if x['function']['name']=='query_metrics']+self.member_service.schemas()
@@ -206,12 +212,17 @@ class MemberAgent(UpgradedAgent):
                     result={**result,'evidence_id':digest(result)}
                     for k,v in result.get('model_usage',{}).items():
                         if isinstance(v,(int,float)) and not isinstance(v,bool):usage[k]=usage.get(k,0)+v
-                elif name in NAMES:result=self.member_service.call(name,args)
+                elif name in NAMES:result=self.member_call(name,args,state,c.get('id','invalid'))
                 else:raise ValueError('TOOL_FORBIDDEN')
             except (ValueError,KeyError,TypeError):result={'status':'error','code':'INVALID_ARGUMENTS_OR_TOOL'}
+            result=self.tool_view(name,args,result,state,c.get('id','invalid'))
             obs.append({'name':name,'args':args,'result':result,'call_id':c.get('id','invalid')})
-            messages.append({'role':'tool','tool_call_id':c.get('id','invalid'),'content':json.dumps(result,ensure_ascii=False)})
+            messages.append({'role':'tool','tool_call_id':c.get('id','invalid'),'content':json.dumps(limit_rows(result) if name=='query_metrics' else result,ensure_ascii=False)})
         return {'messages':messages,'observations':obs,'draft':None,'usage':usage}
+    # W06 mount points: identity-aware call, and the one processed view that messages, observations and the
+    # final schema share. W05 calls the service unchanged and shows the model the result as returned.
+    def member_call(self,name,args,state,call_id):return self.member_service.call(name,args)
+    def tool_view(self,name,args,result,state,call_id):return result
     def model_node(self,state):
         if state.get('result'):return {'result':state['result']}
         if state['steps']>=10:return {'result':{'status':'incomplete','summary':'CALL_LIMIT'}}
