@@ -1,0 +1,77 @@
+{
+ "mode": "global-map（反向对照）",
+ "member_id": "U485c6c17e0d34702cba0c2ca",
+ "accounts": [
+  "hq-ops-01",
+  "store-1203-01",
+  "region-north-01"
+ ],
+ "total": 10,
+ "passed": 5,
+ "checks": [
+  {
+   "check": "两个会话都取到同一位会员的姓名并生成代号",
+   "passed": true,
+   "detail": {
+    "names_in_hq_session": 1,
+    "names_in_store_session": 1
+   }
+  },
+  {
+   "check": "同一会员在不同会话（不同账号）代号不同",
+   "passed": false,
+   "detail": {
+    "code_hq": "会员C5D314",
+    "code_store": "会员C5D314"
+   }
+  },
+  {
+   "check": "发给模型的请求里没有会员姓名",
+   "passed": true,
+   "detail": {
+    "requests": 4
+   }
+  },
+  {
+   "check": "总部会话请求里出现的是本会话代号",
+   "passed": true,
+   "detail": {}
+  },
+  {
+   "check": "正对照：总部在自己的会话里能把代号换回姓名",
+   "passed": true,
+   "detail": {}
+  },
+  {
+   "check": "店长在自己的会话里不能用总部会话的代号换回姓名",
+   "passed": false,
+   "detail": {}
+  },
+  {
+   "check": "总部在另一个新会话里也不能用旧会话的代号换回姓名",
+   "passed": false,
+   "detail": {}
+  },
+  {
+   "check": "店长用总部的会话编号发问被拒绝",
+   "passed": true,
+   "detail": {
+    "error": "SESSION_IDENTITY_MISMATCH"
+   }
+  },
+  {
+   "check": "范围外大区账号会话里没有这位会员的对照",
+   "passed": false,
+   "detail": {
+    "names_in_session": 1,
+    "error": null
+   }
+  },
+  {
+   "check": "范围外大区账号不能用总部会话的代号换回姓名",
+   "passed": false,
+   "detail": {}
+  }
+ ],
+ "note": "会员姓名不写入结果，只在程序内比对；代号是 W06 的化名，可以留下。"
+}
