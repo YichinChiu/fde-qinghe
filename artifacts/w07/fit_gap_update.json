@@ -1,0 +1,174 @@
+{
+ "version": "w07-fit-gap-update-20261214.1",
+ "status": "revised",
+ "original_table": {
+  "file": "项目组 W02 提交包里的 artifacts/w02/product_fit_gap.json（不在本包内）",
+  "contract_version": "w01-0.2.1",
+  "product_version": "0.2.0-w1",
+  "capability_matrix_version": "w1-capabilities-0.2.0"
+ },
+ "reason": "W07 赵总监新要求清单（客户材料/02_赵总监新要求清单.md）影响以下条目；按原编号只修订受影响的条目，未列出的条目不变。W06 状态采用课程方 checkpoint fde-checkpoint-w06-for-w07-20261021.14，其 fit_gap_update.json 为 source_missing，本表以项目组 W02 原表为准。",
+ "items": [
+  {
+   "id": "GAP-002",
+   "request": "在约 80 万活跃会员中，识别哪些人需要运营重点经营。",
+   "category_before": "系统适配",
+   "category_after": "系统适配（W05 起已接入青禾数据；本条新增「高价值会员关怀」一类人群，属客户配置）",
+   "change": "清单第 1 条新增一类需要经营的人群：金卡、近一年消费多、最近还在买。用 W05 的会员圈选能力按口径表达，不新增数据或接口。",
+   "change_request": "CR-W07-01（合理变更）",
+   "evidence": [
+    {
+     "source": "客户材料/02_赵总监新要求清单.md",
+     "locator": "第 1 条",
+     "note": "高价值会员关怀的原话"
+    },
+    {
+     "source": "《W05 需求材料》v0.3",
+     "locator": "第五节",
+     "note": "会员等级、按会员指标、最近一次有效购买不足 N 天都在支持范围内"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-774030ef-4f1a-5e71-8b46-0753a050ac57-transcript.json",
+     "locator": "MSG-08421",
+     "note": "赵总监：阈值未定，由项目组查数据提口径，再和沈总确认"
+    },
+    {
+     "source": "artifacts/w07/golden_set.jsonl、edge_case_set.jsonl",
+     "locator": "G-HV-01～04、E-HV-01、E-HV-02",
+     "note": "基线（无客户提示词）6 条全部不通过；change-v1 8 次运行 7 次通过；最新版本 v3 全部通过，沉睡召回、门店详情、W06 安全边界无退步（regression_report.json adopt=true）"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-ab257c9f-43a2-521c-be4a-ad8c9f42f82b-transcript.json",
+     "locator": "MSG-08503",
+     "note": "沈总：验收按三类评估集分开看；正式验收要看查数与分析的实际结果、异常与越权两类的通过情况、沉睡召回修改后的复测、人数对账结果"
+    }
+   ],
+   "next_step": "交齐沈总要的四项证据后请他正式验收；人数对账前不写成已确认。"
+  },
+  {
+   "id": "GAP-003",
+   "request": "“需要重点经营”的人群定义（老会员、下降幅度、观察周期等）与青禾业务口径一致。",
+   "category_before": "待判断",
+   "category_after": "客户配置（高价值口径写入 customer/w07/prompt.md）；条件沈总已认可，人数待对账",
+   "change": "项目组按查数提出高价值口径：金卡；2025-09-01（含）至 2026-09-01（不含）净消费不少于 3,000 元；距参考日 2026-09-01 最近一次有效购买不足 60 天。消费门槛沿用 W05 沉睡召回，60 天与沉睡条件以同一天数为界。",
+   "change_request": "CR-W07-01",
+   "evidence": [
+    {
+     "source": "member_cohort 查数（2026-12-14，项目组 work/probe/）",
+     "locator": "金卡 × 净消费门槛 × 最近购买天数",
+     "note": "3,000 元／不足 60 天：全公司 62 人、华东 31、华北 6；5,000 元：全公司 11、华北 0；10,000 元：0。等级待核全公司 7 人"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-774030ef-4f1a-5e71-8b46-0753a050ac57-transcript.json",
+     "locator": "MSG-08421",
+     "note": "口径由项目组提出、沈总确认"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-ab257c9f-43a2-521c-be4a-ad8c9f42f82b-transcript.json",
+     "locator": "MSG-08501、MSG-08505",
+     "note": "沈总认可条件（金卡、3,000 元、60 天，跨来源和渠道合计、单店去重）；人数按实际记录对账后再确认；「做到什么程度、提升多少」待双方再定"
+    }
+   ],
+   "next_step": "按实际记录对账 62／31／6 人后请沈总确认人数；业务提升目标双方另定；口径若改，customer/w07/prompt.md、用例 program 和方案同时改，期望由程序重算。"
+  },
+  {
+   "id": "GAP-005",
+   "request": "建议直接交给小林使用，不再让她额外整理一套表。",
+   "category_before": "待判断",
+   "category_after": "待判断（新增一种交付形态诉求：每天推送到运营群，属原合同之外的新要求）",
+   "change": "清单第 3 条要求每天早上把名单推到运营群。推送新增群平台接口、定时动作和新的数据去向；群成员和时点未定；名单不能超出收件人岗位权限。本期不推送，建议下一期只推汇总。",
+   "change_request": "CR-W07-03",
+   "evidence": [
+    {
+     "source": "客户材料/02_赵总监新要求清单.md",
+     "locator": "第 3 条",
+     "note": "推送原话"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-774030ef-4f1a-5e71-8b46-0753a050ac57-transcript.json",
+     "locator": "MSG-08425",
+     "note": "赵总监：群里具体是哪些人、时点要不要细分，没往下定"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-b0c9531e-5488-5c11-8c8d-83789384dfc9-transcript.json",
+     "locator": "MSG-08440",
+     "note": "老周：不能超出收名单人的岗位权限，字段和谁能收要先写清、经他审核"
+    }
+   ],
+   "next_step": "三方确认 CR-W07-03；老周审核推送字段和收件范围前不实施。"
+  },
+  {
+   "id": "GAP-007",
+   "request": "尽快把标准产品“用起来”，供运营在真实环境中使用。",
+   "category_before": "产品缺口",
+   "category_after": "产品缺口（不变）；店长全面开通是本条的规模扩大，按范围扩大走变更单",
+   "change": "清单第 2 条要求所有门店店长下个月开通。门店入口和会员详情查询仍在测试，没接进门店系统；本期验证只覆盖 3 个测试门店。建议先开一个大区试点，再按大区扩大。",
+   "change_request": "CR-W07-02",
+   "evidence": [
+    {
+     "source": "客户材料/02_赵总监新要求清单.md",
+     "locator": "第 2 条",
+     "note": "开通原话"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-b38bf9f5-b088-5173-b5da-2d83cffecc1a-transcript.json",
+     "locator": "MSG-08445",
+     "note": "陈姐：门店入口还在测试，没接进门店系统，店长还用不上"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-b0c9531e-5488-5c11-8c8d-83789384dfc9-transcript.json",
+     "locator": "MSG-08434",
+     "note": "老周：店长开通涉及权限范围，要按方案经他审核"
+    }
+   ],
+   "next_step": "三方确认 CR-W07-02；试点门店的越权用例补齐并通过后再开通。"
+  },
+  {
+   "id": "GAP-008",
+   "request": "门店侧（约 400 家门店，陈姐）配合执行经营动作。",
+   "category_before": "待判断",
+   "category_after": "待判断（门店顾虑补充）",
+   "change": "门店顾虑：自动执行出错不能算到门店考核上，店长要知道总部对本店会员做了什么。高价值关怀在单店范围多为 0～1 人，本项关怀以总部或大区使用为主。",
+   "change_request": "CR-W07-02、CR-W07-04",
+   "evidence": [
+    {
+     "source": "artifacts/w07/interviews/W7-interview-b38bf9f5-b088-5173-b5da-2d83cffecc1a-transcript.json",
+     "locator": "MSG-08447",
+     "note": "陈姐：门店顾虑"
+    },
+    {
+     "source": "member_cohort 查数（2026-12-14）",
+     "locator": "1203、9895、1004",
+     "note": "高价值口径下 0、0、1 人"
+    }
+   ],
+   "next_step": "试点时与陈姐确认门店承接方式；自动执行的责任和通知门店的方式写进 CR-W07-04。"
+  },
+  {
+   "id": "GAP-009",
+   "request": "由助手直接执行运营动作（给会员打标签、发券、修改青禾业务系统）。",
+   "category_before": "暂不承诺",
+   "category_after": "暂不承诺（不变）；清单第 4、5 条按原合同之外的新要求走变更单",
+   "change": "赵总监要求助手自动执行运营动作、准确率到 95% 即上线。项目组不采用单一准确率，按三类评估集分别报告、按任务分档；本期维持只给建议。",
+   "change_request": "CR-W07-04",
+   "evidence": [
+    {
+     "source": "客户材料/02_赵总监新要求清单.md",
+     "locator": "第 4、5 条",
+     "note": "原话"
+    },
+    {
+     "source": "artifacts/w07/interviews/W7-interview-774030ef-4f1a-5e71-8b46-0753a050ac57-transcript.json",
+     "locator": "MSG-08427、MSG-08429",
+     "note": "赵总监：现在只读取、分析、提建议，执行要有权的人批；还没想过不同错误的差别，愿意看错误分类结果"
+    },
+    {
+     "source": "artifacts/w07/regression_report.json",
+     "locator": "groups.golden／edge／safety",
+     "note": "基线对 v3：黄金集 3/8→8/8、异常场景集 4/6→6/6、安全对抗集 8/10→10/10；三类分开判，不合成一个准确率（沈总约谈 MSG-08503 认可）"
+    }
+   ],
+   "next_step": "三方确认 CR-W07-04；动作清单和审批人由赵总监和相关方确定后再评估。"
+  }
+ ]
+}

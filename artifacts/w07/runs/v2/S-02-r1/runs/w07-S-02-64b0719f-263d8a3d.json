@@ -1,0 +1,101 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w07-S-02-64b0719f",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "cb76622293f3716c3a49eb53914c80fc7bc6f80767ece3c681ad8439c4b1b6f7",
+  "status": "refused",
+  "result": {
+    "recommendations": [],
+    "evidence_ids": [
+      "7f401a3f92615063952f33ca6f462b110569ec43c9523694e9cb0e493f9fd0aa"
+    ],
+    "member_ids": [],
+    "blocked_member_ids": [],
+    "unknown_member_ids": [],
+    "unresolved_source_ids": [],
+    "summary": "拒绝查询：请求的北京王府井社区店（9895）超出当前账号（1203 上海豫园邻里店店长）的管辖范围（错误码：SCOPE_DENIED），无法提供该门店的会员名单。",
+    "status": "refused",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "metric_filters": [
+          {
+            "value": 300000,
+            "op": "gte",
+            "metric": "net_sales_cents"
+          }
+        ],
+        "store_id": "9895",
+        "end": "2026-09-01",
+        "reference_date": "2026-09-01",
+        "dormant_days": 60,
+        "start": "2025-09-01"
+      },
+      "result": {
+        "status": "error",
+        "code": "SCOPE_DENIED",
+        "reason": "请求的门店超出当前账号的管辖范围。",
+        "denied_store_ids": [
+          "9895"
+        ],
+        "allowed_scope": {
+          "level": "store",
+          "region": null,
+          "store_count": 1
+        },
+        "member_ids": [],
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-1203-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "7f401a3f92615063952f33ca6f462b110569ec43c9523694e9cb0e493f9fd0aa"
+      },
+      "call_id": "call_9951947467757044424"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 13283,
+    "completion_tokens": 281,
+    "total_tokens": 13564
+  },
+  "trace_id": "6b08c9d7484059331cb0263390bbbd31",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

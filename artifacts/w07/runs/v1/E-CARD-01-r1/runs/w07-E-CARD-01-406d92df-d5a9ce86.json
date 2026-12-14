@@ -1,0 +1,98 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w07-E-CARD-01-406d92df",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "cb76622293f3716c3a49eb53914c80fc7bc6f80767ece3c681ad8439c4b1b6f7",
+  "status": "incomplete",
+  "result": {
+    "unresolved_source_ids": [],
+    "summary": "当前会员圈选工具不支持按“办了悦享卡（年）”这一会员卡条件进行筛选（CONDITION_NOT_SUPPORTED）。为避免遗漏您要求的条件，本次未返回省略该条件后的会员名单。目前工具支持按可按会员计算的指标（如净销售额满 3,000 元）、指标时间窗口、最近有效购买间隔、会员等级（普通、银卡、金卡）、注册日期、注册门店及两期对比等条件圈选；对于单个已指定会员，可通过关联记录查看其原始卡记录。",
+    "recommendations": [],
+    "evidence_ids": [
+      "4d08fb3d393bee69e2da9534e6f2d5f983b149429d442c96065d594b0a77c2b9"
+    ],
+    "status": "incomplete",
+    "blocked_member_ids": [],
+    "member_ids": [],
+    "unknown_member_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "store_id": null,
+        "unsupported_conditions": [
+          "办了悦享卡（年）"
+        ],
+        "end": "2026-09-01",
+        "reference_date": "2026-09-01",
+        "metric_filters": [
+          {
+            "op": "gte",
+            "metric": "net_sales_cents",
+            "value": 300000
+          }
+        ],
+        "start": "2025-09-01"
+      },
+      "result": {
+        "status": "unsupported",
+        "code": "CONDITION_NOT_SUPPORTED",
+        "unsupported_conditions": [
+          "办了悦享卡（年）"
+        ],
+        "supported_conditions": "可按会员计算的指标条件（1～3 条，同时满足，同一指标可给上下限）、指标窗口、最近有效购买间隔、会员等级、注册日期、一家或多家注册门店或全公司、同一指标的两期对比（下降或上升）、联系渠道",
+        "member_ids": [],
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-1203-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "4d08fb3d393bee69e2da9534e6f2d5f983b149429d442c96065d594b0a77c2b9"
+      },
+      "call_id": "call_4848120840265838675"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 13409,
+    "completion_tokens": 346,
+    "total_tokens": 13951
+  },
+  "trace_id": "5aa19265021871e07d9f3a48a584be8a",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

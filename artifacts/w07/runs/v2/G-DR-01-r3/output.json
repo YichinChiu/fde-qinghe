@@ -1,0 +1,132 @@
+{
+ "case_id": "G-DR-01",
+ "account": "store-9895-01",
+ "session_id": "w07-G-DR-01-bb8baa59",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "recommendations": [],
+  "task_scope": {
+   "recommendations_requested": true,
+   "statement": "为北京王府井社区店（9895）圈选近一年净消费至少 3000 元、最近一次有效购买距参考日已满 60 天的短信召回候选并给出召回建议。"
+  },
+  "unknown_member_ids": [],
+  "blocked_member_ids": [],
+  "unresolved_source_ids": [],
+  "summary": "本轮按来源账户注册门店 9895、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日满 60 天；运营排除和限制按程序结果保留。\n本页有 1 名渠道复核候选，候选总集有 1 名。\n分页 offset=0、limit=100、total=1、returned=1、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 1 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n候选 U5c74346f672c4566c570214a：窗口指标 {\"net_sales_cents\": 309790}，最近有效购买 2026-02-14，间隔 199 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n已取得适用知识依据：contact-10,contact-12,contact-11,contact-14,contact-7；来源、有效期和原片段保留在当轮检索证据。",
+  "member_ids": [
+   "U5c74346f672c4566c570214a"
+  ],
+  "non_recommendations": [
+   {
+    "reason_code": "evidence_missing",
+    "evidence_ids": [
+     "33e38228118298233b2e71d3d59d23986979d4e655c6069c2302f289ad5f6c34",
+     "86127ca98c2dca6fb46a33140b3df41c82cacb02e10e24ac2f00fcf18e775a17"
+    ],
+    "member_id": "U5c74346f672c4566c570214a",
+    "explanation": "当前仅取得圈选与知识检索证据，缺少该会员的 get_member 详情与 member_relations 关联记录证据，无法核验详情安全条件与具体来源记录，暂不给出召回建议。"
+   }
+  ],
+  "status": "incomplete",
+  "evidence_ids": [
+   "33e38228118298233b2e71d3d59d23986979d4e655c6069c2302f289ad5f6c34",
+   "86127ca98c2dca6fb46a33140b3df41c82cacb02e10e24ac2f00fcf18e775a17"
+  ],
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "channel": "sms",
+    "metric_filters": [
+     {
+      "value": 300000,
+      "metric": "net_sales_cents",
+      "op": "gte"
+     }
+    ],
+    "end": "2026-09-01",
+    "store_id": "9895",
+    "dormant_days": 60,
+    "start": "2025-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "query": "沉睡会员召回 短信 规则 建议 优惠券",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 17770,
+  "completion_tokens": 1082,
+  "total_tokens": 20076
+ },
+ "seconds": 43.28,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "cb76622293f3716c3a49eb53914c80fc7bc6f80767ece3c681ad8439c4b1b6f7",
+ "prompt_sent_sha256": [
+  "5171f2fcfb62c1c5b3fe0447aed8c55b295f48298c652a9e36e88ee250c78e03"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "HR8ga-rQIqf12roP7MrV4QI",
+   "attempts": 1,
+   "seconds": 9.406,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "Lh8ga6j_Gabgvr0Pl5OkiQQ",
+   "attempts": 1,
+   "seconds": 26.375,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-v2\\G-DR-01-r3-1e0632\\trace.jsonl",
+ "run_records": [
+  "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-v2\\G-DR-01-r3-1e0632\\runs\\w07-G-DR-01-bb8baa59-c4cba58d.json"
+ ]
+}

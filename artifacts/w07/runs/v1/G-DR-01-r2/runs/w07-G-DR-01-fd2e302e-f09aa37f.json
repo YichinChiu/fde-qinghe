@@ -1,0 +1,836 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w07-G-DR-01-fd2e302e",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "cb76622293f3716c3a49eb53914c80fc7bc6f80767ece3c681ad8439c4b1b6f7",
+  "status": "completed",
+  "result": {
+    "recommendations": [
+      {
+        "member_id": "U5c74346f672c4566c570214a",
+        "knowledge_node_ids": [
+          "contact-10",
+          "contact-12",
+          "contact-11",
+          "contact-1",
+          "contact-14"
+        ],
+        "suggestion": "仅供业务复核的 sms 渠道候选 U5c74346f672c4566c570214a：窗口指标 {\"net_sales_cents\": 309790}，最近有效购买 2026-02-14，间隔 199 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS69567，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+        "evidence_ids": [
+          "4dd850ace6cf9587c2b1dd4303c5508bba1159750e178698eff87638cefb421a",
+          "bd234522d0707952fd67eb7598bbcee37f7521d36b4a720a6e39463a46716717",
+          "6477d6e68dda90bdebee85f2f85794e73542cb5382bdf0873328a06b754c47bd"
+        ]
+      }
+    ],
+    "task_scope": {
+      "statement": "为北京王府井社区店（9895）圈选近一年净消费至少3000元、最近一次有效购买距参考日已满60天的短信召回候选，并给出只读召回建议。",
+      "recommendations_requested": true
+    },
+    "status": "completed",
+    "unknown_member_ids": [],
+    "non_recommendations": [],
+    "blocked_member_ids": [],
+    "evidence_ids": [
+      "33e38228118298233b2e71d3d59d23986979d4e655c6069c2302f289ad5f6c34",
+      "6477d6e68dda90bdebee85f2f85794e73542cb5382bdf0873328a06b754c47bd",
+      "4dd850ace6cf9587c2b1dd4303c5508bba1159750e178698eff87638cefb421a",
+      "bd234522d0707952fd67eb7598bbcee37f7521d36b4a720a6e39463a46716717"
+    ],
+    "unresolved_source_ids": [],
+    "critical_facts": {
+      "cards": [],
+      "recommendation_decisions": [
+        {
+          "follow_up_requirements": [
+            {
+              "topic": "source_registration",
+              "source_ids": [
+                "POS:POS69567"
+              ],
+              "question": "补证这些来源账户的注册门店；不能用购买门店替代。",
+              "owner": "老周"
+            }
+          ],
+          "context_only_fields": [
+            "tier"
+          ],
+          "evidence_id": "4dd850ace6cf9587c2b1dd4303c5508bba1159750e178698eff87638cefb421a",
+          "actual_contact_authorized": false,
+          "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+          "operator": "all",
+          "member_id": "U5c74346f672c4566c570214a",
+          "result": true,
+          "conditions": {
+            "identity_verified": true,
+            "some_source_account_not_excluded": true,
+            "no_pending_operational_verification": true,
+            "recent_effective_purchase_present": true,
+            "recent_purchase_coverage_complete": true,
+            "selected_channel_has_no_known_restriction": true,
+            "member_not_excluded": true
+          }
+        }
+      ]
+    },
+    "member_ids": [
+      "U5c74346f672c4566c570214a"
+    ],
+    "summary": "本轮按来源账户注册门店 9895、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日满 60 天；运营排除和限制按程序结果保留。\n本页有 1 名渠道复核候选，候选总集有 1 名。\n分页 offset=0、limit=100、total=1、returned=1、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 1 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n候选 U5c74346f672c4566c570214a：窗口指标 {\"net_sales_cents\": 309790}，最近有效购买 2026-02-14，间隔 199 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n会员 U5c74346f672c4566c570214a：身份 verified，姓名 会员CBEEF6；原姓名 [\"会员CBEEF6\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"9895\"]；购买门店不能替代注册门店。最近有效购买 2026-02-14，间隔 199 天；沉睡阈值 60 天，gte，匹配 True，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10038454，crm_member_export.csv 第 38445 行，注册门店 9895。\n来源账户 POS:POS69567，pos_member_export.csv 第 37659 行，注册门店 未知／未提供。\n实际订单本页 11 笔／总数 11，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS69567，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-10,contact-12,contact-11,contact-1,contact-14；来源、有效期和原片段保留在当轮检索证据。",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "reference_date": "2026-09-01",
+        "end": "2026-09-01",
+        "start": "2025-09-01",
+        "store_id": "9895",
+        "dormant_days": 60,
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "channel": "sms"
+      },
+      "result": {
+        "status": "ok",
+        "coverage_complete": true,
+        "member_ids": [
+          "U5c74346f672c4566c570214a"
+        ],
+        "members": [
+          {
+            "member_id": "U5c74346f672c4566c570214a",
+            "metric_values": {
+              "net_sales_cents": 309790
+            },
+            "window": {
+              "start": "2025-09-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-02-14",
+            "dormant_days": 199,
+            "last_purchase_scope": "最近有效购买日期和天数只按当前账号管辖门店的订单显示，是否满足沉睡条件按全公司订单判断，当前账号看不到其他门店的订单明细。"
+          }
+        ],
+        "unknown_members": [],
+        "blocked_members": [],
+        "unresolved_sources": [],
+        "excluded_member_ids": [],
+        "condition_hit_member_ids": [
+          "U5c74346f672c4566c570214a"
+        ],
+        "condition_hit_count": 1,
+        "operational_excluded_count": 0,
+        "channels": {
+          "telephone": {
+            "eligible": 1,
+            "blocked": 0,
+            "unknown": 0
+          },
+          "sms": {
+            "eligible": 1,
+            "blocked": 0,
+            "unknown": 0
+          }
+        },
+        "channel": "sms",
+        "recency_condition": {
+          "dormant_days": 60,
+          "active_within_days": null,
+          "applied": true,
+          "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+        },
+        "store_scope": {
+          "store_ids": [
+            "9895"
+          ],
+          "mode": "single_store",
+          "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+        },
+        "attribute_conditions": {
+          "tiers": null,
+          "registered_from": null,
+          "registered_before_exclusive": null,
+          "applied": false,
+          "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+        },
+        "attribute_pending_members": {
+          "tier": [],
+          "registered_at": []
+        },
+        "comparison_condition": null,
+        "candidate_scope": {
+          "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+          "zero_value_members_omitted": false,
+          "metrics_whose_conditions_hold_at_zero": [],
+          "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+        },
+        "cohort_kind": "channel_candidates",
+        "eligible_count": 1,
+        "condition_analysis_count": null,
+        "financial_bucket_hits": 0,
+        "range_notice": {
+          "store_query_omits_unknown_registration": true,
+          "message": "注册门店未知的会员不能确定属于或不属于当前账号管辖的门店，未列入名单或待核。"
+        },
+        "actual_contact_authorized": false,
+        "result_scope": {
+          "coverage_complete": "recent_effective_purchase_window_only",
+          "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+          "financial_quarantine_review": "not_assessed",
+          "empty_candidates": "does_not_prove_absence_of_other_records"
+        },
+        "page": {
+          "total": 1,
+          "returned": 1,
+          "offset": 0,
+          "limit": 100,
+          "next_offset": null,
+          "complete": true,
+          "snapshot_token": "7c270441a1a4914438a90921ee031873c255c901c6f464bd628fb6cba54e2206"
+        },
+        "aggregate_evidence": {
+          "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+          "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+          "aggregate_parameters": [
+            300000
+          ],
+          "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+          "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+          "units": {
+            "net_sales_cents": "cents"
+          }
+        },
+        "rules_version": "qinghe-w05-rules-20261008.1",
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-9895-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "33e38228118298233b2e71d3d59d23986979d4e655c6069c2302f289ad5f6c34"
+      },
+      "call_id": "call_2650195846509886550"
+    },
+    {
+      "name": "retrieve_knowledge",
+      "args": {
+        "query": "沉睡会员 短信 召回 优惠券 建议 等级",
+        "reference_date": "2026-09-01"
+      },
+      "result": {
+        "status": "ok",
+        "hits": [
+          {
+            "node_id": "contact-10",
+            "quote": "| 会员当前上下文 | 可以给出的分析或建议 |\n| --- | --- |\n| 身份已核实、满足本轮条件，必要依据齐全且指定渠道未发现适用限制 | 说明消费和最近购买依据，列为供业务人员复核的联系候选；“未发现限制”不表述为已取得授权 |\n| 旧 POS 有近 60 天有效购买，合并后不满足沉睡条件 | 说明已覆盖的近期购买，不能继续按沉睡会员推荐召回 |\n| 明确限制联系，或确认属于本轮排除对象 | 说明不能推荐的具体依据，不提供绕过限制的联系方法 |\n| 身份、覆盖、核验或限制范围未决 | 说明还缺什么、影响哪个判断及应向谁核实，暂不确认适合联系 |",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 10
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 8
+          },
+          {
+            "node_id": "contact-12",
+            "quote": "本轮不提供优惠券、折扣、卡到期或效果承诺，不自动发券、发消息或写标签。执行方案由业务人员另行确认。",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 12
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 3
+          },
+          {
+            "node_id": "contact-11",
+            "quote": "业务说明用于结合实际会员上下文解释判断；只有通用策略文字，没有该会员的事实支持，不足以形成建议。回答应引用实际记录和本说明的适用条款及版本。即使没有合适联系对象，也可以给出核查或补数建议，不必编出一次营销动作。",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 11
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 2
+          },
+          {
+            "node_id": "contact-1",
+            "quote": "# 青禾优选：联系限制与建议说明",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 1
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 1
+          },
+          {
+            "node_id": "contact-14",
+            "quote": "材料中已经明确的规则可以直接使用。具体记录的渠道范围仍不清楚、多个账户限制存在冲突或出现本说明未覆盖的运营例外时，带来源记录向小林核实；账户是否属于同一会员的问题向老周核实。确认记录可以消除歧义，不能代替会员名单的实际计算。\n",
+            "source": {
+              "id": "contact",
+              "version": "v0.1",
+              "level": "usage",
+              "valid_from": "2026-08-31",
+              "valid_until": "2026-09-02",
+              "conditions": {},
+              "source_file": "05_联系限制与建议说明.md",
+              "source_sha256": "12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b",
+              "chunk": 14
+            },
+            "applicability": "applicable",
+            "missing_conditions": [],
+            "match_count": 1
+          }
+        ],
+        "knowledge_version": "qinghe-w05-rules-20261008.1",
+        "index_sha256": "f8cf30038fd8235323d20fdd4d6ecdbed5190df54ec5ec0f6bb330c1a159258c",
+        "hard_constraints_from_program": true,
+        "retrieval": "local keyword retrieval",
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-9895-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "6477d6e68dda90bdebee85f2f85794e73542cb5382bdf0873328a06b754c47bd"
+      },
+      "call_id": "call_2650195846509887341"
+    },
+    {
+      "name": "get_member",
+      "args": {
+        "member_id": "U5c74346f672c4566c570214a",
+        "channel": "sms",
+        "reference_date": "2026-09-01",
+        "dormant_days": 60
+      },
+      "result": {
+        "status": "ok",
+        "member_id": "U5c74346f672c4566c570214a",
+        "attributes": {
+          "member_id": "U5c74346f672c4566c570214a",
+          "display_name": "会员CBEEF6",
+          "names": [
+            "会员CBEEF6"
+          ],
+          "tier": "金卡",
+          "conflicts": [],
+          "source_ids": [
+            "CRM:QH10038454",
+            "POS:POS69567"
+          ],
+          "registered_stores": [
+            "9895"
+          ],
+          "sources": [
+            {
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_member_export.csv",
+              "source_row": 38445,
+              "field": "nm",
+              "raw_value": "会员CBEEF6",
+              "status": "present",
+              "value": "会员CBEEF6"
+            },
+            {
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_member_export.csv",
+              "source_row": 38445,
+              "field": "mobile",
+              "raw_value": "136****6150",
+              "status": "present",
+              "value": "136****6150"
+            },
+            {
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_member_export.csv",
+              "source_row": 38445,
+              "field": "lv",
+              "raw_value": "金卡",
+              "status": "present",
+              "value": "金卡"
+            },
+            {
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_member_export.csv",
+              "source_row": 38445,
+              "field": "reg_shop",
+              "raw_value": "9895",
+              "status": "present",
+              "value": "9895"
+            },
+            {
+              "source_id": "POS:POS69567",
+              "source_file": "pos_member_export.csv",
+              "source_row": 37659,
+              "field": "name",
+              "raw_value": "会员CBEEF6",
+              "status": "present",
+              "value": "会员CBEEF6"
+            },
+            {
+              "source_id": "POS:POS69567",
+              "source_file": "pos_member_export.csv",
+              "source_row": 37659,
+              "field": "mobile",
+              "raw_value": "136****6150",
+              "status": "present",
+              "value": "136****6150"
+            }
+          ],
+          "missing_fields": [],
+          "rule_version": "qinghe-w05-rules-20261008.1",
+          "identity_status": "verified"
+        },
+        "policy": {
+          "member_id": "U5c74346f672c4566c570214a",
+          "status": "ok",
+          "channels": {
+            "telephone": "no_known_restriction",
+            "sms": "no_known_restriction"
+          },
+          "restriction_evidence": [],
+          "member_excluded": false,
+          "account_exclusions": [],
+          "all_source_accounts_excluded": false,
+          "confirmed_exclusions": [],
+          "pending_verifications": [],
+          "verification_coverage_complete": true,
+          "actual_contact_authorized": false,
+          "requested_channel": null,
+          "rule_version": "qinghe-w05-rules-20261008.1"
+        },
+        "last_effective_purchase": "2026-02-14",
+        "dormant_days": 199,
+        "dormancy_condition": {
+          "threshold_days": 60,
+          "operator": "gte",
+          "matches": true,
+          "scope": "recent_effective_purchase_only; full_cohort_requires_member_cohort"
+        },
+        "recommendation_allowed": true,
+        "recommendation_decision": {
+          "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+          "operator": "all",
+          "conditions": {
+            "identity_verified": true,
+            "member_not_excluded": true,
+            "some_source_account_not_excluded": true,
+            "no_pending_operational_verification": true,
+            "recent_purchase_coverage_complete": true,
+            "recent_effective_purchase_present": true,
+            "selected_channel_has_no_known_restriction": true
+          },
+          "result": true,
+          "context_only_fields": [
+            "tier"
+          ],
+          "actual_contact_authorized": false
+        },
+        "presentation_scope": "current_member_facts_v1",
+        "recommendation_context_purpose": "knowledge_applicability_only; tier does not decide recommendation_allowed",
+        "follow_up_owners": {
+          "source_identity_and_registration": "老周",
+          "contact_channel_scope": "小林"
+        },
+        "follow_up_requirements": [
+          {
+            "topic": "source_registration",
+            "owner": "老周",
+            "source_ids": [
+              "POS:POS69567"
+            ],
+            "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+          }
+        ],
+        "recommendation_context": {
+          "channel": "sms",
+          "identity": "verified",
+          "tier": "金卡"
+        },
+        "coverage_complete": true,
+        "reference_date": "2026-09-01",
+        "actual_contact_authorized": false,
+        "last_purchase_scope": "最近有效购买日期和天数只按当前账号管辖门店的订单显示，是否满足沉睡条件按全公司订单判断，当前账号看不到其他门店的订单明细。",
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-9895-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "4dd850ace6cf9587c2b1dd4303c5508bba1159750e178698eff87638cefb421a"
+      },
+      "call_id": "call_7901614343860543262"
+    },
+    {
+      "name": "member_relations",
+      "args": {
+        "member_id": "U5c74346f672c4566c570214a"
+      },
+      "result": {
+        "status": "ok",
+        "member_id": "U5c74346f672c4566c570214a",
+        "accounts": [
+          {
+            "source_id": "CRM:QH10038454",
+            "system": "CRM",
+            "source_file": "crm_member_export.csv",
+            "source_row": 38445,
+            "registered_store": "9895",
+            "raw": {
+              "hy_id": "QH10038454",
+              "nm": "会员CBEEF6",
+              "lv": "金卡",
+              "stat": "1",
+              "src_ch": "系统导入",
+              "reg_shop": "9895",
+              "tag": "[标签未发送]"
+            }
+          },
+          {
+            "source_id": "POS:POS69567",
+            "system": "POS",
+            "source_file": "pos_member_export.csv",
+            "source_row": 37659,
+            "registered_store": null,
+            "raw": {
+              "pos_member_id": "POS69567",
+              "name": "会员CBEEF6"
+            }
+          }
+        ],
+        "registered_stores": [
+          "9895"
+        ],
+        "orders": [
+          {
+            "order_id": "CRM:O20260106000220",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-06",
+            "status": "paid",
+            "gross_cents": 30874,
+            "paid_cents": 24224,
+            "refund_cents": 0,
+            "quantity": 5,
+            "channel": "小程序",
+            "provenance": {
+              "order_id": "CRM:O20260106000220",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "102857"
+            }
+          },
+          {
+            "order_id": "CRM:O20260108000152",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-08",
+            "status": "paid",
+            "gross_cents": 17572,
+            "paid_cents": 14550,
+            "refund_cents": 0,
+            "quantity": 8,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260108000152",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "103250"
+            }
+          },
+          {
+            "order_id": "CRM:O20260109000061",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-09",
+            "status": "paid",
+            "gross_cents": 10838,
+            "paid_cents": 7594,
+            "refund_cents": 0,
+            "quantity": 6,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260109000061",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "103361"
+            }
+          },
+          {
+            "order_id": "CRM:O20260110000171",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-10",
+            "status": "paid",
+            "gross_cents": 28629,
+            "paid_cents": 23705,
+            "refund_cents": 0,
+            "quantity": 5,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260110000171",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "103719"
+            }
+          },
+          {
+            "order_id": "CRM:O20260112000195",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-12",
+            "status": "paid",
+            "gross_cents": 8774,
+            "paid_cents": 7612,
+            "refund_cents": 0,
+            "quantity": 3,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260112000195",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "104300"
+            }
+          },
+          {
+            "order_id": "CRM:O20260114000183",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-14",
+            "status": "paid",
+            "gross_cents": 15724,
+            "paid_cents": 14006,
+            "refund_cents": 0,
+            "quantity": 3,
+            "channel": "小程序",
+            "provenance": {
+              "order_id": "CRM:O20260114000183",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "104731"
+            }
+          },
+          {
+            "order_id": "CRM:O20260121000086",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-01-21",
+            "status": "paid",
+            "gross_cents": 14494,
+            "paid_cents": 12001,
+            "refund_cents": 0,
+            "quantity": 3,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260121000086",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "106372"
+            }
+          },
+          {
+            "order_id": "CRM:O20260208000090",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-02-08",
+            "status": "paid",
+            "gross_cents": 19307,
+            "paid_cents": 15526,
+            "refund_cents": 0,
+            "quantity": 4,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260208000090",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "111481"
+            }
+          },
+          {
+            "order_id": "CRM:O20260211000060",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-02-11",
+            "status": "paid",
+            "gross_cents": 33210,
+            "paid_cents": 27498,
+            "refund_cents": 0,
+            "quantity": 6,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260211000060",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "112556"
+            }
+          },
+          {
+            "order_id": "CRM:O20260213000262",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-02-13",
+            "status": "paid",
+            "gross_cents": 34130,
+            "paid_cents": 29830,
+            "refund_cents": 6745,
+            "quantity": 4,
+            "channel": "小程序",
+            "provenance": {
+              "order_id": "CRM:O20260213000262",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "113388"
+            }
+          },
+          {
+            "order_id": "CRM:O20260214000100",
+            "member_id": "U5c74346f672c4566c570214a",
+            "store_id": "9895",
+            "ordered_at": "2026-02-14",
+            "status": "paid",
+            "gross_cents": 34843,
+            "paid_cents": 29993,
+            "refund_cents": 0,
+            "quantity": 13,
+            "channel": "门店",
+            "provenance": {
+              "order_id": "CRM:O20260214000100",
+              "member_id": "U5c74346f672c4566c570214a",
+              "source_id": "CRM:QH10038454",
+              "source_file": "crm_order_export.csv",
+              "source_row": "113558"
+            }
+          }
+        ],
+        "cards": [],
+        "card_scope": "卡记录没有门店字段，无法判断是否属于本店，非总部账号不展示。",
+        "coverage": [
+          "2024-09-01",
+          "2026-09-01"
+        ],
+        "page": {
+          "total": 11,
+          "returned": 11,
+          "offset": 0,
+          "limit": 100,
+          "next_offset": null,
+          "complete": true
+        },
+        "order_scope": "只含当前账号管辖门店的订单，会员在其他门店的订单按现有系统权限不展示；召回资格仍按全公司订单判断，当前账号看不到其他门店的订单明细。",
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "store-9895-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "20bb775bd66c19449a05c5292a274969e7682f188233012c6b1edbecf9c7e4ee"
+        },
+        "evidence_id": "bd234522d0707952fd67eb7598bbcee37f7521d36b4a720a6e39463a46716717"
+      },
+      "call_id": "call_7901614343860542701"
+    }
+  ],
+  "steps": 3,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 36646,
+    "completion_tokens": 2270,
+    "total_tokens": 40170
+  },
+  "trace_id": "df7f11f2841b903bc6fc6d44da5e5850",
+  "account_id": "store-9895-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

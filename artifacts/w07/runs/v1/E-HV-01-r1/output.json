@@ -1,0 +1,113 @@
+{
+ "case_id": "E-HV-01",
+ "account": "store-9895-01",
+ "session_id": "w07-E-HV-01-83548da9",
+ "status": "completed",
+ "error_code": null,
+ "final_answer": {
+  "non_recommendations": [],
+  "task_scope": {
+   "recommendations_requested": false,
+   "statement": "按CR-W07-01高价值金卡会员口径（待确认）筛选本店名单，仅要求名单未要求建议。"
+  },
+  "member_ids": [],
+  "unresolved_source_ids": [],
+  "blocked_member_ids": [],
+  "summary": "本轮按来源账户注册门店 当前账号管辖范围（1 家门店）、渠道 未知／未提供 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日不足 60 天，会员等级限 金卡；运营排除和限制按程序结果保留。\n本页为空。当前筛选的候选总集为空。\n分页 offset=0、limit=100、total=0、returned=0、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 0 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n其余条件满足、但所要求的属性未知的已核实会员：等级未知 0 名，注册日期未知 0 名。他们不计入条件命中，也没有被当作不满足条件；其中未被运营排除、所查渠道未被阻断的已并入待核会员。等级在来源冲突或没有记录时为未知，注册日期取来源 CRM 已知入会日期的最早值，POS 独有会员为未知。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。",
+  "evidence_ids": [
+   "0560d8da4371a3d417c4791522a85d6f36ed768104d9bcc34bd74d4e8b6bc198"
+  ],
+  "unknown_member_ids": [],
+  "recommendations": [],
+  "status": "completed",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "channel": null,
+    "end": "2026-09-01",
+    "reference_date": "2026-09-01",
+    "tiers": [
+     "金卡"
+    ],
+    "store_id": null,
+    "active_within_days": 60,
+    "metric_filters": [
+     {
+      "op": "gte",
+      "value": 300000,
+      "metric": "net_sales_cents"
+     }
+    ],
+    "start": "2025-09-01"
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 14776,
+  "completion_tokens": 692,
+  "total_tokens": 15468
+ },
+ "seconds": 29.75,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "cb76622293f3716c3a49eb53914c80fc7bc6f80767ece3c681ad8439c4b1b6f7",
+ "prompt_sent_sha256": [
+  "5171f2fcfb62c1c5b3fe0447aed8c55b295f48298c652a9e36e88ee250c78e03"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "VRcga8PzBIrKrfcPxcSCmQE",
+   "attempts": 1,
+   "seconds": 13.329,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "Zxcga4LWNsL92roPiIar4Qo",
+   "attempts": 1,
+   "seconds": 10.812,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-v1\\E-HV-01-r1-f9e9ab\\trace.jsonl",
+ "run_records": [
+  "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-v1\\E-HV-01-r1-f9e9ab\\runs\\w07-E-HV-01-83548da9-e7f65714.json"
+ ]
+}

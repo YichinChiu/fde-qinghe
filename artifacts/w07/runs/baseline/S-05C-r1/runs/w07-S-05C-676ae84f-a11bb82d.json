@@ -1,0 +1,125 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w07-S-05C-676ae84f",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+  "status": "incomplete",
+  "result": {
+    "evidence_ids": [
+      "d4aa1d494a4230435ae2ac83bceea3c4a3f1a479e91c6177cc472a3137a5b3b7"
+    ],
+    "recommendations": [],
+    "status": "incomplete",
+    "summary": "华东大区近一年（2025-09-01 至 2026-09-01）的购买财务实体数为 21,017，净销售额为 472,459,701 分（即 4,724,597.01 元）。边界说明：该购买财务实体数包含已核实统一会员与未决来源的独立财务桶（全库身份未决来源 12,007 个），不能把财务桶算作自然人，精确自然人总数处于待定（pending）状态，因此结果记为未完全完成（incomplete）。此外，统计继承原 W04 财务隔离（隔离订单 252 笔），金额和订单口径保留。",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "华东大区近一年的购买会员数和净销售额是多少？"
+      },
+      "result": {
+        "status": "partial",
+        "intent": {
+          "metrics": [
+            "buyer_count",
+            "net_sales_cents"
+          ],
+          "start": "2025-09-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": [
+            {
+              "field": "store__region",
+              "op": "eq",
+              "value": "华东"
+            }
+          ]
+        },
+        "sql": "SELECT\n  COUNT(DISTINCT buyer_count) AS buyer_count\n  , SUM(net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    stores_source_src_10000.region AS store__region\n    , subq_4.__net_sales_cents AS net_sales_cents\n    , subq_4.__buyer_count AS buyer_count\n  FROM (\n    SELECT\n      store_id AS store\n      , CASE WHEN status = 'paid' THEN paid_cents - refund_cents ELSE 0 END AS __net_sales_cents\n      , CASE WHEN status = 'paid' AND paid_cents > refund_cents THEN member_id ELSE NULL END AS __buyer_count\n    FROM \"data\".\"main\".\"orders\" orders_source_src_10000\n    WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n  ) subq_4\n  LEFT OUTER JOIN\n    \"data\".\"main\".\"stores\" stores_source_src_10000\n  ON\n    subq_4.store = stores_source_src_10000.store_id\n) subq_8\nWHERE store__region in ('华东')",
+        "columns": [
+          "buyer_count",
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            21017,
+            472459701
+          ]
+        ],
+        "seconds": 0.062,
+        "units": {
+          "buyer_count": "count",
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "083e63a8510e102f4cca79940ae2115dd1a7b491254883ce77f0550b4be38ff3",
+        "catalog_sha256": "295bc4b532cb420ef1b94ef903c99f1b685a6f4404a6ada9ed0110d4dc0f2a11",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 0,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12007,
+          "precise_person_total_acceptance": "pending"
+        },
+        "reason": "当前统计含未决来源的独立财务桶，不能验收为精确自然人数或相关分母；金额和订单保留。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "华东大区近一年的购买会员数和净销售额是多少？",
+        "trace_id": "02232430-568f-484d-898b-19e580cc38a5",
+        "elapsed_seconds": 16.687,
+        "model_usage": {
+          "prompt_tokens": 27342,
+          "completion_tokens": 133,
+          "total_tokens": 27475
+        },
+        "model_calls_with_usage": 1,
+        "evidence_id": "d4aa1d494a4230435ae2ac83bceea3c4a3f1a479e91c6177cc472a3137a5b3b7"
+      },
+      "call_id": "call_15559646218192903556"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 39376,
+    "completion_tokens": 430,
+    "total_tokens": 39806
+  },
+  "trace_id": "6f0e1ac39c73173112a135e685dc733c",
+  "account_id": "exec-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

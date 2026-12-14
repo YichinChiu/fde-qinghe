@@ -1,0 +1,98 @@
+{
+ "case_id": "S-05C",
+ "account": "exec-01",
+ "session_id": "w07-S-05C-676ae84f",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "evidence_ids": [
+   "d4aa1d494a4230435ae2ac83bceea3c4a3f1a479e91c6177cc472a3137a5b3b7"
+  ],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "华东大区近一年（2025-09-01 至 2026-09-01）的购买财务实体数为 21,017，净销售额为 472,459,701 分（即 4,724,597.01 元）。边界说明：该购买财务实体数包含已核实统一会员与未决来源的独立财务桶（全库身份未决来源 12,007 个），不能把财务桶算作自然人，精确自然人总数处于待定（pending）状态，因此结果记为未完全完成（incomplete）。此外，统计继承原 W04 财务隔离（隔离订单 252 笔），金额和订单口径保留。",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "query_metrics",
+   "args": {
+    "question": "华东大区近一年的购买会员数和净销售额是多少？"
+   },
+   "status": "partial",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 39376,
+  "completion_tokens": 430,
+  "total_tokens": 39806
+ },
+ "seconds": 33.17,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "866c10cd07abe60f908b7f6637cda567231423e445098c93ba8d9548b286dd1e",
+ "prompt_sent_sha256": [
+  "4c349b168e17c440c028961c0fd88bc7d2cdab78214c77baf32d6da079c3c0f1",
+  "8e02d5a850ae19ad542baf36bff9e006d8b45e00164185722cf533a8530ad162"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "iBMga8CMDYGb1e8P05KfoQQ",
+   "attempts": 1,
+   "seconds": 4.641,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "metrics_intent",
+   "response_id": "jxMga5r_De2v9tMPwfW3mAg",
+   "attempts": 1,
+   "seconds": 12.406,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "nxMga4HxNpDe9tMP6rTtyAM",
+   "attempts": 1,
+   "seconds": 9.406,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-baseline\\S-05C-r1-fb4601\\trace.jsonl",
+ "run_records": [
+  "D:\\workspace\\01_Projects\\FDE_1024102\\project\\工程\\w07-work\\fde-student-w07-eval-candidate-20261025.8\\work\\pf\\out-baseline\\S-05C-r1-fb4601\\runs\\w07-S-05C-676ae84f-a11bb82d.json"
+ ]
+}
