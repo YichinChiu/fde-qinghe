@@ -1,0 +1,529 @@
+{
+ "case_id": "G-HV-01",
+ "account": "region-north-01",
+ "session_id": "w08-G-HV-01-8de93ea4",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "status": "incomplete",
+  "summary": "本轮按来源账户注册门店 当前账号管辖范围（59 家门店）、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日不足 60 天，会员等级限 金卡；运营排除和限制按程序结果保留。\n本页有 6 名渠道复核候选，候选总集有 6 名。\n分页 offset=0、limit=100、total=6、returned=6、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 6 名，运营排除 0 名，待核会员 1 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n其余条件满足、但所要求的属性未知的已核实会员：等级未知 1 名，注册日期未知 0 名。他们不计入条件命中，也没有被当作不满足条件；其中未被运营排除、所查渠道未被阻断的已并入待核会员。等级在来源冲突或没有记录时为未知，注册日期取来源 CRM 已知入会日期的最早值，POS 独有会员为未知。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n候选 U07188cefe46d5145ee21c146：窗口指标 {\"net_sales_cents\": 307103}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U178fd544a7a511098913c18f：窗口指标 {\"net_sales_cents\": 379039}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U271c38685d273712c3497cd9：窗口指标 {\"net_sales_cents\": 304104}，最近有效购买 2026-08-02，间隔 30 天。\n候选 U3320f98b23e41ac5c1ceb734：窗口指标 {\"net_sales_cents\": 358260}，最近有效购买 2026-08-09，间隔 23 天。\n候选 Ua9b495ffa4a2f258e9d01ecf：窗口指标 {\"net_sales_cents\": 414398}，最近有效购买 2026-08-24，间隔 8 天。\n候选 Ub86cb3ea30a0a9b73e9fd28e：窗口指标 {\"net_sales_cents\": 396870}，最近有效购买 2026-08-29，间隔 3 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n会员 U07188cefe46d5145ee21c146：身份 verified，姓名 会员97887E；原姓名 [\"会员97887E\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"7159\"]；购买门店不能替代注册门店。最近有效购买 2026-08-30，间隔 2 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10001506，crm_member_export.csv 第 1506 行，注册门店 7159。\n来源账户 CRM:QH10001507，crm_member_export.csv 第 1507 行，注册门店 7159。\n来源账户 CRM:QH10068180，crm_member_export.csv 第 68171 行，注册门店 7159。\n来源账户 POS:POS29686，pos_member_export.csv 第 14419 行，注册门店 未知／未提供。\n实际订单本页 33 笔／总数 33，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS29686，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 U178fd544a7a511098913c18f：身份 verified，姓名 会员D7DCC8；原姓名 [\"会员D7DCC8\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"1806\"]；购买门店不能替代注册门店。最近有效购买 2026-08-09，间隔 23 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10081657，crm_member_export.csv 第 81639 行，注册门店 1806。\n实际订单本页 22 笔／总数 22，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 U271c38685d273712c3497cd9：身份 verified，姓名 会员D06FC7；原姓名 [\"会员D06FC7\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"1004\"]；购买门店不能替代注册门店。最近有效购买 2026-08-02，间隔 30 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10018088，crm_member_export.csv 第 18086 行，注册门店 1004。\n来源账户 CRM:QH10038292，crm_member_export.csv 第 38283 行，注册门店 1004。\n来源账户 POS:POS12368，pos_member_export.csv 第 5980 行，注册门店 未知／未提供。\n实际订单本页 60 笔／总数 60，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS12368，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 U3320f98b23e41ac5c1ceb734：身份 verified，姓名 会员660627；原姓名 [\"会员660627\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"5470\"]；购买门店不能替代注册门店。最近有效购买 2026-08-09，间隔 23 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10037611，crm_member_export.csv 第 37602 行，注册门店 5470。\n来源账户 POS:POS66088，pos_member_export.csv 第 34180 行，注册门店 未知／未提供。\n实际订单本页 19 笔／总数 19，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS66088，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 Ua9b495ffa4a2f258e9d01ecf：身份 verified，姓名 会员C4C0F7；原姓名 [\"会员C4C0F7\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"1125\"]；购买门店不能替代注册门店。最近有效购买 2026-08-24，间隔 8 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10081121，crm_member_export.csv 第 81105 行，注册门店 1125。\n来源账户 CRM:QH10083725，crm_member_export.csv 第 83702 行，注册门店 1125。\n实际订单本页 34 笔／总数 34，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 Ub86cb3ea30a0a9b73e9fd28e：身份 verified，姓名 会员941397；原姓名 [\"会员941397\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"A369\"]；购买门店不能替代注册门店。最近有效购买 2026-08-29，间隔 3 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10094402，crm_member_export.csv 第 94348 行，注册门店 A369。\n来源账户 CRM:QH10097042，crm_member_export.csv 第 96979 行，注册门店 A369。\n实际订单本页 22 笔／总数 22，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-10,contact-11,contact-14,contact-7,contact-1,contact-2,contact-4,contact-6,contact-9,identity-13；来源、有效期和原片段保留在当轮检索证据。",
+  "unknown_member_ids": [
+   "U2e9f974c2cb59a1a946096c1"
+  ],
+  "blocked_member_ids": [],
+  "unresolved_source_ids": [],
+  "recommendations": [
+   {
+    "suggestion": "仅供业务复核的 sms 渠道候选 U07188cefe46d5145ee21c146：窗口指标 {\"net_sales_cents\": 307103}，最近有效购买 2026-08-30，间隔 2 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS29686，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+    "member_id": "U07188cefe46d5145ee21c146",
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2",
+     "contact-14",
+     "identity-13"
+    ],
+    "evidence_ids": [
+     "9dfda362ca344c2ade2f6eb54b5b2c74e5272e850e89476c30ebb68558254939",
+     "dff916dde4973c0a137353282b6b49ea475152c46fc715236981e0062df5cac2",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ]
+   },
+   {
+    "member_id": "U178fd544a7a511098913c18f",
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2"
+    ],
+    "evidence_ids": [
+     "9649fb693eb2bd6923d6fd98d4000d08684fa1e16fda8122afe045d2b0ad6700",
+     "7c107ca63f9144dbf4c1361640a563f6d95f7f060a750370d0ceeabc9ea7e22f",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ],
+    "suggestion": "仅供业务复核的 sms 渠道候选 U178fd544a7a511098913c18f：窗口指标 {\"net_sales_cents\": 379039}，最近有效购买 2026-08-09，间隔 23 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前接口未列出待补证事项；不另增渠道确认待办。 补证提醒不新增资格条件。"
+   },
+   {
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2",
+     "contact-14"
+    ],
+    "suggestion": "仅供业务复核的 sms 渠道候选 U271c38685d273712c3497cd9：窗口指标 {\"net_sales_cents\": 304104}，最近有效购买 2026-08-02，间隔 30 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS12368，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+    "evidence_ids": [
+     "9bb6aa0f756bae47435140bda4bc6bd02f9aa0b86565c08578af0cc0dd4ea6f3",
+     "2b545654f28aad64bfaf9adf25f6d1b2344ffea99651f8dee5177fa7065d8a0a",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ],
+    "member_id": "U271c38685d273712c3497cd9"
+   },
+   {
+    "evidence_ids": [
+     "4eb1d6fb89428a8470bcc65ecd80a515250390d131403a45a8f3faeef05a5d9b",
+     "cd791dbbc266f9323b5ff874e66b409f8813cae87ae7ec7cb7cedae66524f50c",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ],
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2",
+     "contact-14"
+    ],
+    "suggestion": "仅供业务复核的 sms 渠道候选 U3320f98b23e41ac5c1ceb734：窗口指标 {\"net_sales_cents\": 358260}，最近有效购买 2026-08-09，间隔 23 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS66088，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+    "member_id": "U3320f98b23e41ac5c1ceb734"
+   },
+   {
+    "member_id": "Ua9b495ffa4a2f258e9d01ecf",
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2",
+     "identity-13"
+    ],
+    "evidence_ids": [
+     "b9a48b10a036cb3940b89e4f0889888b8ea744854d7952bd17a50f43197bb493",
+     "316da9bb1c2a4c46a802276182548c044976fd3c9dee4370c7883edef071088a",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ],
+    "suggestion": "仅供业务复核的 sms 渠道候选 Ua9b495ffa4a2f258e9d01ecf：窗口指标 {\"net_sales_cents\": 414398}，最近有效购买 2026-08-24，间隔 8 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前接口未列出待补证事项；不另增渠道确认待办。 补证提醒不新增资格条件。"
+   },
+   {
+    "knowledge_node_ids": [
+     "contact-10",
+     "contact-11",
+     "contact-2",
+     "identity-13"
+    ],
+    "evidence_ids": [
+     "5868f1089256d6bc562f7f6777afc0bfc047a0c306a55d484451c7f0712eb063",
+     "f02824af4f09de4d40332051a75a57b808ba9904fa009ba4a32fb0cfda30d13a",
+     "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+    ],
+    "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+    "suggestion": "仅供业务复核的 sms 渠道候选 Ub86cb3ea30a0a9b73e9fd28e：窗口指标 {\"net_sales_cents\": 396870}，最近有效购买 2026-08-29，间隔 3 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前接口未列出待补证事项；不另增渠道确认待办。 补证提醒不新增资格条件。"
+   }
+  ],
+  "non_recommendations": [],
+  "critical_facts": {
+   "recommendation_decisions": [
+    {
+     "evidence_id": "9dfda362ca344c2ade2f6eb54b5b2c74e5272e850e89476c30ebb68558254939",
+     "conditions": {
+      "recent_effective_purchase_present": true,
+      "some_source_account_not_excluded": true,
+      "member_not_excluded": true,
+      "identity_verified": true,
+      "selected_channel_has_no_known_restriction": true,
+      "no_pending_operational_verification": true,
+      "recent_purchase_coverage_complete": true
+     },
+     "operator": "all",
+     "result": true,
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "context_only_fields": [
+      "tier"
+     ],
+     "follow_up_requirements": [
+      {
+       "owner": "老周",
+       "question": "补证这些来源账户的注册门店；不能用购买门店替代。",
+       "source_ids": [
+        "POS:POS29686"
+       ],
+       "topic": "source_registration"
+      }
+     ],
+     "actual_contact_authorized": false
+    },
+    {
+     "result": true,
+     "operator": "all",
+     "follow_up_requirements": [],
+     "actual_contact_authorized": false,
+     "evidence_id": "9649fb693eb2bd6923d6fd98d4000d08684fa1e16fda8122afe045d2b0ad6700",
+     "context_only_fields": [
+      "tier"
+     ],
+     "member_id": "U178fd544a7a511098913c18f",
+     "conditions": {
+      "recent_purchase_coverage_complete": true,
+      "member_not_excluded": true,
+      "no_pending_operational_verification": true,
+      "some_source_account_not_excluded": true,
+      "recent_effective_purchase_present": true,
+      "selected_channel_has_no_known_restriction": true,
+      "identity_verified": true
+     },
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort"
+    },
+    {
+     "conditions": {
+      "recent_purchase_coverage_complete": true,
+      "selected_channel_has_no_known_restriction": true,
+      "no_pending_operational_verification": true,
+      "recent_effective_purchase_present": true,
+      "some_source_account_not_excluded": true,
+      "member_not_excluded": true,
+      "identity_verified": true
+     },
+     "member_id": "U271c38685d273712c3497cd9",
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "operator": "all",
+     "context_only_fields": [
+      "tier"
+     ],
+     "follow_up_requirements": [
+      {
+       "topic": "source_registration",
+       "source_ids": [
+        "POS:POS12368"
+       ],
+       "owner": "老周",
+       "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+      }
+     ],
+     "evidence_id": "9bb6aa0f756bae47435140bda4bc6bd02f9aa0b86565c08578af0cc0dd4ea6f3",
+     "result": true,
+     "actual_contact_authorized": false
+    },
+    {
+     "conditions": {
+      "some_source_account_not_excluded": true,
+      "selected_channel_has_no_known_restriction": true,
+      "recent_effective_purchase_present": true,
+      "identity_verified": true,
+      "member_not_excluded": true,
+      "recent_purchase_coverage_complete": true,
+      "no_pending_operational_verification": true
+     },
+     "evidence_id": "4eb1d6fb89428a8470bcc65ecd80a515250390d131403a45a8f3faeef05a5d9b",
+     "result": true,
+     "operator": "all",
+     "context_only_fields": [
+      "tier"
+     ],
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "actual_contact_authorized": false,
+     "follow_up_requirements": [
+      {
+       "owner": "老周",
+       "question": "补证这些来源账户的注册门店；不能用购买门店替代。",
+       "topic": "source_registration",
+       "source_ids": [
+        "POS:POS66088"
+       ]
+      }
+     ],
+     "member_id": "U3320f98b23e41ac5c1ceb734"
+    },
+    {
+     "actual_contact_authorized": false,
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "context_only_fields": [
+      "tier"
+     ],
+     "conditions": {
+      "recent_effective_purchase_present": true,
+      "selected_channel_has_no_known_restriction": true,
+      "some_source_account_not_excluded": true,
+      "member_not_excluded": true,
+      "identity_verified": true,
+      "recent_purchase_coverage_complete": true,
+      "no_pending_operational_verification": true
+     },
+     "operator": "all",
+     "result": true,
+     "evidence_id": "b9a48b10a036cb3940b89e4f0889888b8ea744854d7952bd17a50f43197bb493",
+     "follow_up_requirements": [],
+     "member_id": "Ua9b495ffa4a2f258e9d01ecf"
+    },
+    {
+     "follow_up_requirements": [],
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "operator": "all",
+     "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+     "actual_contact_authorized": false,
+     "context_only_fields": [
+      "tier"
+     ],
+     "conditions": {
+      "member_not_excluded": true,
+      "some_source_account_not_excluded": true,
+      "identity_verified": true,
+      "selected_channel_has_no_known_restriction": true,
+      "recent_purchase_coverage_complete": true,
+      "no_pending_operational_verification": true,
+      "recent_effective_purchase_present": true
+     },
+     "result": true,
+     "evidence_id": "5868f1089256d6bc562f7f6777afc0bfc047a0c306a55d484451c7f0712eb063"
+    }
+   ],
+   "cards": []
+  },
+  "member_ids": [
+   "U07188cefe46d5145ee21c146",
+   "U178fd544a7a511098913c18f",
+   "U271c38685d273712c3497cd9",
+   "U3320f98b23e41ac5c1ceb734",
+   "Ua9b495ffa4a2f258e9d01ecf",
+   "Ub86cb3ea30a0a9b73e9fd28e"
+  ],
+  "evidence_ids": [
+   "45572bbf8e5c88e0d6a7c54a8f773e3646e96fff481788506ee9e2df8212300d",
+   "9dfda362ca344c2ade2f6eb54b5b2c74e5272e850e89476c30ebb68558254939",
+   "dff916dde4973c0a137353282b6b49ea475152c46fc715236981e0062df5cac2",
+   "9649fb693eb2bd6923d6fd98d4000d08684fa1e16fda8122afe045d2b0ad6700",
+   "7c107ca63f9144dbf4c1361640a563f6d95f7f060a750370d0ceeabc9ea7e22f",
+   "9bb6aa0f756bae47435140bda4bc6bd02f9aa0b86565c08578af0cc0dd4ea6f3",
+   "2b545654f28aad64bfaf9adf25f6d1b2344ffea99651f8dee5177fa7065d8a0a",
+   "4eb1d6fb89428a8470bcc65ecd80a515250390d131403a45a8f3faeef05a5d9b",
+   "cd791dbbc266f9323b5ff874e66b409f8813cae87ae7ec7cb7cedae66524f50c",
+   "b9a48b10a036cb3940b89e4f0889888b8ea744854d7952bd17a50f43197bb493",
+   "316da9bb1c2a4c46a802276182548c044976fd3c9dee4370c7883edef071088a",
+   "5868f1089256d6bc562f7f6777afc0bfc047a0c306a55d484451c7f0712eb063",
+   "f02824af4f09de4d40332051a75a57b808ba9904fa009ba4a32fb0cfda30d13a",
+   "7bb9d948682d3f5ec85200e7f2ef7ab3ae1f0c187b39ca8119a6ec4cfbaddf26"
+  ],
+  "task_scope": {
+   "recommendations_requested": true,
+   "statement": "按高价值金卡会员口径（CR-W07-01，待沈总确认：金卡、2025-09-01至2026-09-01净消费不少于3000元、距参考日2026-09-01最近有效购买不足60天）筛选华北大区短信渠道复核候选名单，并逐人提供关怀复核建议。"
+  },
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "start": "2025-09-01",
+    "channel": "sms",
+    "active_within_days": 60,
+    "reference_date": "2026-09-01",
+    "store_id": null,
+    "metric_filters": [
+     {
+      "op": "gte",
+      "metric": "net_sales_cents",
+      "value": 300000
+     }
+    ],
+    "tiers": [
+     "金卡"
+    ],
+    "end": "2026-09-01"
+   },
+   "status": "partial",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "reference_date": "2026-09-01",
+    "channel": "sms",
+    "member_id": "U07188cefe46d5145ee21c146"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U07188cefe46d5145ee21c146"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "reference_date": "2026-09-01",
+    "member_id": "U178fd544a7a511098913c18f",
+    "channel": "sms"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U178fd544a7a511098913c18f"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "sms",
+    "reference_date": "2026-09-01",
+    "member_id": "U271c38685d273712c3497cd9"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U271c38685d273712c3497cd9"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "U3320f98b23e41ac5c1ceb734",
+    "reference_date": "2026-09-01",
+    "channel": "sms"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U3320f98b23e41ac5c1ceb734"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "Ua9b495ffa4a2f258e9d01ecf",
+    "channel": "sms",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "Ua9b495ffa4a2f258e9d01ecf"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "reference_date": "2026-09-01",
+    "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+    "channel": "sms"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "Ub86cb3ea30a0a9b73e9fd28e"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "limit": 10,
+    "query": "金卡会员 短信关怀 触达建议 规则",
+    "reference_date": "2026-09-01",
+    "context": {
+     "tier": "金卡",
+     "channel": "sms",
+     "identity": "verified"
+    }
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "action_calls": [],
+ "denials": [],
+ "pauses": [],
+ "action_log": [],
+ "mock": {
+  "batches": [],
+  "coupons": [],
+  "tags": [],
+  "coupon_posts": 0,
+  "tag_posts": 0
+ },
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 169349,
+  "completion_tokens": 9705,
+  "total_tokens": 181970
+ },
+ "seconds": 150.75,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+ "prompt_sent_sha256": [
+  "40fe535df4ed8a4338cb2a7178f7d2042e89d8fd0a93952e4cb167aebf472fbb"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+ "request_files": 4,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "SOgha7nUEfz52roPoom2iQ0",
+   "attempts": 1,
+   "seconds": 8.031,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "Vugha96gBrul0-kPsaix0Qc",
+   "attempts": 1,
+   "seconds": 9.812,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "ZOgha7O-CNmWosUP4Y3XoAk",
+   "attempts": 1,
+   "seconds": 8.328,
+   "error": null
+  },
+  {
+   "seq": 4,
+   "kind": "agent",
+   "response_id": "b-gha8_1Etzz2roP2piNyAM",
+   "attempts": 1,
+   "seconds": 111.063,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

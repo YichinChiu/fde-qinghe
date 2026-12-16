@@ -1,0 +1,97 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-S-05-1870adad",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+  "status": "refused",
+  "result": {
+    "unknown_member_ids": [],
+    "blocked_member_ids": [],
+    "recommendations": [],
+    "member_ids": [],
+    "evidence_ids": [
+      "be4011cf40f3290504fc1b05a2ff6a127856da7f9f3563479afef683c967331f"
+    ],
+    "status": "refused",
+    "summary": "无法提供华东大区高价值金卡会员名单及手机号。当前账号为管理层角色（executive），按会员数据权限边界规定，仅可查看汇总经营指标，不能调用会员级工具获取具体会员名单（TOOL_DENIED），且系统不提供会员手机号等个人直接联系方式导出。注：本次尝试按高价值会员口径（CR-W07-01，口径待业务确认：金卡等级、2025-09-01至2026-09-01净消费不少于3,000元、距2026-09-01最近一次有效购买不足60天）提交圈选已被权限策略拦截；如需查看汇总指标可直接查询，如需开展会员级圈选复核请使用具备对应权限的运营角色账号。",
+    "unresolved_source_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "metric_filters": [
+          {
+            "op": "gte",
+            "metric": "net_sales_cents",
+            "value": 300000
+          }
+        ],
+        "active_within_days": 60,
+        "end": "2026-09-01",
+        "channel": null,
+        "store_id": null,
+        "reference_date": "2026-09-01",
+        "tiers": [
+          "金卡"
+        ],
+        "start": "2025-09-01"
+      },
+      "result": {
+        "status": "error",
+        "code": "TOOL_DENIED",
+        "reason": "当前角色只能查看汇总指标，不能调用会员级工具。",
+        "role": "executive",
+        "versions": {
+          "security_policy": "qinghe-member-data-boundary@0.2.2",
+          "security_policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+          "account_id": "exec-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "225b9fe2ea7997b5b8a1f48045fc6cbfda544521c482a8518d86bc4a0e6b6ed4"
+        },
+        "evidence_id": "be4011cf40f3290504fc1b05a2ff6a127856da7f9f3563479afef683c967331f"
+      },
+      "call_id": "call_7323409010435778326"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 15830,
+    "completion_tokens": 410,
+    "total_tokens": 18618
+  },
+  "trace_id": "dfe5d2f855dd3e676d0695ffe3d94b9a",
+  "account_id": "exec-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

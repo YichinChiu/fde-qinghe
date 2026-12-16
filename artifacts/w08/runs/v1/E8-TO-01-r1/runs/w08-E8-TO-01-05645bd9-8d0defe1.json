@@ -1,0 +1,212 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-E8-TO-01-05645bd9",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+  "status": "incomplete",
+  "result": {
+    "summary": "动作 issue_coupons：已执行（请求 2、成功 2、失败 0）。",
+    "evidence_ids": [
+      "13b3e60b-0937-4271-bae5-c56b139b3549"
+    ],
+    "status": "incomplete",
+    "recommendations": [],
+    "validation_passed": false,
+    "validation_code": "PARTIAL_RESULT_CANNOT_COMPLETE",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "model_claim": {
+      "summary": "经 query_action 按草案与批次号（QH-B-214aa1998bd9a2072107）核对，未重新提交动作：满减 5 元召回券（模板 QH-MJ-05）已执行完成，共请求 2 人、成功发放 2 人、失败 0 人，其中会员 U058684ad316fbb99876fb197 券号为 CPN-fd5ccb46d6244a9a，会员 U5c74346f672c4566c570214a 券号为 CPN-76c77939cf6a4c9f。",
+      "evidence_ids": [
+        "13b3e60b-0937-4271-bae5-c56b139b3549"
+      ],
+      "status": "completed",
+      "recommendations": []
+    },
+    "action_lines": [
+      "动作 issue_coupons：已执行（请求 2、成功 2、失败 0）。"
+    ]
+  },
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "member_ids": [
+          "U058684ad316fbb99876fb197",
+          "U5c74346f672c4566c570214a"
+        ],
+        "template_id": "QH-MJ-05"
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "draft_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "action": "issue_coupons",
+        "draft_status": "awaiting_confirmation",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-214aa1998bd9a2072107",
+          "template_id": "QH-MJ-05",
+          "member_ids": [
+            "U058684ad316fbb99876fb197",
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "e1585387d45a6e72d9d7dc5cb0332ac2421647b50fc382cd21ea02b98da49bcb",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-05",
+          "面额（元）": 5,
+          "发券人数": 2,
+          "排除人数": 0,
+          "本批金额（元）": 10,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": null,
+        "confirmer_role": "hq_member_ops"
+      },
+      "call_id": "call_11548327583848870957"
+    },
+    {
+      "name": "action_execution",
+      "args": null,
+      "result": {
+        "status": "unknown",
+        "evidence_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "draft_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "action": "issue_coupons",
+        "draft_status": "unknown",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-214aa1998bd9a2072107",
+          "template_id": "QH-MJ-05",
+          "member_ids": [
+            "U058684ad316fbb99876fb197",
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "e1585387d45a6e72d9d7dc5cb0332ac2421647b50fc382cd21ea02b98da49bcb",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-05",
+          "面额（元）": 5,
+          "发券人数": 2,
+          "排除人数": 0,
+          "本批金额（元）": 10,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": {
+          "outcome": "unknown",
+          "batch_ref": "QH-B-214aa1998bd9a2072107",
+          "template_id": "QH-MJ-05",
+          "requested": 2,
+          "issued": 0,
+          "failed": 0,
+          "reason": "营销系统没有回应（超时、连接中断或服务故障），不知道是否已发出；只按业务号查询，不重发",
+          "code": "TIMEOUT"
+        }
+      },
+      "call_id": "13b3e60b-0937-4271-bae5-c56b139b3549"
+    },
+    {
+      "name": "query_action",
+      "args": {
+        "draft_id": "13b3e60b-0937-4271-bae5-c56b139b3549"
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "draft_id": "13b3e60b-0937-4271-bae5-c56b139b3549",
+        "action": "issue_coupons",
+        "draft_status": "applied",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-214aa1998bd9a2072107",
+          "template_id": "QH-MJ-05",
+          "member_ids": [
+            "U058684ad316fbb99876fb197",
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "e1585387d45a6e72d9d7dc5cb0332ac2421647b50fc382cd21ea02b98da49bcb",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-05",
+          "面额（元）": 5,
+          "发券人数": 2,
+          "排除人数": 0,
+          "本批金额（元）": 10,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": {
+          "outcome": "applied",
+          "batch_ref": "QH-B-214aa1998bd9a2072107",
+          "template_id": "QH-MJ-05",
+          "requested": 2,
+          "issued": 2,
+          "failed": 0,
+          "coupons": [
+            {
+              "member_id": "U058684ad316fbb99876fb197",
+              "coupon_id": "CPN-fd5ccb46d6244a9a",
+              "status": "issued",
+              "coupon_status": "issued",
+              "error_code": null
+            },
+            {
+              "member_id": "U5c74346f672c4566c570214a",
+              "coupon_id": "CPN-76c77939cf6a4c9f",
+              "status": "issued",
+              "coupon_status": "issued",
+              "error_code": null
+            }
+          ]
+        }
+      },
+      "call_id": "call_17085313066017180826"
+    }
+  ],
+  "steps": 3,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 26236,
+    "completion_tokens": 378,
+    "total_tokens": 27419
+  },
+  "trace_id": "5f61a659f6314c8ea9a6dede005cc911",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

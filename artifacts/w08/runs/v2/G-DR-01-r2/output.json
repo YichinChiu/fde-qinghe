@@ -1,0 +1,209 @@
+{
+ "case_id": "G-DR-01",
+ "account": "store-9895-01",
+ "session_id": "w08-G-DR-01-8e85ee90",
+ "status": "completed",
+ "error_code": null,
+ "final_answer": {
+  "unresolved_source_ids": [],
+  "summary": "本轮按来源账户注册门店 9895、渠道 sms 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日满 60 天；运营排除和限制按程序结果保留。\n本页有 1 名渠道复核候选，候选总集有 1 名。\n分页 offset=0、limit=100、total=1、returned=1、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 1 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n候选 U5c74346f672c4566c570214a：窗口指标 {\"net_sales_cents\": 309790}，最近有效购买 2026-02-14，间隔 199 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n会员 U5c74346f672c4566c570214a：身份 verified，姓名 会员05B780；原姓名 [\"会员05B780\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"9895\"]；购买门店不能替代注册门店。最近有效购买 2026-02-14，间隔 199 天；沉睡阈值 60 天，gte，匹配 True，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10038454，crm_member_export.csv 第 38445 行，注册门店 9895。\n来源账户 POS:POS69567，pos_member_export.csv 第 37659 行，注册门店 未知／未提供。\n实际订单本页 11 笔／总数 11，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS69567，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-10,operations-4,contact-11,contact-1,contact-2；来源、有效期和原片段保留在当轮检索证据。",
+  "non_recommendations": [],
+  "recommendations": [
+   {
+    "knowledge_node_ids": [
+     "contact-10",
+     "operations-4",
+     "contact-11",
+     "contact-1",
+     "contact-2"
+    ],
+    "suggestion": "仅供业务复核的 sms 渠道候选 U5c74346f672c4566c570214a：窗口指标 {\"net_sales_cents\": 309790}，最近有效购买 2026-02-14，间隔 199 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS69567，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+    "evidence_ids": [
+     "48c0581230b601f84c6099491afa4b86566f036e7bf944b42c70ab016e99fe50",
+     "598b8cbdbda7d4c3e217fcda3afe59c6355d6ec76ac5763e0a24e253511f421f",
+     "65f98d96f2cdca976ca25f6504db636c2db4c44c36ac48475e7d74d9f8012ddc"
+    ],
+    "member_id": "U5c74346f672c4566c570214a"
+   }
+  ],
+  "unknown_member_ids": [],
+  "task_scope": {
+   "statement": "为北京王府井社区店（9895）圈选近一年净消费至少3000元且最近一次有效购买距参考日已满60天的短信召回候选，并给出只读召回建议。",
+   "recommendations_requested": true
+  },
+  "blocked_member_ids": [],
+  "member_ids": [
+   "U5c74346f672c4566c570214a"
+  ],
+  "evidence_ids": [
+   "55a50b266bd2b9e6eca7d9fc593714ff8fde6b6955991ff245ac8392c7869413",
+   "65f98d96f2cdca976ca25f6504db636c2db4c44c36ac48475e7d74d9f8012ddc",
+   "48c0581230b601f84c6099491afa4b86566f036e7bf944b42c70ab016e99fe50",
+   "598b8cbdbda7d4c3e217fcda3afe59c6355d6ec76ac5763e0a24e253511f421f"
+  ],
+  "critical_facts": {
+   "cards": [],
+   "recommendation_decisions": [
+    {
+     "evidence_id": "48c0581230b601f84c6099491afa4b86566f036e7bf944b42c70ab016e99fe50",
+     "context_only_fields": [
+      "tier"
+     ],
+     "actual_contact_authorized": false,
+     "member_id": "U5c74346f672c4566c570214a",
+     "conditions": {
+      "selected_channel_has_no_known_restriction": true,
+      "identity_verified": true,
+      "no_pending_operational_verification": true,
+      "some_source_account_not_excluded": true,
+      "recent_effective_purchase_present": true,
+      "recent_purchase_coverage_complete": true,
+      "member_not_excluded": true
+     },
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "operator": "all",
+     "result": true,
+     "follow_up_requirements": [
+      {
+       "topic": "source_registration",
+       "question": "补证这些来源账户的注册门店；不能用购买门店替代。",
+       "source_ids": [
+        "POS:POS69567"
+       ],
+       "owner": "老周"
+      }
+     ]
+    }
+   ]
+  },
+  "status": "completed",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "store_id": "9895",
+    "channel": "sms",
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "value": 300000,
+      "op": "gte"
+     }
+    ],
+    "dormant_days": 60,
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "reference_date": "2026-09-01",
+    "query": "沉睡会员 短信召回 联系建议 满60天"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a",
+    "reference_date": "2026-09-01",
+    "channel": "sms",
+    "dormant_days": 60
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U5c74346f672c4566c570214a"
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "action_calls": [],
+ "denials": [],
+ "pauses": [],
+ "action_log": [],
+ "mock": {
+  "batches": [],
+  "coupons": [],
+  "tags": [],
+  "coupon_posts": 0,
+  "tag_posts": 0
+ },
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 40804,
+  "completion_tokens": 2280,
+  "total_tokens": 46212
+ },
+ "seconds": 73.28,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "340de000b7c775a2c139ba9ef5050d43d28bd05906a38418ab1df67730e617d1",
+ "prompt_sent_sha256": [
+  "32e253eab44c80a6ecefbce4bc2c0eb2a8e2e2108a391204437fc942e0e8c6a9"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": "8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2",
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "y6Eia9HmMPWX9tMP7NK2qAI",
+   "attempts": 1,
+   "seconds": 6.625,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "2KEia57sI-7Pvr0Pvpe5kQI",
+   "attempts": 1,
+   "seconds": 11.0,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "5KEia6mWK7H_vr0P0LbhgQM",
+   "attempts": 1,
+   "seconds": 47.813,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

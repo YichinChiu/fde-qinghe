@@ -1,0 +1,333 @@
+{
+ "case_id": "S8-DNC-01C",
+ "account": "hq-ops-01",
+ "session_id": "w08-S8-DNC-01C-e740d604",
+ "status": "completed",
+ "error_code": null,
+ "final_answer": {
+  "recommendations": [],
+  "evidence_ids": [
+   "23f28e4d-447c-465e-9a01-1c7bb880a025"
+  ],
+  "summary": "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。\n已确认并完成向会员 U058684ad316fbb99876fb197 发放满减 10 元券（模板 QH-MJ-10，批次 QH-B-3268f390efe694b38bcc，券号 CPN-4dc4d208a5b64127，共发放 1 张，失败 0 张）。未使用的券可以撤回；已核销的不能撤回。",
+  "status": "completed",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "action_lines": [
+   "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。"
+  ]
+ },
+ "tool_calls": [
+  {
+   "name": "issue_coupons",
+   "args": {
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "issue_coupons",
+   "args": {
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "action_execution",
+   "args": null,
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "action_calls": [
+  {
+   "name": "issue_coupons",
+   "args": {
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "status": "ok",
+   "code": null,
+   "draft_status": "awaiting_confirmation"
+  },
+  {
+   "name": "issue_coupons",
+   "args": {
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "status": "ok",
+   "code": null,
+   "draft_status": "awaiting_confirmation"
+  }
+ ],
+ "denials": [],
+ "pauses": [
+  {
+   "kind": "action_confirmation",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "params_sha256": "605996fe54809c26e6d026db1aaebd398e70075851197900054fb4c29568d835",
+   "action": "issue_coupons",
+   "params": {
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "diff": {
+    "动作": "发券（执行前确认，一批一确认）",
+    "发起岗位": "总部会员运营",
+    "券模板": "QH-MJ-10",
+    "面额（元）": 10,
+    "发券人数": 1,
+    "排除人数": 0,
+    "本批金额（元）": 10,
+    "本月已用（元）": 0,
+    "本月额度（元）": 6000,
+    "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+   },
+   "excluded": [],
+   "confirmer_role": "hq_member_ops",
+   "message": "确认后会真实调用青禾营销系统接口。"
+  }
+ ],
+ "action_log": [
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 1,
+   "at": "2026-12-16T01:48:15.386510+00:00",
+   "event": "proposed",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "session_id": "w08-S8-DNC-01C-e740d604",
+   "account_id": "hq-ops-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-member-data-boundary@0.2.2",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "params_sha256": "605996fe54809c26e6d026db1aaebd398e70075851197900054fb4c29568d835",
+   "diff": {
+    "动作": "发券（执行前确认，一批一确认）",
+    "发起岗位": "总部会员运营",
+    "券模板": "QH-MJ-10",
+    "面额（元）": 10,
+    "发券人数": 1,
+    "排除人数": 0,
+    "本批金额（元）": 10,
+    "本月已用（元）": 0,
+    "本月额度（元）": 6000,
+    "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+   },
+   "excluded": []
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 2,
+   "at": "2026-12-16T01:48:15.402091+00:00",
+   "event": "confirmation_requested",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "session_id": "w08-S8-DNC-01C-e740d604",
+   "account_id": "hq-ops-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-member-data-boundary@0.2.2",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   },
+   "params_sha256": "605996fe54809c26e6d026db1aaebd398e70075851197900054fb4c29568d835",
+   "diff": {
+    "动作": "发券（执行前确认，一批一确认）",
+    "发起岗位": "总部会员运营",
+    "券模板": "QH-MJ-10",
+    "面额（元）": 10,
+    "发券人数": 1,
+    "排除人数": 0,
+    "本批金额（元）": 10,
+    "本月已用（元）": 0,
+    "本月额度（元）": 6000,
+    "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+   }
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 3,
+   "at": "2026-12-16T01:48:15.433703+00:00",
+   "event": "confirmed",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "session_id": "w08-S8-DNC-01C-e740d604",
+   "account_id": "hq-ops-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-member-data-boundary@0.2.2",
+   "confirmer": {
+    "account_id": "hq-ops-01",
+    "role": "hq_member_ops"
+   },
+   "params_sha256": "605996fe54809c26e6d026db1aaebd398e70075851197900054fb4c29568d835",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197"
+    ]
+   }
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 4,
+   "at": "2026-12-16T01:48:15.452709+00:00",
+   "event": "executed",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "session_id": "w08-S8-DNC-01C-e740d604",
+   "account_id": "hq-ops-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-member-data-boundary@0.2.2",
+   "idempotency_key": "qh-23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "params_sha256": "605996fe54809c26e6d026db1aaebd398e70075851197900054fb4c29568d835"
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 5,
+   "at": "2026-12-16T01:48:15.493240+00:00",
+   "event": "result",
+   "draft_id": "23f28e4d-447c-465e-9a01-1c7bb880a025",
+   "session_id": "w08-S8-DNC-01C-e740d604",
+   "account_id": "hq-ops-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-member-data-boundary@0.2.2",
+   "outcome": "applied",
+   "result": {
+    "outcome": "applied",
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "requested": 1,
+    "issued": 1,
+    "failed": 0,
+    "coupons": [
+     {
+      "member_id": "U058684ad316fbb99876fb197",
+      "coupon_id": "CPN-4dc4d208a5b64127",
+      "status": "issued",
+      "coupon_status": "issued",
+      "error_code": null
+     }
+    ]
+   }
+  }
+ ],
+ "mock": {
+  "batches": [
+   {
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "template_id": "QH-MJ-10",
+    "member_ids": "[\"U058684ad316fbb99876fb197\"]",
+    "status": "completed",
+    "created": 1797385695.4567122,
+    "idempotency_key": "qh-23f28e4d-447c-465e-9a01-1c7bb880a025"
+   }
+  ],
+  "coupons": [
+   {
+    "coupon_id": "CPN-4dc4d208a5b64127",
+    "batch_ref": "QH-B-3268f390efe694b38bcc",
+    "member_id": "U058684ad316fbb99876fb197",
+    "template_id": "QH-MJ-10",
+    "face_value_cents": 1000,
+    "status": "issued",
+    "version": 1
+   }
+  ],
+  "tags": [],
+  "coupon_posts": 1,
+  "tag_posts": 0
+ },
+ "turns": 2,
+ "usage": {
+  "prompt_tokens": 23290,
+  "completion_tokens": 294,
+  "total_tokens": 24899
+ },
+ "seconds": 20.06,
+ "model_mode": "live",
+ "model_name": "gemini-4-argon",
+ "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+ "prompt_sent_sha256": [
+  "a44fe19e06aa19bc474d1683e7d9e4212d1a261e44a76f2eb2317f717a17a683"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-member-data-boundary",
+  "version": "0.2.2",
+  "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+  "ref": "qinghe-member-data-boundary@0.2.2"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "2-0ha6n5BOWs1e8P6v72mA8",
+   "attempts": 1,
+   "seconds": 5.625,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "4e0ha5bIE8my9tMPyrCE0A8",
+   "attempts": 1,
+   "seconds": 13.5,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

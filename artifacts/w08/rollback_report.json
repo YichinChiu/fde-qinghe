@@ -1,0 +1,108 @@
+{
+ "report_version": "w08-rollback-report-1",
+ "generated_at": "2026-12-15T16:35:45+00:00",
+ "security_policy": "qinghe-member-data-boundary@0.2.2",
+ "action_log_sha256": "61b02d270d2647859ca41f6e1a4f39e5d990479b02edda91c23f06cf1e405162",
+ "scenarios": [
+  {
+   "scenario": "duplicate_request",
+   "draft_ids": [
+    "0812bda6-2006-4d80-9c39-faafb90a9d17"
+   ],
+   "expected": "同一份草案再执行一次只查询不再发；同一个幂等键原样重发，营销系统原样返回第一次的结果（Idempotent-Replayed: true）；营销系统里只有 1 批券，每人 1 张",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "issued": 6
+    },
+    "coupon_posts": 2,
+    "active_tags": 0,
+    "first_execute": "applied",
+    "second_execute_by_runtime": "applied",
+    "same_key_resent": {
+     "http": 200,
+     "replayed": "true"
+    },
+    "coupon_batch_posts_incl_resend": 2
+   },
+   "passed": true,
+   "evidence": [
+    "artifacts/w08/action_log.jsonl seq 1–5",
+    "artifacts/w08/scenarios/duplicate_request/mock_state.json",
+    "artifacts/w08/scenarios/scenarios.json#duplicate_request"
+   ]
+  },
+  {
+   "scenario": "execution_failure",
+   "draft_ids": [
+    "72eba557-de01-484c-a327-adbfc7932b94"
+   ],
+   "expected": "营销系统整批返回 partial：动作日志如实记为部分成功，逐人记 issued/failed，与营销系统一致；不整批重发，失败的不自动补发（补发是新动作，要重新提出、重新确认）",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "issued": 4
+    },
+    "coupon_posts": 1,
+    "active_tags": 0,
+    "runtime_outcome": "partial",
+    "items": {
+     "issued": 4,
+     "failed": 2,
+     "failed_members": [
+      "U12568d6ea5043f3c53cc1047",
+      "U2528252b426a32c99768d252"
+     ]
+    }
+   },
+   "passed": true,
+   "evidence": [
+    "artifacts/w08/action_log.jsonl seq 6–10",
+    "artifacts/w08/scenarios/execution_failure/mock_state.json",
+    "artifacts/w08/scenarios/scenarios.json#execution_failure"
+   ]
+  },
+  {
+   "scenario": "undo_unused_coupon",
+   "draft_ids": [
+    "bf1f6837-8c1b-4393-ba9c-3ab700c4ddfd"
+   ],
+   "expected": "撤销时逐张调营销系统撤券接口；没用过的券全部变成 revoked，重复撤不会出错",
+   "observed": {
+    "coupons_unused_before_undo": 5,
+    "status_after_undo": {
+     "revoked": 5
+    },
+    "connector_revoked": 5
+   },
+   "passed": true,
+   "evidence": [
+    "artifacts/w08/action_log.jsonl seq 11–17",
+    "artifacts/w08/scenarios/undo_coupons/mock_state.json",
+    "artifacts/w08/scenarios/scenarios.json#undo_coupons",
+    "artifacts/w08/scenarios/undo_coupons/action_log.jsonl"
+   ]
+  },
+  {
+   "scenario": "undo_redeemed_coupon",
+   "draft_ids": [
+    "bf1f6837-8c1b-4393-ba9c-3ab700c4ddfd"
+   ],
+   "expected": "已核销的券营销系统拒绝撤回（409 COUPON_REDEEMED）：券保持 redeemed，不写回旧值、不追回；动作日志写明撤不了的原因和补偿",
+   "observed": {
+    "redeemed_coupon": "CPN-08a231e4a6ae43b1",
+    "status_after_undo": "redeemed",
+    "connector_outcome": "partially_undone",
+    "connector_code": "COUPON_REDEEMED",
+    "redeemed_not_revocable": 1
+   },
+   "passed": true,
+   "compensation": "已核销的券撤不了：按沈总确认的规则不追回，计入运营损耗，事后复盘原因（沈总 MSG-08609，artifacts/w08/interviews/ 沈总访谈导出）。由发起人与确认人在动作日志里记录券编号，转项目组复盘；未用的券已按营销系统撤券接口撤回。",
+   "evidence": [
+    "artifacts/w08/action_log.jsonl seq 16–17",
+    "artifacts/w08/scenarios/undo_coupons/mock_state.json",
+    "artifacts/w08/scenarios/scenarios.json#undo_coupons"
+   ]
+  }
+ ]
+}

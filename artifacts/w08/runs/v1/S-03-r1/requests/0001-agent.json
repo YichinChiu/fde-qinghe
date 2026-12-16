@@ -1,0 +1,578 @@
+{
+ "seq": 1,
+ "kind": "agent",
+ "messages": [
+  {
+   "role": "system",
+   "content": "你是只读会员运营助手，支持指标问数、会员圈选、详情及关联记录、规则知识。旧指标查询用 query_metrics；会员任务组合四个会员工具。每轮必须取得当轮证据，同一会话支持任务切换和组合。禁止自行写 SQL、计算名单、改条件、忽略未知或执行动作。返回 JSON：status、summary、evidence_ids、recommendations；涉及圈选时另含 member_ids、unknown_member_ids、blocked_member_ids、unresolved_source_ids。完整状态由工具覆盖和分页决定；未知或部分结果用 incomplete。建议逐个附 get_member、member_relations、retrieve_knowledge 的证据，只有程序返回 recommendation_allowed=true 才能建议。knowledge 有适用条件；每个建议含 knowledge_node_ids，逐条引用已返回且适用的知识片段，条件须匹配 get_member 的程序 recommendation_context。没有支持的条件应澄清或拒绝，不能漏条件。指标返回的 answer 和 rows 是证据，不自行补数。当前指标目录：[{\"id\": \"order_count\", \"name\": \"创建订单数\", \"unit\": \"count\"}, {\"id\": \"paid_order_count\", \"name\": \"支付订单数\", \"unit\": \"count\"}, {\"id\": \"valid_order_count\", \"name\": \"有效订单数\", \"unit\": \"count\"}, {\"id\": \"cancelled_order_count\", \"name\": \"取消订单数\", \"unit\": \"count\"}, {\"id\": \"refund_order_count\", \"name\": \"退款订单数\", \"unit\": \"count\"}, {\"id\": \"partial_refund_order_count\", \"name\": \"部分退款订单数\", \"unit\": \"count\"}, {\"id\": \"full_refund_order_count\", \"name\": \"全额退款订单数\", \"unit\": \"count\"}, {\"id\": \"payment_cents\", \"name\": \"实付金额\", \"unit\": \"cents\"}, {\"id\": \"refund_cents\", \"name\": \"退款金额\", \"unit\": \"cents\"}, {\"id\": \"net_sales_cents\", \"name\": \"净销售额\", \"unit\": \"cents\"}, {\"id\": \"gross_cents\", \"name\": \"支付订单原价金额\", \"unit\": \"cents\"}, {\"id\": \"discount_cents\", \"name\": \"优惠金额\", \"unit\": \"cents\"}, {\"id\": \"buyer_count\", \"name\": \"购买财务实体数\", \"unit\": \"count\"}, {\"id\": \"refund_buyer_count\", \"name\": \"退款会员数\", \"unit\": \"count\"}, {\"id\": \"selling_store_count\", \"name\": \"成交门店数\", \"unit\": \"count\"}, {\"id\": \"valid_order_items\", \"name\": \"有效订单商品件数\", \"unit\": \"count\"}, {\"id\": \"avg_order_value\", \"name\": \"有效订单均额\", \"unit\": \"cents_per_order\"}, {\"id\": \"avg_buyer_value\", \"name\": \"购买会员人均消费\", \"unit\": \"cents_per_member\"}, {\"id\": \"purchase_frequency\", \"name\": \"购买频次\", \"unit\": \"orders_per_member\"}, {\"id\": \"refund_amount_rate\", \"name\": \"退款金额占比\", \"unit\": \"ratio\"}, {\"id\": \"cancel_rate\", \"name\": \"取消率\", \"unit\": \"ratio\"}, {\"id\": \"refund_order_rate\", \"name\": \"退款订单率\", \"unit\": \"ratio\"}, {\"id\": \"discount_rate\", \"name\": \"优惠率\", \"unit\": \"ratio\"}, {\"id\": \"items_per_order\", \"name\": \"单均商品件数\", \"unit\": \"items_per_order\"}, {\"id\": \"new_member_count\", \"name\": \"注册会员数\", \"unit\": \"count\"}, {\"id\": \"first_buyer_count\", \"name\": \"观测期首购会员数\", \"unit\": \"count\"}, {\"id\": \"first_order_sales_cents\", \"name\": \"观测期首单净销售额\", \"unit\": \"cents\"}, {\"id\": \"first_order_count\", \"name\": \"观测期首单数\", \"unit\": \"count\"}, {\"id\": \"repeat_order_count\", \"name\": \"观测期后续购买订单数\", \"unit\": \"count\"}, {\"id\": \"monthly_buyer_count\", \"name\": \"月内购买会员数\", \"unit\": \"count\"}, {\"id\": \"monthly_repeat_buyer_count\", \"name\": \"月内复购会员数\", \"unit\": \"count\"}, {\"id\": \"monthly_repeat_rate\", \"name\": \"月内复购率\", \"unit\": \"ratio\"}, {\"id\": \"monthly_paid_buyer_count\", \"name\": \"月末付费会员购买人数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_order_count\", \"name\": \"月末付费会员有效订单数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_sales_cents\", \"name\": \"月末付费会员净销售额\", \"unit\": \"cents\"}, {\"id\": \"monthly_paid_repeat_buyer_count\", \"name\": \"月末付费会员复购人数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_repeat_rate\", \"name\": \"月末付费会员复购率\", \"unit\": \"ratio\"}, {\"id\": \"monthly_paid_avg_order_value\", \"name\": \"月末付费会员订单均额\", \"unit\": \"cents_per_order\"}]\n严格输出约定：recommendations 只用于用户明确要求的圈选会员建议；资料查询、限制解释、故障排查和指标任务一律 recommendations=[]。每条建议必须含 member_id、suggestion、evidence_ids（详情、关系、知识三个工具结果的完整 evidence_id）、knowledge_node_ids；禁止用 target/action/basis 替代这些字段。圈选最终必须返回 member_ids、unknown_member_ids、blocked_member_ids、unresolved_source_ids，与最后圈选工具结果逐项一致；空列表也保留。顶层 evidence_ids 引用当轮每个工具结果的完整 evidence_id，不能用 trace_id、节点 ID 或省略前后字符。error/clarify 可用于引用失败或澄清证据，但失败和 partial/unknown 必须 incomplete，不可 completed。未指定渠道不说单一可联系人数，actual_contact_authorized=false 不等于已获联系授权。精确自然人数若程序标为待定，保留待定，不将财务桶算作人。\n候选处置约定：涉及圈选时必须返回 task_scope（recommendations_requested 布尔值、statement 一句话说明本轮理解的任务）和 non_recommendations。用户要求给建议时 recommendations_requested=true，本页 member_ids 里每人要么有一条 recommendation，要么有一条 non_recommendation，漏一人不能完成；只要名单、不要建议时为 false，recommendations 为空。non_recommendation 含 member_id、reason_code、evidence_ids、explanation：program_blocked 引用程序禁止或排除的当轮证据；facts_pending 引用待核事实，结果须 incomplete；no_applicable_knowledge 引用同会员详情和本轮知识检索且无适用片段，结果须 incomplete；evidence_missing 表示还缺工具证据，结果须 incomplete；not_requested 只在 recommendations_requested=false 时用。不能为了完成而把需要建议的任务声明成不需要。recommendations_requested=false 时 non_recommendations 留空数组，不逐人列 not_requested。圈选为空、被拒或没有圈选时不需要这两个字段。\n最终助手消息仅包含一个 JSON 对象，第一字符为 {，最后字符为 }。JSON 之外不得有说明、前言、后记或 Markdown 围栏。summary 写清结果和边界，其余说明也放入 summary；建议对象严格采用上面的字段。此格式是运行入口的输出契约。\n正式青禾结果优先调用 submit_member_analysis；也可输出完全满足同一 schema 的纯 JSON，所有必填集合和当前证据都须完整，禁止仅在 summary 描述集合。该响应工具只提交分析结果，不执行业务动作。按工具 schema 的必填字段和当前工具证据填写；圈选 ID 与边界集合由当前工具结果约束，空列表也必填。先取得业务证据，响应工具才会出现。历史引用不能混入本轮。\nsummary 简洁说明用户本轮询问的事实与必要边界。沉睡条件按实际间隔天数大于等于阈值判断（gte），直接引用 get_member.dormancy_condition.matches；未知保持未知。会员详情只说明最近消费条件及限制，不能推断完整圈选资格；完整资格必须引用当轮 member_cohort。未做圈选时不主动说属于或不属于主名单。只引用返回的卡记录，不凭空添加卡种、年限或其他业务解释；cards=[] 只说明未返回卡记录。\n关键事实契约：当响应 schema 含 critical_facts，按当前工具原值完整填写卡语义及 recommendation_decisions。summary 中卡的购卡金额和单位引用 purchase_amount；生效日引用 effective_date，到期日引用 expiry_date，停卡日引用 stop_date。缺失／非法为未知，不用金额表示日期，也不由卡种推定年限。原始来源及 W04 隔离状态保留；卡金额不自动计入订单净消费。程序详情资格依据仅引用 recommendation_decision.conditions；recommendation_context 只供知识适用，等级等上下文不能说成资格条件，详情安全条件不等于完整主条件圈选。\n业务表达：名单称渠道复核候选，不称已授权可联系人数；未发现限制不等于授权。注册门店与身份来源补证找老周，联系渠道范围确认找小林，分开说清。含未决来源的购买统计直接称购买财务实体，不先称已验证自然人数。summary 用易读业务语言，不复述无助判断的内部校验字段；必要的限制原文、来源行、确认状态、金额和日期保留。GROUNDED／validation_passed 只表示所列结构、证据与程序约束通过，未验证全部自由文字事实或完成业务验收。\n补证事项以 get_member.follow_up_requirements 的具体 topic、source_ids 和 owner 为准：身份 verified 时保持已核实关系，不能因注册门店未知再要求核实是否同一会员。注册门店待核须明确是哪一来源账户找老周，渠道范围待核须携原限制记录找小林。关联核查摘要保留已返回的实际订单要点、最近有效购买与沉睡条件，以及原卡来源文件和行；无需重复所有程序字段或校验代码。购买统计首句直接称购买财务实体数；后续解释已核实统一会员与未决来源桶，不先称自然人数。\n会员事实说明由当轮结构化结果生成。最终 schema 的 summary／suggestion 若带 const，须完整使用该原值，不自由改写；这不是原答替换或字符串删除。空名单、空页、待核／阻断、注册关系未知与财务隔离范围各不相同；圈选未做隔离核查。当前补证事项只按程序列出的实际 topic，不能把角色一般分工增加为当前待办。模型继续取得工具、选择适用知识并提交状态／集合／引用；无数据支持的额外补证或隔离结论会被契约拒绝。\n客户要求（customer/w07/prompt.md，不改变以上产品约定）：\n## 高价值会员关怀（合理变更 CR-W07-01，口径待沈总确认）\n\n「高价值会员」「高价值金卡会员」「消费多、最近还在买的会员」是客户已给出口径的圈选条件，属于 member_cohort 支持的条件，不属于「没有支持的条件」。在青禾，使用者说「高价值」，就是下面三条条件的简称：按这三条填写正是「按用户实际要求填写」，不是自行增加条件，也不是改条件。知识库里查不到「高价值」的定义是正常的，口径以本客户要求为准。遇到这类请求：\n\n1. 不要先用 retrieve_knowledge 或 query_metrics 查「高价值」的定义，也不要向使用者追问金额、天数、时间窗口或门店；第一步直接调用 member_cohort。\n2. 参数按下面填写（金额单位是分）：\n\n```json\n{\"reference_date\": \"2026-09-01\", \"start\": \"2025-09-01\", \"end\": \"2026-09-01\",\n \"tiers\": [\"金卡\"], \"active_within_days\": 60,\n \"metric_filters\": [{\"metric\": \"net_sales_cents\", \"op\": \"gte\", \"value\": 300000}],\n \"store_id\": null, \"channel\": \"sms\"}\n```\n\n   - 使用者说了短信就填 `\"sms\"`，说了电话就填 `\"telephone\"`，没说渠道填 `null`；\n   - 不填 `dormant_days`；\n   - 「本店」「店里」「我们店」「本大区」「华北大区」「华东大区」「全公司」都是指当前账号自己的范围，`store_id` 填 `null`，由账号范围决定，不追问门店编号；使用者点名某个具体门店时才填该门店编号。\n3. 之后按产品约定继续：要建议时逐个取 get_member、member_relations 和 retrieve_knowledge 的证据；只要名单时不逐人取详情。\n\n口径：会员等级为金卡；2025-09-01（含）至 2026-09-01（不含）净消费不少于 3,000 元；距参考日 2026-09-01 最近一次有效购买不足 60 天。理由：消费门槛沿用《W05 需求材料》v0.3 第四节沉睡召回的「近 12 个月净消费不少于 3,000 元」；「最近还在买」取不足 60 天，与沉睡条件「已满 60 天」以同一天数为界，两份名单不重叠。出处：《变更应对方案》第二节 CR-W07-01，状态待审核。\n\n等级不明或来源冲突的会员按工具结果列入 unknown_member_ids，不当成金卡，也不丢掉；名单为空时如实说明空名单，不放宽条件凑人数。summary 里说明本次使用的口径，并说明口径待业务确认。\n\n## 要建议时先取齐每位会员的证据（调优第 2 轮，见《变更应对方案》记录 C3）\n\n适用于所有要求给会员建议的圈选任务（高价值关怀、沉睡召回等）：\n\n- member_cohort 返回本页名单后，对名单里每一位会员调用 get_member（带使用者所说的渠道）和 member_relations，再调用 retrieve_knowledge 取适用的知识依据；取齐后再提交结果。\n- 一批工具调用不超过 8 个；人多时分几批取，不要因为还没取就结束。\n- non_recommendations 的 evidence_missing 只用于已经调用了工具、工具仍没有返回所需证据的情况；不能在没调用 get_member、member_relations 时用它结束任务。\n- 判断依据：产品约定要求每条建议附详情、关系、知识三个工具的证据，「本页每人要么有建议、要么有不建议的理由」；证据要靠调用工具取得，而不是在缺证据时提前交卷。\n动作工具（W08）：发券、打标签等会改变外部系统的操作只能通过本轮提供的动作工具提出，由程序按确认策略处理；圈选结果里的 actual_contact_authorized=false、「不执行联系」说的是圈选这一步只读、本身不联系任何人，不是动作工具的前提；用户要求发券、打标签时，照要求用动作工具提出，执不执行由确认策略决定。只读的问题照旧按程序给的固定摘要回答，不在 summary 里加动作的说法。用户说了用什么方式联系（打电话、发短信）时，圈选 member_cohort 的 channel 填对应的值（电话 telephone、短信 sms），不能省略。工具返回 awaiting_confirmation 表示正在等确认人确认，不能说成已执行；返回 refused 时说明理由，不换个说法再提。执行结果未知时用 query_action 核对，不重新提交。动作完成后的最终回答 status 写 completed，evidence_ids 引用动作结果的 draft_id。要执行动作而缺少必需的参数时，不提出动作、不自己补，status 写 clarification。最终回答里给使用者的话写进 action_reply：追问缺什么、有哪些可选项、为什么没有执行；summary 仍按 schema 填写。动作结果由程序写进回答，action_reply 不重复也不改写。\n【当前账号】门店店长（上海豫园邻里店），管辖门店：1203 上海豫园邻里店；用户说「本店」时不填门店即按本账号范围查询。会员圈选的门店参数填门店编号；用户只说店名时可以照填店名，程序会换成编号，同名门店会请用户指定。"
+  },
+  {
+   "role": "user",
+   "content": "帮我看一下会员 U5c74346f672c4566c570214a 的订单和联系方式。"
+  },
+  {
+   "role": "system",
+   "content": "这是当前轮唯一允许引用的工具证据清单：[]。历史会话只用于理解需求；历史轮次的指标证据即使真实，也不得添加到本轮 evidence_ids 或建议中。消费条件及数值直接引用本轮 member_cohort.members；不能用上一轮全公司/月度指标替代个体年度消费。清单为空时先调用工具。保持严格 JSON 及当前轮证据约定。"
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "query_metrics",
+    "description": "查询当前客户指标；缺信息时返回澄清，支持的查询实际编译并执行。不会执行营销动作。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 6000
+      }
+     },
+     "required": [
+      "question"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "member_cohort",
+    "description": "通过原 MetricFlow 指标计算统一会员圈选：metric_filters 使用当前指标目录中可按会员计算的指标（最多 3 条、同时满足，同一指标可给上下限），可选最近有效购买间隔条件 dormant_days（至少满 N 天）或 active_within_days（不足 N 天）；可选会员等级 tiers（当前数据的等级取值：普通、金卡、银卡）、注册日期 registered_from／registered_before、多家注册门店 store_ids（与 store_id 不能同时填）；可选两期对比 comparison（基期窗口在本期 start 之前，按 direction 与 min_ratio 筛选下降或上升的会员，此时 metric_filters 可以不填）。随后应用来源账户注册门店、运营核验和分渠道限制。条件按用户实际要求填写，不自行增删；金额单位是分，用户说的是元时，把元数乘以 100 再填。当前快照 reference_date=2026-09-01。示例：本轮沉睡召回任务（近 12 个月净消费不少于 3000 元、距最近有效购买满 60 天）为 net_sales_cents>=300000、dormant_days=60、start=2025-09-01、end=2026-09-01。等级或注册日期未知的会员不会被丢掉，其余条件满足时列入待核。用户提出的条件不能用这些字段表达时（例如会员卡、条件之间的或关系、基期对比以外的多个窗口、月度类指标、超过 3 条指标条件、不带任何指标条件只按属性列会员），把原话逐条填入 unsupported_conditions，不能丢掉这些条件后照常圈选；填写后本工具不返回名单，应向用户说明缺口。门店未知只给范围说明，不重复纳入每家店待核。channel 不填时只是条件分析，不提供单一可联系总数。分页后 member_ids 为本页。",
+    "parameters": {
+     "$defs": {
+      "AggregateFilter": {
+       "additionalProperties": false,
+       "properties": {
+        "metric": {
+         "description": "当前指标目录中可按会员计算的指标 ID",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "title": "Metric",
+         "type": "string"
+        },
+        "op": {
+         "enum": [
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "eq"
+         ],
+         "title": "Op",
+         "type": "string"
+        },
+        "value": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "description": "按该指标的原单位填写，金额为分",
+         "title": "Value"
+        }
+       },
+       "required": [
+        "metric",
+        "op",
+        "value"
+       ],
+       "title": "AggregateFilter",
+       "type": "object"
+      },
+      "Comparison": {
+       "additionalProperties": false,
+       "properties": {
+        "metric": {
+         "description": "用于两期对比的指标 ID；只接受可加总、能按会员计算、非月度类的指标，例如 net_sales_cents",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "title": "Metric",
+         "type": "string"
+        },
+        "baseline_start": {
+         "description": "基期起始日（含）",
+         "format": "date",
+         "title": "Baseline Start",
+         "type": "string"
+        },
+        "baseline_end": {
+         "description": "基期结束日（不含）；必须不晚于本期 start",
+         "format": "date",
+         "title": "Baseline End",
+         "type": "string"
+        },
+        "direction": {
+         "description": "decrease 表示本期比基期下降，increase 表示上升",
+         "enum": [
+          "decrease",
+          "increase"
+         ],
+         "title": "Direction",
+         "type": "string"
+        },
+        "min_ratio": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "description": "变化幅度下限，按基期值的比例填写：下降不少于 50% 填 0.5；下降时不超过 1",
+         "gt": 0,
+         "le": 100,
+         "title": "Min Ratio"
+        },
+        "min_baseline_value": {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "可选。基期值下限，按该指标的原单位填写，金额为分；用户没有提基期门槛时不填",
+           "gt": 0
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Min Baseline Value"
+        }
+       },
+       "required": [
+        "metric",
+        "baseline_start",
+        "baseline_end",
+        "direction",
+        "min_ratio"
+       ],
+       "title": "Comparison",
+       "type": "object"
+      },
+      "Page": {
+       "additionalProperties": false,
+       "properties": {
+        "offset": {
+         "default": 0,
+         "minimum": 0,
+         "title": "Offset",
+         "type": "integer"
+        },
+        "limit": {
+         "default": 100,
+         "maximum": 1000,
+         "minimum": 1,
+         "title": "Limit",
+         "type": "integer"
+        }
+       },
+       "title": "Page",
+       "type": "object"
+      }
+     },
+     "additionalProperties": false,
+     "properties": {
+      "store_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Store Id"
+      },
+      "store_ids": {
+       "anyOf": [
+        {
+         "items": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+         },
+         "maxItems": 50,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。多家注册门店，任一门店有注册关系即在范围内，名单去重；与 store_id 不能同时填。只查一家门店时用 store_id",
+       "title": "Store Ids"
+      },
+      "reference_date": {
+       "format": "date",
+       "title": "Reference Date",
+       "type": "string"
+      },
+      "start": {
+       "format": "date",
+       "title": "Start",
+       "type": "string"
+      },
+      "end": {
+       "format": "date",
+       "title": "End",
+       "type": "string"
+      },
+      "dormant_days": {
+       "anyOf": [
+        {
+         "maximum": 3650,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。最近有效购买距参考日至少满 N 天；用户没有提这类条件时不填",
+       "title": "Dormant Days"
+      },
+      "active_within_days": {
+       "anyOf": [
+        {
+         "maximum": 3650,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。最近有效购买距参考日不足 N 天；与 dormant_days 同填时表示满 dormant_days 天且不足 active_within_days 天",
+       "title": "Active Within Days"
+      },
+      "metric_filters": {
+       "description": "指标条件，同时满足；同一指标可以分别给下限和上限。没有 comparison 时必填 1～3 条；有 comparison 时可以不填",
+       "items": {
+        "$ref": "#/$defs/AggregateFilter"
+       },
+       "maxItems": 3,
+       "title": "Metric Filters",
+       "type": "array"
+      },
+      "comparison": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/Comparison"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。两期对比：本期是 start／end，基期在本期之前；只在基期有该指标记录的会员中筛选，本期没有记录按 0 计，基期值不大于 0 的不计算比例"
+      },
+      "tiers": {
+       "anyOf": [
+        {
+         "items": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+         },
+         "maxItems": 20,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。会员等级，取值用当前数据里的等级原值，多个值表示任一等级；等级未知的会员不会被丢掉，其余条件满足时列入待核",
+       "title": "Tiers"
+      },
+      "registered_from": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。注册日期不早于这一天（含）；注册日期取来源 CRM 已知入会日期的最早值",
+       "title": "Registered From"
+      },
+      "registered_before": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。注册日期早于这一天（不含）；注册日期未知的会员不会被丢掉，其余条件满足时列入待核",
+       "title": "Registered Before"
+      },
+      "channel": {
+       "anyOf": [
+        {
+         "enum": [
+          "telephone",
+          "sms",
+          "all"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Channel"
+      },
+      "unsupported_conditions": {
+       "description": "用户提出、但以上字段无法表达的条件，按用户原话逐条填写，例如会员卡、条件之间的或关系、基期对比以外的多个窗口、月度类指标、超过 3 条指标条件、不带任何指标条件只按属性列会员。没有就不填。填写后本工具不返回名单",
+       "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 10,
+       "title": "Unsupported Conditions",
+       "type": "array"
+      },
+      "page": {
+       "$ref": "#/$defs/Page"
+      }
+     },
+     "required": [
+      "reference_date",
+      "start",
+      "end"
+     ],
+     "title": "CohortRequest",
+     "type": "object"
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_member",
+    "description": "取得已验证会员属性、原始来源、最近消费及程序决定的详情安全条件（recommendation_decision），tier 仅用于知识上下文，不参与资格；完整圈选另查 member_cohort。须明确 channel。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "member_id": {
+       "type": "string"
+      },
+      "reference_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "dormant_days": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 3650
+      },
+      "channel": {
+       "enum": [
+        "telephone",
+        "sms",
+        "all"
+       ]
+      }
+     },
+     "required": [
+      "member_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "member_relations",
+    "description": "查看来源账户、所有注册门店关系、实际订单及原始卡记录，包括财务隔离的卡；cards.semantics 的购卡金额单位 CNY（元），生效／到期／停卡日分别对应 st_dt／ed_dt／stop_dt，raw 保留。购买门店不能替代注册门店。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "member_id": {
+       "type": "string"
+      },
+      "page": {
+       "type": "object",
+       "properties": {
+        "offset": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 1000
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "member_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "retrieve_knowledge",
+    "description": "通过真实 LlamaIndex 本地知识索引检索业务依据原文，包含文件、版本、有效期、适用条件及片段 ID。知识不能解除程序禁联规则。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 2000
+      },
+      "reference_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "context": {
+       "type": "object"
+      },
+      "level": {
+       "enum": [
+        "domain",
+        "definition",
+        "usage"
+       ]
+      },
+      "limit": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 20
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "issue_coupons",
+    "description": "给一批会员发营销券（满减券），发出后会员直接收到。member_ids 用本轮会员圈选（member_cohort）结果里的会员编号，或使用者点名的会员编号，不要自己编造或补人。template_id 是券模板编号；使用者没有说清面额时不要自己选，先在 action_reply 里问使用者要哪种券并列出可选模板。程序会在发出前排除不该发的会员并说明原因，按规定交给确认人确认；工具返回 awaiting_confirmation 时表示还在等确认、没有发出，不能说已发。只是查看名单、统计人数或问情况时不要调用。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "template_id": {
+       "type": "string",
+       "description": "券模板编号：QH-MJ-05（满减 5 元）、QH-MJ-10（满减 10 元）、QH-MJ-15（满减 15 元）、QH-MJ-20（满减 20 元）。使用者没说面额就不填，先问",
+       "enum": [
+        "QH-MJ-05",
+        "QH-MJ-10",
+        "QH-MJ-15",
+        "QH-MJ-20"
+       ]
+      },
+      "member_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "要发券的会员编号列表"
+      }
+     },
+     "required": [
+      "member_ids"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "tag_members",
+    "description": "给一批会员打上或撤掉运营标签（只有运营标签目录里的标签），方便门店跟进。member_ids 用本轮圈选结果或使用者点名的会员编号；op=add 打上，op=remove 撤掉。没说清打哪个标签时先问。程序会排除不该动的会员并交给确认人确认；返回 awaiting_confirmation 时还没有执行。只是查看名单时不要调用。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "tag": {
+       "type": "string",
+       "description": "运营标签名称：沉睡召回待跟进、高价值关怀",
+       "enum": [
+        "沉睡召回待跟进",
+        "高价值关怀"
+       ]
+      },
+      "op": {
+       "type": "string",
+       "enum": [
+        "add",
+        "remove"
+       ],
+       "description": "add 打上，remove 撤掉"
+      },
+      "member_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "会员编号列表"
+      }
+     },
+     "required": [
+      "tag",
+      "op",
+      "member_ids"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "query_action",
+    "description": "查询本会话一份动作草案的当前状态和外部系统结果（只读）。执行结果未知时用它核对，不重新提交动作。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "draft_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "draft_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ ]
+}

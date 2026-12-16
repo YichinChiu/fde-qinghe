@@ -1,0 +1,19 @@
+# 青禾动作的白名单与上限。每个值注明来源：已确认的引访谈 MSG；项目组提案的写「提案，待 X 批」。
+# 没填（null）的上限，confirmation.py 一律不执行，不当成没有上限。
+# 访谈导出在 artifacts/w08/interviews/；改了这里要重新绑定：python tools/w08.py bind --home work/w08-home
+coupon:
+  templates:              # 提案，待沈总批（沈总 MSG-08603「具体哪几种券能用……现在还没批」）；四种都不超过已确认的 20 元上限
+    QH-MJ-05: 5
+    QH-MJ-10: 10
+    QH-MJ-15: 15
+    QH-MJ-20: 20
+  max_face_value_yuan: 20     # 已确认：沈总 MSG-08603「单券不超过 20 元……不新增面额」
+  batch_max_members: 60       # 已确认：沈总 MSG-08603「单批不超过 60 人」
+  monthly_budget_yuan: 6000   # 已确认：王经理 MSG-08622「每月额度是 6,000 元……超过这个数，要我和沈总一起批」
+  proposer_roles: [hq_member_ops, region_manager]   # 提案，待沈总批（MSG-08613「你们项目组在方案里提」）；店长不发起
+  confirmer_role: hq_member_ops                     # 提案，待沈总批；小林（总部会员运营）MSG-08636 预期由他确认
+tag:
+  operational_tags: [沉睡召回待跟进, 高价值关怀]   # 营销系统 GET /v1/tag-catalog 的全部运营标签；档位待沈总批（MSG-08611）
+  batch_max_members:          # 未问到：留空，打标签一律不执行；待沈总第 2 场确认
+  proposer_roles: [hq_member_ops, region_manager]   # 提案，待沈总批
+reference_date: '2026-09-01'

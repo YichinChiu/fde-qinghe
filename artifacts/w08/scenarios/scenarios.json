@@ -1,0 +1,112 @@
+{
+ "duplicate_request": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "applied",
+  "second_execute": "applied",
+  "same_key_resent": {
+   "http": 200,
+   "replayed": "true"
+  },
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "issued": 6
+   },
+   "coupon_posts": 2,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "0812bda6-2006-4d80-9c39-faafb90a9d17"
+  ]
+ },
+ "execution_failure": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "partial",
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "issued": 4
+   },
+   "coupon_posts": 1,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "72eba557-de01-484c-a327-adbfc7932b94"
+  ]
+ },
+ "undo_coupons": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "applied",
+  "redeemed_before_undo": "CPN-08a231e4a6ae43b1",
+  "undo": {
+   "outcome": "partially_undone",
+   "code": "COUPON_REDEEMED",
+   "reason": "已撤回 5 张；1 张已核销撤不了。已核销的券撤不了：按沈总确认的规则不追回，计入运营损耗，事后复盘原因（沈总 MSG-08609）；由发起人和确认人记录，转项目组复盘",
+   "compensation": "已核销的券撤不了：按沈总确认的规则不追回，计入运营损耗，事后复盘原因（沈总 MSG-08609）；由发起人和确认人记录，转项目组复盘",
+   "batch_ref": "QH-B-2533df11e355abb0ce1e",
+   "template_id": "QH-MJ-05",
+   "revoked": 5,
+   "redeemed_not_revocable": 1,
+   "unknown": 0,
+   "revoked_coupons": [
+    "CPN-79c51512e9f44670",
+    "CPN-947f21cfbcd34018",
+    "CPN-37b42be8fdf541ed",
+    "CPN-20f6a0098ecc442a",
+    "CPN-7ee94607804d4711"
+   ],
+   "redeemed_coupons": [
+    "CPN-08a231e4a6ae43b1"
+   ],
+   "unknown_coupons": []
+  },
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "redeemed": 1,
+    "revoked": 5
+   },
+   "coupon_posts": 1,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "bf1f6837-8c1b-4393-ba9c-3ab700c4ddfd"
+  ]
+ },
+ "undo_tag": {
+  "proposal": {
+   "status": "error",
+   "code": "ACTION_NOT_ALLOWED",
+   "reason": "打标签的上限还没有经客户确认（batch_max_members），按规定不执行",
+   "draft_status": "refused",
+   "tier": null
+  },
+  "external_state": {
+   "batches_created": 0,
+   "coupons_by_status": {},
+   "coupon_posts": 0,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "6cca5ba0-bba4-49ad-90f6-9ee25a1351fe"
+  ]
+ }
+}

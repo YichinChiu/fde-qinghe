@@ -1,0 +1,79 @@
+G-HV-02 1 True 
+G-DR-01 1 True 
+G-DR-01 2 True 
+Traceback (most recent call last):
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1946, in _exec_single_context
+    self.dialect.do_execute(
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\duckdb_engine\__init__.py", line 150, in execute
+    self.__c.execute(statement, parameters)
+_duckdb.OutOfMemoryException: Out of Memory Error: Allocation failure
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\evals\w08\run.py", line 55, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\evals\w08\run.py", line 47, in main
+    o = run_case(a.home, c, out / f"{c['id']}-r{r}", script=json.loads(json.dumps(plan)) if plan is not None else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\evals\w08\harness.py", line 53, in run_case
+    cls, ext = product_extension(run_home); agent = cls(run_home, model, **ext)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w08\agent.py", line 45, in __init__
+    super().__init__(home, model, *args, **kwargs)
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w06\agent.py", line 77, in __init__
+    super().__init__(home, guard, *args, **kwargs)
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w05\integration.py", line 167, in __init__
+    self.member_service=self.service_class(member_binding)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w06\runtime.py", line 30, in __init__
+    super().__init__(binding)
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w05\runtime.py", line 24, in __init__
+    self.implementation=module.create_service(self.context)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\customer\w05\service.py", line 3, in create_service
+    def create_service(context):return Service(context)
+                                       ^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w05\service.py", line 26, in __init__
+    self.members,self.sources=read_objects(objects/'objects.duckdb',objects/'generated/orm.py')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\platform\fde_product\w05\projection.py", line 168, in read_objects
+    for obj in session.scalars(select(module.Member)).yield_per(2000):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2594, in scalars
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 316, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1451, in execute
+    return meth(
+           ^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1671, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1825, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1965, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2335, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1946, in _exec_single_context
+    self.dialect.do_execute(
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "D:\workspace\01_Projects\FDE_1024102\project\工程\w08-work\fde-student-w08-action-candidate-20261029.15\.venv\Lib\site-packages\duckdb_engine\__init__.py", line 150, in execute
+    self.__c.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (_duckdb.OutOfMemoryException) Out of Memory Error: Allocation failure
+[SQL: SELECT "Member".id, "Member".display_name, "Member".identity_status, "Member".payload 
+FROM "Member"]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)

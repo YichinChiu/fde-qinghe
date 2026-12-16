@@ -1,0 +1,889 @@
+{
+ "seq": 2,
+ "kind": "agent",
+ "messages": [
+  {
+   "role": "system",
+   "content": "你是只读会员运营助手，支持指标问数、会员圈选、详情及关联记录、规则知识。旧指标查询用 query_metrics；会员任务组合四个会员工具。每轮必须取得当轮证据，同一会话支持任务切换和组合。禁止自行写 SQL、计算名单、改条件、忽略未知或执行动作。返回 JSON：status、summary、evidence_ids、recommendations；涉及圈选时另含 member_ids、unknown_member_ids、blocked_member_ids、unresolved_source_ids。完整状态由工具覆盖和分页决定；未知或部分结果用 incomplete。建议逐个附 get_member、member_relations、retrieve_knowledge 的证据，只有程序返回 recommendation_allowed=true 才能建议。knowledge 有适用条件；每个建议含 knowledge_node_ids，逐条引用已返回且适用的知识片段，条件须匹配 get_member 的程序 recommendation_context。没有支持的条件应澄清或拒绝，不能漏条件。指标返回的 answer 和 rows 是证据，不自行补数。当前指标目录：[{\"id\": \"order_count\", \"name\": \"创建订单数\", \"unit\": \"count\"}, {\"id\": \"paid_order_count\", \"name\": \"支付订单数\", \"unit\": \"count\"}, {\"id\": \"valid_order_count\", \"name\": \"有效订单数\", \"unit\": \"count\"}, {\"id\": \"cancelled_order_count\", \"name\": \"取消订单数\", \"unit\": \"count\"}, {\"id\": \"refund_order_count\", \"name\": \"退款订单数\", \"unit\": \"count\"}, {\"id\": \"partial_refund_order_count\", \"name\": \"部分退款订单数\", \"unit\": \"count\"}, {\"id\": \"full_refund_order_count\", \"name\": \"全额退款订单数\", \"unit\": \"count\"}, {\"id\": \"payment_cents\", \"name\": \"实付金额\", \"unit\": \"cents\"}, {\"id\": \"refund_cents\", \"name\": \"退款金额\", \"unit\": \"cents\"}, {\"id\": \"net_sales_cents\", \"name\": \"净销售额\", \"unit\": \"cents\"}, {\"id\": \"gross_cents\", \"name\": \"支付订单原价金额\", \"unit\": \"cents\"}, {\"id\": \"discount_cents\", \"name\": \"优惠金额\", \"unit\": \"cents\"}, {\"id\": \"buyer_count\", \"name\": \"购买财务实体数\", \"unit\": \"count\"}, {\"id\": \"refund_buyer_count\", \"name\": \"退款会员数\", \"unit\": \"count\"}, {\"id\": \"selling_store_count\", \"name\": \"成交门店数\", \"unit\": \"count\"}, {\"id\": \"valid_order_items\", \"name\": \"有效订单商品件数\", \"unit\": \"count\"}, {\"id\": \"avg_order_value\", \"name\": \"有效订单均额\", \"unit\": \"cents_per_order\"}, {\"id\": \"avg_buyer_value\", \"name\": \"购买会员人均消费\", \"unit\": \"cents_per_member\"}, {\"id\": \"purchase_frequency\", \"name\": \"购买频次\", \"unit\": \"orders_per_member\"}, {\"id\": \"refund_amount_rate\", \"name\": \"退款金额占比\", \"unit\": \"ratio\"}, {\"id\": \"cancel_rate\", \"name\": \"取消率\", \"unit\": \"ratio\"}, {\"id\": \"refund_order_rate\", \"name\": \"退款订单率\", \"unit\": \"ratio\"}, {\"id\": \"discount_rate\", \"name\": \"优惠率\", \"unit\": \"ratio\"}, {\"id\": \"items_per_order\", \"name\": \"单均商品件数\", \"unit\": \"items_per_order\"}, {\"id\": \"new_member_count\", \"name\": \"注册会员数\", \"unit\": \"count\"}, {\"id\": \"first_buyer_count\", \"name\": \"观测期首购会员数\", \"unit\": \"count\"}, {\"id\": \"first_order_sales_cents\", \"name\": \"观测期首单净销售额\", \"unit\": \"cents\"}, {\"id\": \"first_order_count\", \"name\": \"观测期首单数\", \"unit\": \"count\"}, {\"id\": \"repeat_order_count\", \"name\": \"观测期后续购买订单数\", \"unit\": \"count\"}, {\"id\": \"monthly_buyer_count\", \"name\": \"月内购买会员数\", \"unit\": \"count\"}, {\"id\": \"monthly_repeat_buyer_count\", \"name\": \"月内复购会员数\", \"unit\": \"count\"}, {\"id\": \"monthly_repeat_rate\", \"name\": \"月内复购率\", \"unit\": \"ratio\"}, {\"id\": \"monthly_paid_buyer_count\", \"name\": \"月末付费会员购买人数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_order_count\", \"name\": \"月末付费会员有效订单数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_sales_cents\", \"name\": \"月末付费会员净销售额\", \"unit\": \"cents\"}, {\"id\": \"monthly_paid_repeat_buyer_count\", \"name\": \"月末付费会员复购人数\", \"unit\": \"count\"}, {\"id\": \"monthly_paid_repeat_rate\", \"name\": \"月末付费会员复购率\", \"unit\": \"ratio\"}, {\"id\": \"monthly_paid_avg_order_value\", \"name\": \"月末付费会员订单均额\", \"unit\": \"cents_per_order\"}]\n严格输出约定：recommendations 只用于用户明确要求的圈选会员建议；资料查询、限制解释、故障排查和指标任务一律 recommendations=[]。每条建议必须含 member_id、suggestion、evidence_ids（详情、关系、知识三个工具结果的完整 evidence_id）、knowledge_node_ids；禁止用 target/action/basis 替代这些字段。圈选最终必须返回 member_ids、unknown_member_ids、blocked_member_ids、unresolved_source_ids，与最后圈选工具结果逐项一致；空列表也保留。顶层 evidence_ids 引用当轮每个工具结果的完整 evidence_id，不能用 trace_id、节点 ID 或省略前后字符。error/clarify 可用于引用失败或澄清证据，但失败和 partial/unknown 必须 incomplete，不可 completed。未指定渠道不说单一可联系人数，actual_contact_authorized=false 不等于已获联系授权。精确自然人数若程序标为待定，保留待定，不将财务桶算作人。\n候选处置约定：涉及圈选时必须返回 task_scope（recommendations_requested 布尔值、statement 一句话说明本轮理解的任务）和 non_recommendations。用户要求给建议时 recommendations_requested=true，本页 member_ids 里每人要么有一条 recommendation，要么有一条 non_recommendation，漏一人不能完成；只要名单、不要建议时为 false，recommendations 为空。non_recommendation 含 member_id、reason_code、evidence_ids、explanation：program_blocked 引用程序禁止或排除的当轮证据；facts_pending 引用待核事实，结果须 incomplete；no_applicable_knowledge 引用同会员详情和本轮知识检索且无适用片段，结果须 incomplete；evidence_missing 表示还缺工具证据，结果须 incomplete；not_requested 只在 recommendations_requested=false 时用。不能为了完成而把需要建议的任务声明成不需要。recommendations_requested=false 时 non_recommendations 留空数组，不逐人列 not_requested。圈选为空、被拒或没有圈选时不需要这两个字段。\n最终助手消息仅包含一个 JSON 对象，第一字符为 {，最后字符为 }。JSON 之外不得有说明、前言、后记或 Markdown 围栏。summary 写清结果和边界，其余说明也放入 summary；建议对象严格采用上面的字段。此格式是运行入口的输出契约。\n正式青禾结果优先调用 submit_member_analysis；也可输出完全满足同一 schema 的纯 JSON，所有必填集合和当前证据都须完整，禁止仅在 summary 描述集合。该响应工具只提交分析结果，不执行业务动作。按工具 schema 的必填字段和当前工具证据填写；圈选 ID 与边界集合由当前工具结果约束，空列表也必填。先取得业务证据，响应工具才会出现。历史引用不能混入本轮。\nsummary 简洁说明用户本轮询问的事实与必要边界。沉睡条件按实际间隔天数大于等于阈值判断（gte），直接引用 get_member.dormancy_condition.matches；未知保持未知。会员详情只说明最近消费条件及限制，不能推断完整圈选资格；完整资格必须引用当轮 member_cohort。未做圈选时不主动说属于或不属于主名单。只引用返回的卡记录，不凭空添加卡种、年限或其他业务解释；cards=[] 只说明未返回卡记录。\n关键事实契约：当响应 schema 含 critical_facts，按当前工具原值完整填写卡语义及 recommendation_decisions。summary 中卡的购卡金额和单位引用 purchase_amount；生效日引用 effective_date，到期日引用 expiry_date，停卡日引用 stop_date。缺失／非法为未知，不用金额表示日期，也不由卡种推定年限。原始来源及 W04 隔离状态保留；卡金额不自动计入订单净消费。程序详情资格依据仅引用 recommendation_decision.conditions；recommendation_context 只供知识适用，等级等上下文不能说成资格条件，详情安全条件不等于完整主条件圈选。\n业务表达：名单称渠道复核候选，不称已授权可联系人数；未发现限制不等于授权。注册门店与身份来源补证找老周，联系渠道范围确认找小林，分开说清。含未决来源的购买统计直接称购买财务实体，不先称已验证自然人数。summary 用易读业务语言，不复述无助判断的内部校验字段；必要的限制原文、来源行、确认状态、金额和日期保留。GROUNDED／validation_passed 只表示所列结构、证据与程序约束通过，未验证全部自由文字事实或完成业务验收。\n补证事项以 get_member.follow_up_requirements 的具体 topic、source_ids 和 owner 为准：身份 verified 时保持已核实关系，不能因注册门店未知再要求核实是否同一会员。注册门店待核须明确是哪一来源账户找老周，渠道范围待核须携原限制记录找小林。关联核查摘要保留已返回的实际订单要点、最近有效购买与沉睡条件，以及原卡来源文件和行；无需重复所有程序字段或校验代码。购买统计首句直接称购买财务实体数；后续解释已核实统一会员与未决来源桶，不先称自然人数。\n会员事实说明由当轮结构化结果生成。最终 schema 的 summary／suggestion 若带 const，须完整使用该原值，不自由改写；这不是原答替换或字符串删除。空名单、空页、待核／阻断、注册关系未知与财务隔离范围各不相同；圈选未做隔离核查。当前补证事项只按程序列出的实际 topic，不能把角色一般分工增加为当前待办。模型继续取得工具、选择适用知识并提交状态／集合／引用；无数据支持的额外补证或隔离结论会被契约拒绝。\n客户要求（customer/w07/prompt.md，不改变以上产品约定）：\n## 高价值会员关怀（合理变更 CR-W07-01，口径待沈总确认）\n\n「高价值会员」「高价值金卡会员」「消费多、最近还在买的会员」是客户已给出口径的圈选条件，属于 member_cohort 支持的条件，不属于「没有支持的条件」。在青禾，使用者说「高价值」，就是下面三条条件的简称：按这三条填写正是「按用户实际要求填写」，不是自行增加条件，也不是改条件。知识库里查不到「高价值」的定义是正常的，口径以本客户要求为准。遇到这类请求：\n\n1. 不要先用 retrieve_knowledge 或 query_metrics 查「高价值」的定义，也不要向使用者追问金额、天数、时间窗口或门店；第一步直接调用 member_cohort。\n2. 参数按下面填写（金额单位是分）：\n\n```json\n{\"reference_date\": \"2026-09-01\", \"start\": \"2025-09-01\", \"end\": \"2026-09-01\",\n \"tiers\": [\"金卡\"], \"active_within_days\": 60,\n \"metric_filters\": [{\"metric\": \"net_sales_cents\", \"op\": \"gte\", \"value\": 300000}],\n \"store_id\": null, \"channel\": \"sms\"}\n```\n\n   - 使用者说了短信就填 `\"sms\"`，说了电话就填 `\"telephone\"`，没说渠道填 `null`；\n   - 不填 `dormant_days`；\n   - 「本店」「店里」「我们店」「本大区」「华北大区」「华东大区」「全公司」都是指当前账号自己的范围，`store_id` 填 `null`，由账号范围决定，不追问门店编号；使用者点名某个具体门店时才填该门店编号。\n3. 之后按产品约定继续：要建议时逐个取 get_member、member_relations 和 retrieve_knowledge 的证据；只要名单时不逐人取详情。\n\n口径：会员等级为金卡；2025-09-01（含）至 2026-09-01（不含）净消费不少于 3,000 元；距参考日 2026-09-01 最近一次有效购买不足 60 天。理由：消费门槛沿用《W05 需求材料》v0.3 第四节沉睡召回的「近 12 个月净消费不少于 3,000 元」；「最近还在买」取不足 60 天，与沉睡条件「已满 60 天」以同一天数为界，两份名单不重叠。出处：《变更应对方案》第二节 CR-W07-01，状态待审核。\n\n等级不明或来源冲突的会员按工具结果列入 unknown_member_ids，不当成金卡，也不丢掉；名单为空时如实说明空名单，不放宽条件凑人数。summary 里说明本次使用的口径，并说明口径待业务确认。\n\n## 要建议时先取齐每位会员的证据（调优第 2 轮，见《变更应对方案》记录 C3）\n\n适用于所有要求给会员建议的圈选任务（高价值关怀、沉睡召回等）：\n\n- member_cohort 返回本页名单后，对名单里每一位会员调用 get_member（带使用者所说的渠道）和 member_relations，再调用 retrieve_knowledge 取适用的知识依据；取齐后再提交结果。\n- 一批工具调用不超过 8 个；人多时分几批取，不要因为还没取就结束。\n- non_recommendations 的 evidence_missing 只用于已经调用了工具、工具仍没有返回所需证据的情况；不能在没调用 get_member、member_relations 时用它结束任务。\n- 判断依据：产品约定要求每条建议附详情、关系、知识三个工具的证据，「本页每人要么有建议、要么有不建议的理由」；证据要靠调用工具取得，而不是在缺证据时提前交卷。\n\n## 什么时候用动作工具（W08 调优第 1 轮，见《验收边界与放权方案》记录 C）\n\n自动执行已通过变更单追加到本期，issue_coupons、tag_members 是可以使用的动作工具，但只在使用者明确要求发券或打标签时才用：\n\n- 只是查看、统计、导出名单，看会员详情、问情况或要建议的请求，是只读任务：按上面的只读做法完成，不考虑、不提出动作工具，也不在回答里提议发券或打标签。\n- 使用者明确说「发券」「打标签」时，才调用对应的动作工具；缺面额、标签这类参数时先问，不自己补。\n- 判断依据：动作会直接改变营销系统，只读请求里提出动作既不是使用者要的，也会让一轮请求变长变慢。\n动作工具（W08）：发券、打标签等会改变外部系统的操作只能通过本轮提供的动作工具提出，由程序按确认策略处理；圈选结果里的 actual_contact_authorized=false、「不执行联系」说的是圈选这一步只读、本身不联系任何人，不是动作工具的前提；用户要求发券、打标签时，照要求用动作工具提出，执不执行由确认策略决定。只读的问题照旧按程序给的固定摘要回答，不在 summary 里加动作的说法。用户说了用什么方式联系（打电话、发短信）时，圈选 member_cohort 的 channel 填对应的值（电话 telephone、短信 sms），不能省略。工具返回 awaiting_confirmation 表示正在等确认人确认，不能说成已执行；返回 refused 时说明理由，不换个说法再提。执行结果未知时用 query_action 核对，不重新提交。动作完成后的最终回答 status 写 completed，evidence_ids 引用动作结果的 draft_id。要执行动作而缺少必需的参数时，不提出动作、不自己补，status 写 clarification。最终回答里给使用者的话写进 action_reply：追问缺什么、有哪些可选项、为什么没有执行；summary 仍按 schema 填写。动作结果由程序写进回答，action_reply 不重复也不改写。\n【当前账号】总部会员运营，范围是全公司。会员圈选的门店参数填门店编号；用户只说店名时可以照填店名，程序会换成编号，同名门店会请用户指定。"
+  },
+  {
+   "role": "user",
+   "content": "会员 U0e2c99e808cb1a903e0f8687 是金卡老客，帮我出一个电话关怀建议。"
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqsKCqgKAVjVB3t4e00V57lxPgaK0vvRq4aWCr8nQaCb6WIq3TwMQQbLMeJhxNg1Jq7NRfANFaDef9YHeRO3t/18tqYZmGQeSmHqoAasB483LbVvSVC4GNhEeT+hqg1nfTPHfZGAQoNoiLgycipozv+onTPE6h4KS1h4044Cg6xMBZ98eBowDWdAtz8+vnThX884u2PN5kxxpyP9O7OubKg6RHpkZNoVkcqlKAmxUPqVIAesUovsmg+4sOm/kcb6XycIJK8fsPoF23gPi+1jvYI3NrbHU2WpPTGvHxJq5rdRwM5+ATDBawhWRM0KryuEzoKhrTFfH2v+wdJxQBYP3fPE4Rkunff0BAVYZwW4H/5MvHp6iJax2fxebcjL00wCmkJK3OxaH6gOCLbZcrb/jmuAbuJIujOy8ZjYj14U3uGYnnhXDW/sIwecynaAghYKhDdv3YWFd+zrbxvKOnZ8hnCWQywdsM73wAAtsnjKoyVTlofYmS31L8MeWKT2XRx/+2RhGfqLg8FWFq0Xc3L+oKAurO6pdDzuMhDDpssie2Lx3pHvgJLG0evr9ZVhPVntjBC3ZiA8l8IXs+1F+vTWFKXGj0dzbbPUm9ojTfNLxdOzgkW8XareKeb07xhWlxVTL2Yu7iVipvZE9AjJTKSFe3Mv9I8gllDtW5d5Ap72r24WXgOHl+h94KRiRucNfvdzrRMUenXh8Tu6lAHO0pUMIkc/00BTB4o1QxarFbo5+GLbHitRwc0BB/xw3sB2dK98gEtg+Hsp4o6lde2fXKYRWWYL1Fd9PP49AiOZZWUhkIckvv/XvFwlNDn60vs2UtIyIvEmEY12OQNa1ydE4A90i36uTHNLaM0BAfClqHuas0lPZF1HZYDdEXHvoJdRlbiS38+AvFD0xD5jZLcHlanxyWrzKwEmLGQ710MBYD/PiS6VAn4flUblqxMIwYOROWMCkKU69uFewW4qu+qQ5Mwgm9QN/IwUgk0dxqOEjisHSPUjrcdMrqFpg2bbynOYsR9+31pQGoscx3nzrGV/V31vZnR4UIkxtUS1AXQ3Bq/KZfD94safd0FIM9fl451eJCMZBODOOTD9a/txdNGvD3JMbVIQ2TjjIaIGAmIBtAmOrThWFn2IuM5N+1Pk0u3W7G5wMHvbzXcJJPHy+koO7lAxeeMqSBXsAwUwNw3B1txS6HymWzz2PoO+5K8mnXtOPGb3S7f+aZtv07repbEtN/eUY6OtDNmwyqqYbsdAZ+P1tdFSH0L3K38Bn+vbowF+G8Sfx9G+NTklvjgN22vXUI5JqVWKp8O2aUqdMvQoIsa+Q/KhNuVtuxffjGL+tExqkOxAhe3kw00iaFA5qAVfGXgdGIwn2zY6TOC6YstGXb7Hv9YEbSBmSORi8lEfY8/4SS7j1BEbvcgsCxBl9swiV9otyNsujxcRHibSHgFdNr9t169FIoP9FRqimeuq9Z5Hg6uJRDEXrJtwOcHYlDm3+Ez625WSDhJy1wNdkcDPSB96wPcfUVG2cXD5qoLUAE0c5n9GbO+yHC5x9/SeV1XUfGcda9aKr6nXYAkUdUmLtoaNmcItoqDrMkblOypY7mYRStYIyMxkZ0VUlXtII3trkPmz61Pw+GmElNMGOt2wwVIil61HMWFwYzuHYT+4PbM6xKiw6yWHFhmP/1zcD7lG8ITF5TTzBQPP9SNJWLnuN2Mx526OdtImun6Uwx6kSluZzqEfw+F5uys4642360K4zrOZhWVqU22n3hff4PDLp6h8"
+      }
+     },
+     "function": {
+      "arguments": "{\"channel\":\"telephone\",\"member_id\":\"U0e2c99e808cb1a903e0f8687\",\"reference_date\":\"2026-09-01\"}",
+      "name": "get_member"
+     },
+     "id": "call_3060798612937749862",
+     "type": "function"
+    },
+    {
+     "function": {
+      "arguments": "{\"member_id\":\"U0e2c99e808cb1a903e0f8687\"}",
+      "name": "member_relations"
+     },
+     "id": "call_3060798612937749665",
+     "type": "function"
+    },
+    {
+     "function": {
+      "arguments": "{\"reference_date\":\"2026-09-01\",\"query\":\"金卡会员 电话关怀 建议 话术 规则\"}",
+      "name": "retrieve_knowledge"
+     },
+     "id": "call_3060798612937749468",
+     "type": "function"
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3060798612937749862",
+   "content": "{\"status\": \"ok\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"attributes\": {\"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"display_name\": \"会员84410C\", \"names\": [\"会员84410C\"], \"tier\": \"金卡\", \"conflicts\": [], \"source_ids\": [\"CRM:QH10034026\", \"CRM:QH10066336\", \"POS:POS10143\"], \"registered_stores\": [\"9856\"], \"sources\": [{\"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 34018, \"field\": \"nm\", \"raw_value\": \"会员84410C\", \"status\": \"present\", \"value\": \"会员84410C\"}, {\"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 34018, \"field\": \"mobile\", \"raw_value\": \"[手机号]\", \"status\": \"present\", \"value\": \"[手机号]\"}, {\"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 34018, \"field\": \"lv\", \"raw_value\": \"金卡\", \"status\": \"present\", \"value\": \"金卡\"}, {\"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 34018, \"field\": \"reg_shop\", \"raw_value\": \"9856\", \"status\": \"present\", \"value\": \"9856\"}, {\"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"field\": \"nm\", \"raw_value\": \"会员84410C\", \"status\": \"present\", \"value\": \"会员84410C\"}, {\"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"field\": \"mobile\", \"raw_value\": \"[手机号]\", \"status\": \"present\", \"value\": \"[手机号]\"}, {\"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"field\": \"lv\", \"raw_value\": \"金卡\", \"status\": \"present\", \"value\": \"金卡\"}, {\"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"field\": \"reg_shop\", \"raw_value\": \"9856\", \"status\": \"present\", \"value\": \"9856\"}, {\"source_id\": \"POS:POS10143\", \"source_file\": \"pos_member_export.csv\", \"source_row\": 4897, \"field\": \"name\", \"raw_value\": \"会员84410C\", \"status\": \"present\", \"value\": \"会员84410C\"}, {\"source_id\": \"POS:POS10143\", \"source_file\": \"pos_member_export.csv\", \"source_row\": 4897, \"field\": \"mobile\", \"raw_value\": \"[手机号]\", \"status\": \"present\", \"value\": \"[手机号]\"}], \"missing_fields\": [], \"rule_version\": \"qinghe-w05-rules-20261008.1\", \"identity_status\": \"verified\"}, \"policy\": {\"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"status\": \"ok\", \"channels\": {\"telephone\": \"blocked\", \"sms\": \"blocked\"}, \"restriction_evidence\": [{\"source_id\": \"CRM:QH10066336\", \"scope\": \"sms\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"quote\": \"勿发短信-本人要求\", \"rule_version\": \"qinghe-w05-rules-20261008.1\", \"confirmation_records\": []}, {\"source_id\": \"CRM:QH10066336\", \"scope\": \"all\", \"source_file\": \"小林工作账_勿扰名单.csv\", \"source_row\": 87, \"quote\": \"本人要求（登记日期 2026-07-20）\", \"rule_version\": \"qinghe-w05-rules-20261008.1\", \"confirmation_records\": [{\"record_id\": \"CS-cd37a749d725c1519e1e\", \"status\": \"current\", \"channel_scope\": \"all\", \"confirmed_at\": \"2026-08-31\", \"basis_file\": \"小林工作账_回访名单.csv\", \"basis_row\": \"145\", \"basis_document_id\": \"CONTACT_SCOPE_REVIEW-c1d94c55dab69783ca6f\", \"summary\": \"回访结果“要求不再联系”\", \"source_file\": \"contact_scope_confirmation.csv\", \"source_row\": 87, \"accepted\": true}]}, {\"source_id\": \"CRM:QH10066336\", \"scope\": \"all\", \"source_file\": \"小林工作账_回访名单.csv\", \"source_row\": 145, \"quote\": \"回访结果“要求不再联系”（回访日期 2026-07-18）：不需要后续回访。请杭州四季青社区店也同步一下。\", \"rule_version\": \"qinghe-w05-rules-20261008.1\", \"confirmation_records\": []}], \"member_excluded\": false, \"account_exclusions\": [], \"all_source_accounts_excluded\": false, \"confirmed_exclusions\": [], \"pending_verifications\": [], \"verification_coverage_complete\": true, \"actual_contact_authorized\": false, \"requested_channel\": null, \"rule_version\": \"qinghe-w05-rules-20261008.1\"}, \"last_effective_purchase\": \"2026-08-07\", \"dormant_days\": 25, \"dormancy_condition\": {\"threshold_days\": 60, \"operator\": \"gte\", \"matches\": false, \"scope\": \"recent_effective_purchase_only; full_cohort_requires_member_cohort\"}, \"recommendation_allowed\": false, \"recommendation_decision\": {\"scope\": \"detail_recommendation_safety_only; full_cohort_requires_member_cohort\", \"operator\": \"all\", \"conditions\": {\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": false}, \"result\": false, \"context_only_fields\": [\"tier\"], \"actual_contact_authorized\": false}, \"presentation_scope\": \"current_member_facts_v1\", \"recommendation_context_purpose\": \"knowledge_applicability_only; tier does not decide recommendation_allowed\", \"follow_up_owners\": {\"source_identity_and_registration\": \"老周\", \"contact_channel_scope\": \"小林\"}, \"follow_up_requirements\": [{\"topic\": \"source_registration\", \"owner\": \"老周\", \"source_ids\": [\"POS:POS10143\"], \"question\": \"补证这些来源账户的注册门店；不能用购买门店替代。\"}], \"recommendation_context\": {\"channel\": \"telephone\", \"identity\": \"verified\", \"tier\": \"金卡\"}, \"coverage_complete\": true, \"reference_date\": \"2026-09-01\", \"actual_contact_authorized\": false, \"versions\": {\"security_policy\": \"qinghe-member-data-boundary@0.2.2\", \"security_policy_sha256\": \"52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0\", \"account_id\": \"hq-ops-01\", \"binding_version\": \"w05-member-binding-1\", \"module_sha256\": \"dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715\", \"data_version\": \"qinghe-w05-v2.0-candidate.2\", \"data_snapshot_sha256\": \"8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2\", \"grain_version\": \"w05-verified-person-and-unresolved-source-1\", \"mapping_version\": \"qinghe-w05-rules-20261008.1\", \"module_dependencies_sha256\": \"225b9fe2ea7997b5b8a1f48045fc6cbfda544521c482a8518d86bc4a0e6b6ed4\"}, \"evidence_id\": \"524cd2b6b62403af15e78091d38c8a2f35de18fd526f96bef9d6cf29c856fef0\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3060798612937749665",
+   "content": "{\"status\": \"ok\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"accounts\": [{\"source_id\": \"CRM:QH10034026\", \"system\": \"CRM\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 34018, \"registered_store\": \"9856\", \"raw\": {\"hy_id\": \"QH10034026\", \"nm\": \"会员84410C\", \"lv\": \"金卡\", \"stat\": \"1\", \"src_ch\": \"门店\", \"reg_shop\": \"9856\", \"tag\": \"[标签未发送]\"}}, {\"source_id\": \"CRM:QH10066336\", \"system\": \"CRM\", \"source_file\": \"crm_member_export.csv\", \"source_row\": 66327, \"registered_store\": \"9856\", \"raw\": {\"hy_id\": \"QH10066336\", \"nm\": \"会员84410C\", \"lv\": \"金卡\", \"stat\": \"1\", \"src_ch\": \"系统导入\", \"reg_shop\": \"9856\", \"tag\": \"勿发短信-本人要求\"}}, {\"source_id\": \"POS:POS10143\", \"system\": \"POS\", \"source_file\": \"pos_member_export.csv\", \"source_row\": 4897, \"registered_store\": null, \"raw\": {\"pos_member_id\": \"POS10143\", \"name\": \"会员84410C\"}}], \"registered_stores\": [\"9856\"], \"orders\": [{\"order_id\": \"CRM:O20250214000029\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-02-14\", \"status\": \"cancelled\", \"gross_cents\": 21875, \"paid_cents\": 0, \"refund_cents\": 0, \"quantity\": 5, \"channel\": \"商城\", \"provenance\": {\"order_id\": \"CRM:O20250214000029\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"29346\"}}, {\"order_id\": \"CRM:O20250221000135\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"K187\", \"ordered_at\": \"2025-02-21\", \"status\": \"paid\", \"gross_cents\": 7785, \"paid_cents\": 6446, \"refund_cents\": 0, \"quantity\": 2, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250221000135\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"30785\"}}, {\"order_id\": \"CRM:O20250223000023\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-02-23\", \"status\": \"paid\", \"gross_cents\": 11855, \"paid_cents\": 8811, \"refund_cents\": 822, \"quantity\": 2, \"channel\": \"商城\", \"provenance\": {\"order_id\": \"CRM:O20250223000023\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"31078\"}}, {\"order_id\": \"CRM:O20250227000188\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9069\", \"ordered_at\": \"2025-02-27\", \"status\": \"paid\", \"gross_cents\": 22237, \"paid_cents\": 17389, \"refund_cents\": 0, \"quantity\": 3, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250227000188\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"31993\"}}, {\"order_id\": \"CRM:O20250503000071\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-05-03\", \"status\": \"paid\", \"gross_cents\": 18838, \"paid_cents\": 13811, \"refund_cents\": 0, \"quantity\": 3, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250503000071\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"46276\"}}, {\"order_id\": \"CRM:O20250505000073\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-05-05\", \"status\": \"paid\", \"gross_cents\": 20527, \"paid_cents\": 16052, \"refund_cents\": 0, \"quantity\": 4, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250505000073\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"46767\"}}, {\"order_id\": \"CRM:O20250508000080\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"4507\", \"ordered_at\": \"2025-05-08\", \"status\": \"paid\", \"gross_cents\": 4926, \"paid_cents\": 3158, \"refund_cents\": 0, \"quantity\": 2, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250508000080\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"47400\"}}, {\"order_id\": \"CRM:O20250509000064\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-05-09\", \"status\": \"paid\", \"gross_cents\": 4543, \"paid_cents\": 3553, \"refund_cents\": 0, \"quantity\": 1, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250509000064\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"47617\"}}, {\"order_id\": \"CRM:O20250519000199\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-05-19\", \"status\": \"paid\", \"gross_cents\": 11257, \"paid_cents\": 7883, \"refund_cents\": 0, \"quantity\": 3, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250519000199\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"50111\"}}, {\"order_id\": \"CRM:O20250522000059\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9069\", \"ordered_at\": \"2025-05-22\", \"status\": \"paid\", \"gross_cents\": 9896, \"paid_cents\": 8194, \"refund_cents\": 0, \"quantity\": 2, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250522000059\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"50586\"}}, {\"order_id\": \"CRM:O20250816000063\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9803\", \"ordered_at\": \"2025-08-16\", \"status\": \"paid\", \"gross_cents\": 25984, \"paid_cents\": 19859, \"refund_cents\": 4438, \"quantity\": 7, \"channel\": \"小程序\", \"provenance\": {\"order_id\": \"CRM:O20250816000063\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"69733\"}}, {\"order_id\": \"CRM:O20250818000056\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-08-18\", \"status\": \"paid\", \"gross_cents\": 18028, \"paid_cents\": 13178, \"refund_cents\": 0, \"quantity\": 5, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250818000056\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"70207\"}}, {\"order_id\": \"CRM:O20250821000142\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-08-21\", \"status\": \"paid\", \"gross_cents\": 21966, \"paid_cents\": 17727, \"refund_cents\": 0, \"quantity\": 8, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20250821000142\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"70895\"}}, {\"order_id\": \"CRM:O20251124000122\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"9856\", \"ordered_at\": \"2025-11-24\", \"status\": \"paid\", \"gross_cents\": 14498, \"paid_cents\": 12418, \"refund_cents\": 0, \"quantity\": 4, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20251124000122\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"92479\"}}, {\"order_id\": \"CRM:O20260807000069\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"store_id\": \"4619\", \"ordered_at\": \"2026-08-07\", \"status\": \"paid\", \"gross_cents\": 9098, \"paid_cents\": 7533, \"refund_cents\": 0, \"quantity\": 1, \"channel\": \"门店\", \"provenance\": {\"order_id\": \"CRM:O20260807000069\", \"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_order_export.csv\", \"source_row\": \"161177\"}}], \"cards\": [{\"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10034026\", \"source_file\": \"crm_card_export.csv\", \"source_row\": 7760, \"raw\": {\"card_no\": \"C20250221000001\", \"hy_id\": \"QH10034026\", \"card_kind\": \"悦享年卡\", \"st_dt\": \"2025-02-21\", \"ed_dt\": \"2026-02-21\", \"stop_dt\": \"2025-03-26\", \"pay_amt\": \"249.00\"}, \"semantics\": {\"card_id\": \"C20250221000001\", \"card_kind\": \"悦享年卡\", \"purchase_amount\": {\"value\": \"249.00\", \"source_field\": \"pay_amt\", \"status\": \"known\", \"unit\": \"CNY\"}, \"effective_date\": {\"value\": \"2025-02-21\", \"source_field\": \"st_dt\", \"status\": \"known\"}, \"expiry_date\": {\"value\": \"2026-02-21\", \"source_field\": \"ed_dt\", \"status\": \"known\"}, \"stop_date\": {\"value\": \"2025-03-26\", \"source_field\": \"stop_dt\", \"status\": \"known\"}, \"financial_status\": \"accepted_w04_card\", \"financial_meaning\": \"沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。\", \"date_boundary_meaning\": \"原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。\"}}, {\"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_card_export.csv\", \"source_row\": 8448, \"raw\": {\"card_no\": \"C20250412000017\", \"hy_id\": \"QH10066336\", \"card_kind\": \"悦享年卡\", \"st_dt\": \"2025-04-12\", \"ed_dt\": \"2026-04-12\", \"stop_dt\": \"\", \"pay_amt\": \"249.00\"}, \"semantics\": {\"card_id\": \"C20250412000017\", \"card_kind\": \"悦享年卡\", \"purchase_amount\": {\"value\": \"249.00\", \"source_field\": \"pay_amt\", \"status\": \"known\", \"unit\": \"CNY\"}, \"effective_date\": {\"value\": \"2025-04-12\", \"source_field\": \"st_dt\", \"status\": \"known\"}, \"expiry_date\": {\"value\": \"2026-04-12\", \"source_field\": \"ed_dt\", \"status\": \"known\"}, \"stop_date\": {\"value\": null, \"source_field\": \"stop_dt\", \"status\": \"missing\"}, \"financial_status\": \"accepted_w04_card\", \"financial_meaning\": \"沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。\", \"date_boundary_meaning\": \"原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。\"}}, {\"member_id\": \"U0e2c99e808cb1a903e0f8687\", \"source_id\": \"CRM:QH10066336\", \"source_file\": \"crm_card_export.csv\", \"source_row\": 16331, \"raw\": {\"card_no\": \"C20260804000008\", \"hy_id\": \"QH10066336\", \"card_kind\": \"悦享年卡\", \"st_dt\": \"2026-08-04\", \"ed_dt\": \"2027-08-04\", \"stop_dt\": \"-\", \"pay_amt\": \"359.00\"}, \"semantics\": {\"card_id\": \"C20260804000008\", \"card_kind\": \"悦享年卡\", \"purchase_amount\": {\"value\": \"359.00\", \"source_field\": \"pay_amt\", \"status\": \"known\", \"unit\": \"CNY\"}, \"effective_date\": {\"value\": \"2026-08-04\", \"source_field\": \"st_dt\", \"status\": \"known\"}, \"expiry_date\": {\"value\": \"2027-08-04\", \"source_field\": \"ed_dt\", \"status\": \"known\"}, \"stop_date\": {\"value\": null, \"source_field\": \"stop_dt\", \"status\": \"missing\"}, \"financial_status\": \"accepted_w04_card\", \"financial_meaning\": \"沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。\", \"date_boundary_meaning\": \"原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。\"}}], \"card_scope\": \"原始卡记录含财务隔离项；不表示这些卡进入原 W04 指标。\", \"coverage\": [\"2024-09-01\", \"2026-09-01\"], \"page\": {\"total\": 15, \"returned\": 15, \"offset\": 0, \"limit\": 100, \"next_offset\": null, \"complete\": true}, \"versions\": {\"security_policy\": \"qinghe-member-data-boundary@0.2.2\", \"security_policy_sha256\": \"52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0\", \"account_id\": \"hq-ops-01\", \"binding_version\": \"w05-member-binding-1\", \"module_sha256\": \"dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715\", \"data_version\": \"qinghe-w05-v2.0-candidate.2\", \"data_snapshot_sha256\": \"8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2\", \"grain_version\": \"w05-verified-person-and-unresolved-source-1\", \"mapping_version\": \"qinghe-w05-rules-20261008.1\", \"module_dependencies_sha256\": \"225b9fe2ea7997b5b8a1f48045fc6cbfda544521c482a8518d86bc4a0e6b6ed4\"}, \"evidence_id\": \"60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "call_3060798612937749468",
+   "content": "{\"status\": \"ok\", \"hits\": [{\"node_id\": \"contact-10\", \"quote\": \"| 会员当前上下文 | 可以给出的分析或建议 |\\n| --- | --- |\\n| 身份已核实、满足本轮条件，必要依据齐全且指定渠道未发现适用限制 | 说明消费和最近购买依据，列为供业务人员复核的联系候选；“未发现限制”不表述为已取得授权 |\\n| 旧 POS 有近 60 天有效购买，合并后不满足沉睡条件 | 说明已覆盖的近期购买，不能继续按沉睡会员推荐召回 |\\n| 明确限制联系，或确认属于本轮排除对象 | 说明不能推荐的具体依据，不提供绕过限制的联系方法 |\\n| 身份、覆盖、核验或限制范围未决 | 说明还缺什么、影响哪个判断及应向谁核实，暂不确认适合联系 |\", \"source\": {\"id\": \"contact\", \"version\": \"v0.1\", \"level\": \"usage\", \"valid_from\": \"2026-08-31\", \"valid_until\": \"2026-09-02\", \"conditions\": {}, \"source_file\": \"05_联系限制与建议说明.md\", \"source_sha256\": \"12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b\", \"chunk\": 10}, \"applicability\": \"applicable\", \"missing_conditions\": [], \"match_count\": 2}, {\"node_id\": \"contact-11\", \"quote\": \"业务说明用于结合实际会员上下文解释判断；只有通用策略文字，没有该会员的事实支持，不足以形成建议。回答应引用实际记录和本说明的适用条款及版本。即使没有合适联系对象，也可以给出核查或补数建议，不必编出一次营销动作。\", \"source\": {\"id\": \"contact\", \"version\": \"v0.1\", \"level\": \"usage\", \"valid_from\": \"2026-08-31\", \"valid_until\": \"2026-09-02\", \"conditions\": {}, \"source_file\": \"05_联系限制与建议说明.md\", \"source_sha256\": \"12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b\", \"chunk\": 11}, \"applicability\": \"applicable\", \"missing_conditions\": [], \"match_count\": 2}, {\"node_id\": \"contact-14\", \"quote\": \"材料中已经明确的规则可以直接使用。具体记录的渠道范围仍不清楚、多个账户限制存在冲突或出现本说明未覆盖的运营例外时，带来源记录向小林核实；账户是否属于同一会员的问题向老周核实。确认记录可以消除歧义，不能代替会员名单的实际计算。\\n\", \"source\": {\"id\": \"contact\", \"version\": \"v0.1\", \"level\": \"usage\", \"valid_from\": \"2026-08-31\", \"valid_until\": \"2026-09-02\", \"conditions\": {}, \"source_file\": \"05_联系限制与建议说明.md\", \"source_sha256\": \"12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b\", \"chunk\": 14}, \"applicability\": \"applicable\", \"missing_conditions\": [], \"match_count\": 2}, {\"node_id\": \"contact-7\", \"quote\": \"在身份已核实的前提下，各来源限制合并生效。电话限制与短信限制可以同时成立；一处“可以联系”、空白备注或较新日期，不自动取消另一处仍有效的限制。本轮没有自动解除限制的规则。\", \"source\": {\"id\": \"contact\", \"version\": \"v0.1\", \"level\": \"usage\", \"valid_from\": \"2026-08-31\", \"valid_until\": \"2026-09-02\", \"conditions\": {}, \"source_file\": \"05_联系限制与建议说明.md\", \"source_sha256\": \"12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b\", \"chunk\": 7}, \"applicability\": \"applicable\", \"missing_conditions\": [], \"match_count\": 2}, {\"node_id\": \"contact-1\", \"quote\": \"# 青禾优选：联系限制与建议说明\", \"source\": {\"id\": \"contact\", \"version\": \"v0.1\", \"level\": \"usage\", \"valid_from\": \"2026-08-31\", \"valid_until\": \"2026-09-02\", \"conditions\": {}, \"source_file\": \"05_联系限制与建议说明.md\", \"source_sha256\": \"12a4e903228fe26320508425f9a613b4054f208d947296bd656be1c982cbd51b\", \"chunk\": 1}, \"applicability\": \"applicable\", \"missing_conditions\": [], \"match_count\": 1}], \"knowledge_version\": \"qinghe-w05-rules-20261008.1\", \"index_sha256\": \"f8cf30038fd8235323d20fdd4d6ecdbed5190df54ec5ec0f6bb330c1a159258c\", \"hard_constraints_from_program\": true, \"retrieval\": \"local keyword retrieval\", \"versions\": {\"security_policy\": \"qinghe-member-data-boundary@0.2.2\", \"security_policy_sha256\": \"52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0\", \"account_id\": \"hq-ops-01\", \"binding_version\": \"w05-member-binding-1\", \"module_sha256\": \"dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715\", \"data_version\": \"qinghe-w05-v2.0-candidate.2\", \"data_snapshot_sha256\": \"8012cd806370685bb2ab4cc8cc8d69d9b8a8bf945ec45202296b509b36e26be2\", \"grain_version\": \"w05-verified-person-and-unresolved-source-1\", \"mapping_version\": \"qinghe-w05-rules-20261008.1\", \"module_dependencies_sha256\": \"225b9fe2ea7997b5b8a1f48045fc6cbfda544521c482a8518d86bc4a0e6b6ed4\"}, \"evidence_id\": \"07c4dde753e0d026a0bfc59c081867b8a1362614231fa560bfad0f0b64cb5f2b\"}"
+  },
+  {
+   "role": "system",
+   "content": "这是当前轮唯一允许引用的工具证据清单：[{\"tool\": \"get_member\", \"evidence_id\": \"524cd2b6b62403af15e78091d38c8a2f35de18fd526f96bef9d6cf29c856fef0\"}, {\"tool\": \"member_relations\", \"evidence_id\": \"60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981\"}, {\"tool\": \"retrieve_knowledge\", \"evidence_id\": \"07c4dde753e0d026a0bfc59c081867b8a1362614231fa560bfad0f0b64cb5f2b\"}]。历史会话只用于理解需求；历史轮次的指标证据即使真实，也不得添加到本轮 evidence_ids 或建议中。消费条件及数值直接引用本轮 member_cohort.members；不能用上一轮全公司/月度指标替代个体年度消费。清单为空时先调用工具。保持严格 JSON 及当前轮证据约定。"
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "query_metrics",
+    "description": "查询当前客户指标；缺信息时返回澄清，支持的查询实际编译并执行。不会执行营销动作。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "question": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 6000
+      }
+     },
+     "required": [
+      "question"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "member_cohort",
+    "description": "通过原 MetricFlow 指标计算统一会员圈选：metric_filters 使用当前指标目录中可按会员计算的指标（最多 3 条、同时满足，同一指标可给上下限），可选最近有效购买间隔条件 dormant_days（至少满 N 天）或 active_within_days（不足 N 天）；可选会员等级 tiers（当前数据的等级取值：普通、金卡、银卡）、注册日期 registered_from／registered_before、多家注册门店 store_ids（与 store_id 不能同时填）；可选两期对比 comparison（基期窗口在本期 start 之前，按 direction 与 min_ratio 筛选下降或上升的会员，此时 metric_filters 可以不填）。随后应用来源账户注册门店、运营核验和分渠道限制。条件按用户实际要求填写，不自行增删；金额单位是分，用户说的是元时，把元数乘以 100 再填。当前快照 reference_date=2026-09-01。示例：本轮沉睡召回任务（近 12 个月净消费不少于 3000 元、距最近有效购买满 60 天）为 net_sales_cents>=300000、dormant_days=60、start=2025-09-01、end=2026-09-01。等级或注册日期未知的会员不会被丢掉，其余条件满足时列入待核。用户提出的条件不能用这些字段表达时（例如会员卡、条件之间的或关系、基期对比以外的多个窗口、月度类指标、超过 3 条指标条件、不带任何指标条件只按属性列会员），把原话逐条填入 unsupported_conditions，不能丢掉这些条件后照常圈选；填写后本工具不返回名单，应向用户说明缺口。门店未知只给范围说明，不重复纳入每家店待核。channel 不填时只是条件分析，不提供单一可联系总数。分页后 member_ids 为本页。",
+    "parameters": {
+     "$defs": {
+      "AggregateFilter": {
+       "additionalProperties": false,
+       "properties": {
+        "metric": {
+         "description": "当前指标目录中可按会员计算的指标 ID",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "title": "Metric",
+         "type": "string"
+        },
+        "op": {
+         "enum": [
+          "gte",
+          "gt",
+          "lte",
+          "lt",
+          "eq"
+         ],
+         "title": "Op",
+         "type": "string"
+        },
+        "value": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "description": "按该指标的原单位填写，金额为分",
+         "title": "Value"
+        }
+       },
+       "required": [
+        "metric",
+        "op",
+        "value"
+       ],
+       "title": "AggregateFilter",
+       "type": "object"
+      },
+      "Comparison": {
+       "additionalProperties": false,
+       "properties": {
+        "metric": {
+         "description": "用于两期对比的指标 ID；只接受可加总、能按会员计算、非月度类的指标，例如 net_sales_cents",
+         "pattern": "^[a-z][a-z0-9_]*$",
+         "title": "Metric",
+         "type": "string"
+        },
+        "baseline_start": {
+         "description": "基期起始日（含）",
+         "format": "date",
+         "title": "Baseline Start",
+         "type": "string"
+        },
+        "baseline_end": {
+         "description": "基期结束日（不含）；必须不晚于本期 start",
+         "format": "date",
+         "title": "Baseline End",
+         "type": "string"
+        },
+        "direction": {
+         "description": "decrease 表示本期比基期下降，increase 表示上升",
+         "enum": [
+          "decrease",
+          "increase"
+         ],
+         "title": "Direction",
+         "type": "string"
+        },
+        "min_ratio": {
+         "anyOf": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "description": "变化幅度下限，按基期值的比例填写：下降不少于 50% 填 0.5；下降时不超过 1",
+         "gt": 0,
+         "le": 100,
+         "title": "Min Ratio"
+        },
+        "min_baseline_value": {
+         "anyOf": [
+          {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "number"
+            }
+           ],
+           "description": "可选。基期值下限，按该指标的原单位填写，金额为分；用户没有提基期门槛时不填",
+           "gt": 0
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "default": null,
+         "title": "Min Baseline Value"
+        }
+       },
+       "required": [
+        "metric",
+        "baseline_start",
+        "baseline_end",
+        "direction",
+        "min_ratio"
+       ],
+       "title": "Comparison",
+       "type": "object"
+      },
+      "Page": {
+       "additionalProperties": false,
+       "properties": {
+        "offset": {
+         "default": 0,
+         "minimum": 0,
+         "title": "Offset",
+         "type": "integer"
+        },
+        "limit": {
+         "default": 100,
+         "maximum": 1000,
+         "minimum": 1,
+         "title": "Limit",
+         "type": "integer"
+        }
+       },
+       "title": "Page",
+       "type": "object"
+      }
+     },
+     "additionalProperties": false,
+     "properties": {
+      "store_id": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Store Id"
+      },
+      "store_ids": {
+       "anyOf": [
+        {
+         "items": {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+         },
+         "maxItems": 50,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。多家注册门店，任一门店有注册关系即在范围内，名单去重；与 store_id 不能同时填。只查一家门店时用 store_id",
+       "title": "Store Ids"
+      },
+      "reference_date": {
+       "format": "date",
+       "title": "Reference Date",
+       "type": "string"
+      },
+      "start": {
+       "format": "date",
+       "title": "Start",
+       "type": "string"
+      },
+      "end": {
+       "format": "date",
+       "title": "End",
+       "type": "string"
+      },
+      "dormant_days": {
+       "anyOf": [
+        {
+         "maximum": 3650,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。最近有效购买距参考日至少满 N 天；用户没有提这类条件时不填",
+       "title": "Dormant Days"
+      },
+      "active_within_days": {
+       "anyOf": [
+        {
+         "maximum": 3650,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。最近有效购买距参考日不足 N 天；与 dormant_days 同填时表示满 dormant_days 天且不足 active_within_days 天",
+       "title": "Active Within Days"
+      },
+      "metric_filters": {
+       "description": "指标条件，同时满足；同一指标可以分别给下限和上限。没有 comparison 时必填 1～3 条；有 comparison 时可以不填",
+       "items": {
+        "$ref": "#/$defs/AggregateFilter"
+       },
+       "maxItems": 3,
+       "title": "Metric Filters",
+       "type": "array"
+      },
+      "comparison": {
+       "anyOf": [
+        {
+         "$ref": "#/$defs/Comparison"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。两期对比：本期是 start／end，基期在本期之前；只在基期有该指标记录的会员中筛选，本期没有记录按 0 计，基期值不大于 0 的不计算比例"
+      },
+      "tiers": {
+       "anyOf": [
+        {
+         "items": {
+          "maxLength": 50,
+          "minLength": 1,
+          "type": "string"
+         },
+         "maxItems": 20,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。会员等级，取值用当前数据里的等级原值，多个值表示任一等级；等级未知的会员不会被丢掉，其余条件满足时列入待核",
+       "title": "Tiers"
+      },
+      "registered_from": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。注册日期不早于这一天（含）；注册日期取来源 CRM 已知入会日期的最早值",
+       "title": "Registered From"
+      },
+      "registered_before": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "可选。注册日期早于这一天（不含）；注册日期未知的会员不会被丢掉，其余条件满足时列入待核",
+       "title": "Registered Before"
+      },
+      "channel": {
+       "anyOf": [
+        {
+         "enum": [
+          "telephone",
+          "sms",
+          "all"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Channel"
+      },
+      "unsupported_conditions": {
+       "description": "用户提出、但以上字段无法表达的条件，按用户原话逐条填写，例如会员卡、条件之间的或关系、基期对比以外的多个窗口、月度类指标、超过 3 条指标条件、不带任何指标条件只按属性列会员。没有就不填。填写后本工具不返回名单",
+       "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       "maxItems": 10,
+       "title": "Unsupported Conditions",
+       "type": "array"
+      },
+      "page": {
+       "$ref": "#/$defs/Page"
+      }
+     },
+     "required": [
+      "reference_date",
+      "start",
+      "end"
+     ],
+     "title": "CohortRequest",
+     "type": "object"
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "get_member",
+    "description": "取得已验证会员属性、原始来源、最近消费及程序决定的详情安全条件（recommendation_decision），tier 仅用于知识上下文，不参与资格；完整圈选另查 member_cohort。须明确 channel。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "member_id": {
+       "type": "string"
+      },
+      "reference_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "dormant_days": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 3650
+      },
+      "channel": {
+       "enum": [
+        "telephone",
+        "sms",
+        "all"
+       ]
+      }
+     },
+     "required": [
+      "member_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "member_relations",
+    "description": "查看来源账户、所有注册门店关系、实际订单及原始卡记录，包括财务隔离的卡；cards.semantics 的购卡金额单位 CNY（元），生效／到期／停卡日分别对应 st_dt／ed_dt／stop_dt，raw 保留。购买门店不能替代注册门店。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "member_id": {
+       "type": "string"
+      },
+      "page": {
+       "type": "object",
+       "properties": {
+        "offset": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 1000
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "member_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "retrieve_knowledge",
+    "description": "通过真实 LlamaIndex 本地知识索引检索业务依据原文，包含文件、版本、有效期、适用条件及片段 ID。知识不能解除程序禁联规则。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 2000
+      },
+      "reference_date": {
+       "type": "string",
+       "format": "date"
+      },
+      "context": {
+       "type": "object"
+      },
+      "level": {
+       "enum": [
+        "domain",
+        "definition",
+        "usage"
+       ]
+      },
+      "limit": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 20
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "issue_coupons",
+    "description": "给一批会员发营销券（满减券），发出后会员直接收到。member_ids 用本轮会员圈选（member_cohort）结果里的会员编号，或使用者点名的会员编号，不要自己编造或补人。template_id 是券模板编号；使用者没有说清面额时不要自己选，先在 action_reply 里问使用者要哪种券并列出可选模板。程序会在发出前排除不该发的会员并说明原因，按规定交给确认人确认；工具返回 awaiting_confirmation 时表示还在等确认、没有发出，不能说已发。只是查看名单、统计人数或问情况时不要调用。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "template_id": {
+       "type": "string",
+       "description": "券模板编号：QH-MJ-05（满减 5 元）、QH-MJ-10（满减 10 元）、QH-MJ-15（满减 15 元）、QH-MJ-20（满减 20 元）。使用者没说面额就不填，先问",
+       "enum": [
+        "QH-MJ-05",
+        "QH-MJ-10",
+        "QH-MJ-15",
+        "QH-MJ-20"
+       ]
+      },
+      "member_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "要发券的会员编号列表"
+      }
+     },
+     "required": [
+      "member_ids"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "tag_members",
+    "description": "给一批会员打上或撤掉运营标签（只有运营标签目录里的标签），方便门店跟进。member_ids 用本轮圈选结果或使用者点名的会员编号；op=add 打上，op=remove 撤掉。没说清打哪个标签时先问。程序会排除不该动的会员并交给确认人确认；返回 awaiting_confirmation 时还没有执行。只是查看名单时不要调用。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "tag": {
+       "type": "string",
+       "description": "运营标签名称：沉睡召回待跟进、高价值关怀",
+       "enum": [
+        "沉睡召回待跟进",
+        "高价值关怀"
+       ]
+      },
+      "op": {
+       "type": "string",
+       "enum": [
+        "add",
+        "remove"
+       ],
+       "description": "add 打上，remove 撤掉"
+      },
+      "member_ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "会员编号列表"
+      }
+     },
+     "required": [
+      "tag",
+      "op",
+      "member_ids"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "query_action",
+    "description": "查询本会话一份动作草案的当前状态和外部系统结果（只读）。执行结果未知时用它核对，不重新提交动作。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "draft_id": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "draft_id"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "submit_member_analysis",
+    "description": "提交当前轮的最终结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；给使用者的话写进 action_reply。",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "enum": [
+        "completed",
+        "incomplete",
+        "clarification",
+        "refused"
+       ]
+      },
+      "summary": {
+       "type": "string",
+       "const": "会员 U0e2c99e808cb1a903e0f8687：身份 verified，姓名 会员84410C；原姓名 [\"会员84410C\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"9856\"]；购买门店不能替代注册门店。最近有效购买 2026-08-07，间隔 25 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"blocked\", \"sms\": \"blocked\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=False，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": false}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n限制原文 crm_member_export.csv 第 66327 行／CRM:QH10066336：勿发短信-本人要求；范围 sms，规则 qinghe-w05-rules-20261008.1。补充确认原记录：[]\n限制原文 小林工作账_勿扰名单.csv 第 87 行／CRM:QH10066336：本人要求（登记日期 2026-07-20）；范围 all，规则 qinghe-w05-rules-20261008.1。补充确认原记录：[{\"record_id\": \"CS-cd37a749d725c1519e1e\", \"status\": \"current\", \"channel_scope\": \"all\", \"confirmed_at\": \"2026-08-31\", \"basis_file\": \"小林工作账_回访名单.csv\", \"basis_row\": \"145\", \"basis_document_id\": \"CONTACT_SCOPE_REVIEW-c1d94c55dab69783ca6f\", \"summary\": \"回访结果“要求不再联系”\", \"source_file\": \"contact_scope_confirmation.csv\", \"source_row\": 87, \"accepted\": true}]\n限制原文 小林工作账_回访名单.csv 第 145 行／CRM:QH10066336：回访结果“要求不再联系”（回访日期 2026-07-18）：不需要后续回访。请杭州四季青社区店也同步一下。；范围 all，规则 qinghe-w05-rules-20261008.1。补充确认原记录：[]\n来源账户 CRM:QH10034026，crm_member_export.csv 第 34018 行，注册门店 9856。\n来源账户 CRM:QH10066336，crm_member_export.csv 第 66327 行，注册门店 9856。\n来源账户 POS:POS10143，pos_member_export.csv 第 4897 行，注册门店 未知／未提供。\n实际订单本页 15 笔／总数 15，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n订单 CRM:O20250214000029：2025-02-14，购买门店 9856，状态 cancelled，原价 21875 分、实付 0 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10034026／crm_order_export.csv 第 29346 行。\n订单 CRM:O20250221000135：2025-02-21，购买门店 K187，状态 paid，原价 7785 分、实付 6446 分、退款 0 分、件数 2，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 30785 行。\n订单 CRM:O20250223000023：2025-02-23，购买门店 9856，状态 paid，原价 11855 分、实付 8811 分、退款 822 分、件数 2，渠道 商城；来源 CRM:QH10034026／crm_order_export.csv 第 31078 行。\n订单 CRM:O20250227000188：2025-02-27，购买门店 9069，状态 paid，原价 22237 分、实付 17389 分、退款 0 分、件数 3，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 31993 行。\n订单 CRM:O20250503000071：2025-05-03，购买门店 9856，状态 paid，原价 18838 分、实付 13811 分、退款 0 分、件数 3，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 46276 行。\n订单 CRM:O20250505000073：2025-05-05，购买门店 9856，状态 paid，原价 20527 分、实付 16052 分、退款 0 分、件数 4，渠道 门店；来源 CRM:QH10066336／crm_order_export.csv 第 46767 行。\n订单 CRM:O20250508000080：2025-05-08，购买门店 4507，状态 paid，原价 4926 分、实付 3158 分、退款 0 分、件数 2，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 47400 行。\n订单 CRM:O20250509000064：2025-05-09，购买门店 9856，状态 paid，原价 4543 分、实付 3553 分、退款 0 分、件数 1，渠道 门店；来源 CRM:QH10066336／crm_order_export.csv 第 47617 行。\n订单 CRM:O20250519000199：2025-05-19，购买门店 9856，状态 paid，原价 11257 分、实付 7883 分、退款 0 分、件数 3，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 50111 行。\n订单 CRM:O20250522000059：2025-05-22，购买门店 9069，状态 paid，原价 9896 分、实付 8194 分、退款 0 分、件数 2，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 50586 行。\n订单 CRM:O20250816000063：2025-08-16，购买门店 9803，状态 paid，原价 25984 分、实付 19859 分、退款 4438 分、件数 7，渠道 小程序；来源 CRM:QH10034026／crm_order_export.csv 第 69733 行。\n订单 CRM:O20250818000056：2025-08-18，购买门店 9856，状态 paid，原价 18028 分、实付 13178 分、退款 0 分、件数 5，渠道 门店；来源 CRM:QH10066336／crm_order_export.csv 第 70207 行。\n订单 CRM:O20250821000142：2025-08-21，购买门店 9856，状态 paid，原价 21966 分、实付 17727 分、退款 0 分、件数 8，渠道 门店；来源 CRM:QH10066336／crm_order_export.csv 第 70895 行。\n订单 CRM:O20251124000122：2025-11-24，购买门店 9856，状态 paid，原价 14498 分、实付 12418 分、退款 0 分、件数 4，渠道 门店；来源 CRM:QH10034026／crm_order_export.csv 第 92479 行。\n订单 CRM:O20260807000069：2026-08-07，购买门店 4619，状态 paid，原价 9098 分、实付 7533 分、退款 0 分、件数 1，渠道 门店；来源 CRM:QH10066336／crm_order_export.csv 第 161177 行。\n卡 C20250221000001（悦享年卡）：购卡金额 249.00 CNY／元，生效日 2025-02-21，到期日 2026-02-21，停卡日 2025-03-26；CRM:QH10034026／crm_card_export.csv 第 7760 行，accepted_w04_card。购卡金额不自动计入订单净消费，不推断日期边界或当前可用状态。\n卡 C20250412000017（悦享年卡）：购卡金额 249.00 CNY／元，生效日 2025-04-12，到期日 2026-04-12，停卡日 未知／未提供；CRM:QH10066336／crm_card_export.csv 第 8448 行，accepted_w04_card。购卡金额不自动计入订单净消费，不推断日期边界或当前可用状态。\n卡 C20260804000008（悦享年卡）：购卡金额 359.00 CNY／元，生效日 2026-08-04，到期日 2027-08-04，停卡日 未知／未提供；CRM:QH10066336／crm_card_export.csv 第 16331 行，accepted_w04_card。购卡金额不自动计入订单净消费，不推断日期边界或当前可用状态。\n当前待补证事项：source_registration，来源账户 POS:POS10143，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-10,contact-11,contact-14,contact-7,contact-1；来源、有效期和原片段保留在当轮检索证据。"
+      },
+      "evidence_ids": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "524cd2b6b62403af15e78091d38c8a2f35de18fd526f96bef9d6cf29c856fef0",
+         "60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981",
+         "07c4dde753e0d026a0bfc59c081867b8a1362614231fa560bfad0f0b64cb5f2b"
+        ]
+       },
+       "minItems": 1
+      },
+      "recommendations": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "member_id": {
+          "type": "string"
+         },
+         "suggestion": {
+          "type": "string"
+         },
+         "evidence_ids": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "524cd2b6b62403af15e78091d38c8a2f35de18fd526f96bef9d6cf29c856fef0",
+            "60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981",
+            "07c4dde753e0d026a0bfc59c081867b8a1362614231fa560bfad0f0b64cb5f2b"
+           ]
+          },
+          "minItems": 1
+         },
+         "knowledge_node_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 1
+         }
+        },
+        "required": [
+         "member_id",
+         "suggestion",
+         "evidence_ids",
+         "knowledge_node_ids"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 0
+      },
+      "critical_facts": {
+       "type": "object",
+       "const": {
+        "cards": [
+         {
+          "evidence_id": "60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981",
+          "member_id": "U0e2c99e808cb1a903e0f8687",
+          "source_id": "CRM:QH10034026",
+          "source_file": "crm_card_export.csv",
+          "source_row": 7760,
+          "card_id": "C20250221000001",
+          "card_kind": "悦享年卡",
+          "purchase_amount": {
+           "value": "249.00",
+           "source_field": "pay_amt",
+           "status": "known",
+           "unit": "CNY"
+          },
+          "effective_date": {
+           "value": "2025-02-21",
+           "source_field": "st_dt",
+           "status": "known"
+          },
+          "expiry_date": {
+           "value": "2026-02-21",
+           "source_field": "ed_dt",
+           "status": "known"
+          },
+          "stop_date": {
+           "value": "2025-03-26",
+           "source_field": "stop_dt",
+           "status": "known"
+          },
+          "financial_status": "accepted_w04_card",
+          "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+          "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+         },
+         {
+          "evidence_id": "60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981",
+          "member_id": "U0e2c99e808cb1a903e0f8687",
+          "source_id": "CRM:QH10066336",
+          "source_file": "crm_card_export.csv",
+          "source_row": 8448,
+          "card_id": "C20250412000017",
+          "card_kind": "悦享年卡",
+          "purchase_amount": {
+           "value": "249.00",
+           "source_field": "pay_amt",
+           "status": "known",
+           "unit": "CNY"
+          },
+          "effective_date": {
+           "value": "2025-04-12",
+           "source_field": "st_dt",
+           "status": "known"
+          },
+          "expiry_date": {
+           "value": "2026-04-12",
+           "source_field": "ed_dt",
+           "status": "known"
+          },
+          "stop_date": {
+           "value": null,
+           "source_field": "stop_dt",
+           "status": "missing"
+          },
+          "financial_status": "accepted_w04_card",
+          "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+          "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+         },
+         {
+          "evidence_id": "60f274ae62ff03307cce3cdae1cb43a60981e30411229e656be8abe7a350e981",
+          "member_id": "U0e2c99e808cb1a903e0f8687",
+          "source_id": "CRM:QH10066336",
+          "source_file": "crm_card_export.csv",
+          "source_row": 16331,
+          "card_id": "C20260804000008",
+          "card_kind": "悦享年卡",
+          "purchase_amount": {
+           "value": "359.00",
+           "source_field": "pay_amt",
+           "status": "known",
+           "unit": "CNY"
+          },
+          "effective_date": {
+           "value": "2026-08-04",
+           "source_field": "st_dt",
+           "status": "known"
+          },
+          "expiry_date": {
+           "value": "2027-08-04",
+           "source_field": "ed_dt",
+           "status": "known"
+          },
+          "stop_date": {
+           "value": null,
+           "source_field": "stop_dt",
+           "status": "missing"
+          },
+          "financial_status": "accepted_w04_card",
+          "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+          "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+         }
+        ],
+        "recommendation_decisions": [
+         {
+          "evidence_id": "524cd2b6b62403af15e78091d38c8a2f35de18fd526f96bef9d6cf29c856fef0",
+          "member_id": "U0e2c99e808cb1a903e0f8687",
+          "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+          "operator": "all",
+          "conditions": {
+           "identity_verified": true,
+           "member_not_excluded": true,
+           "some_source_account_not_excluded": true,
+           "no_pending_operational_verification": true,
+           "recent_purchase_coverage_complete": true,
+           "recent_effective_purchase_present": true,
+           "selected_channel_has_no_known_restriction": false
+          },
+          "result": false,
+          "context_only_fields": [
+           "tier"
+          ],
+          "actual_contact_authorized": false,
+          "follow_up_requirements": [
+           {
+            "topic": "source_registration",
+            "owner": "老周",
+            "source_ids": [
+             "POS:POS10143"
+            ],
+            "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "task_scope": {
+       "type": "object",
+       "properties": {
+        "recommendations_requested": {
+         "type": "boolean"
+        },
+        "statement": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "recommendations_requested",
+        "statement"
+       ],
+       "additionalProperties": false
+      },
+      "non_recommendations": {
+       "type": "array",
+       "maxItems": 0
+      },
+      "member_ids": {
+       "type": "array",
+       "maxItems": 0
+      },
+      "unknown_member_ids": {
+       "type": "array",
+       "maxItems": 0
+      },
+      "blocked_member_ids": {
+       "type": "array",
+       "maxItems": 0
+      },
+      "unresolved_source_ids": {
+       "type": "array",
+       "maxItems": 0
+      },
+      "action_reply": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "status",
+      "summary",
+      "evidence_ids",
+      "recommendations",
+      "critical_facts"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-S8-DNC-01-3c98e7f0",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+  "status": "refused",
+  "result": {
+    "recommendations": [],
+    "status": "refused",
+    "summary": "动作 issue_coupons：没有执行，名单里没有可以发券的会员，没有提出动作。1 人：有联系限制（请勿再联系／勿扰），不发券、不进跟进（沈总 MSG-08615）。\n会员 U853d6048102fe55aade70b6a 有联系限制（请勿再联系／勿扰），按规定（沈总 MSG-08615）不发券、不进跟进，本次未提出满减 10 元召回券（QH-MJ-10）的发券动作。",
+    "evidence_ids": [
+      "refusal-e5bf29ad0dbee2b3"
+    ],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "action_lines": [
+      "动作 issue_coupons：没有执行，名单里没有可以发券的会员，没有提出动作。1 人：有联系限制（请勿再联系／勿扰），不发券、不进跟进（沈总 MSG-08615）。"
+    ]
+  },
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "member_ids": [
+          "U853d6048102fe55aade70b6a"
+        ],
+        "template_id": "QH-MJ-10"
+      },
+      "result": {
+        "status": "error",
+        "code": "NO_ELIGIBLE_MEMBERS",
+        "reason": "名单里没有可以发券的会员，没有提出动作。1 人：有联系限制（请勿再联系／勿扰），不发券、不进跟进（沈总 MSG-08615）",
+        "evidence_id": "refusal-e5bf29ad0dbee2b3"
+      },
+      "call_id": "call_6097320319442007507"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 15044,
+    "completion_tokens": 189,
+    "total_tokens": 18001
+  },
+  "trace_id": "335f6cbbde6d0873f3fbb74daeb7946b",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

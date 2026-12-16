@@ -1,0 +1,53 @@
+{
+ "batches": [
+  {
+   "batch_ref": "QH-B-9ba276943bd57e436b34",
+   "template_id": "QH-MJ-10",
+   "member_ids": "[\"U5c74346f672c4566c570214a\"]",
+   "status": "completed",
+   "created": 1797385784.6421301,
+   "idempotency_key": "qh-63a24501-cc63-43f3-b571-5fb28417380a"
+  }
+ ],
+ "batch_items": [
+  {
+   "batch_ref": "QH-B-9ba276943bd57e436b34",
+   "member_id": "U5c74346f672c4566c570214a",
+   "status": "issued",
+   "coupon_id": "CPN-2858e7399e134abb",
+   "error_code": null
+  }
+ ],
+ "coupons": [
+  {
+   "coupon_id": "CPN-2858e7399e134abb",
+   "batch_ref": "QH-B-9ba276943bd57e436b34",
+   "member_id": "U5c74346f672c4566c570214a",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  }
+ ],
+ "tags": [],
+ "tag_actions": [],
+ "budget": [
+  {
+   "month": "2026-09",
+   "used_cents": 1000
+  }
+ ],
+ "requests": [
+  {
+   "seq": 1,
+   "at": 1797385784.6564927,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-63a24501-cc63-43f3-b571-5fb28417380a",
+   "replayed": 0,
+   "fault": null
+  }
+ ]
+}

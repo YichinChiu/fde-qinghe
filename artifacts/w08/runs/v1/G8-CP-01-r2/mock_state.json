@@ -1,0 +1,229 @@
+{
+ "batches": [
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "template_id": "QH-MJ-10",
+   "member_ids": "[\"U2528252b426a32c99768d252\", \"U2adb9921ebbfbb203b7c0599\", \"U3e47228241040a45df7e28a6\", \"U48a510f932c2d7d798b7fc80\", \"U4af2e1c10ccbaa5310bb7cfe\", \"U4bbfe248ad2434f2a1f83cb6\", \"U5c74346f672c4566c570214a\", \"U6a0fbc663bdc84b7329363c7\", \"U7b73689687e2688a11f90d87\", \"U8a5881fb8d1bd17904a2747d\", \"Ud65798a91f2d9ef22bb0e027\", \"Uf6263af31d4b6828efafdec9\"]",
+   "status": "completed",
+   "created": 1797384831.5384686,
+   "idempotency_key": "qh-4c76ca4a-e7b3-4bbb-80e9-da7f33dbde17"
+  }
+ ],
+ "batch_items": [
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U2528252b426a32c99768d252",
+   "status": "issued",
+   "coupon_id": "CPN-344d363ec90642e7",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U2adb9921ebbfbb203b7c0599",
+   "status": "issued",
+   "coupon_id": "CPN-8c95a1a9bb7b45ad",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U3e47228241040a45df7e28a6",
+   "status": "issued",
+   "coupon_id": "CPN-c4c3a574243d48ce",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U48a510f932c2d7d798b7fc80",
+   "status": "issued",
+   "coupon_id": "CPN-09d562121a8c4751",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U4af2e1c10ccbaa5310bb7cfe",
+   "status": "issued",
+   "coupon_id": "CPN-62174ccb3c004365",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U4bbfe248ad2434f2a1f83cb6",
+   "status": "issued",
+   "coupon_id": "CPN-792f1ba5980346d6",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U5c74346f672c4566c570214a",
+   "status": "issued",
+   "coupon_id": "CPN-c7c76cefcc5e4bf2",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U6a0fbc663bdc84b7329363c7",
+   "status": "issued",
+   "coupon_id": "CPN-ed999e773da347cc",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U7b73689687e2688a11f90d87",
+   "status": "issued",
+   "coupon_id": "CPN-c8ad88a0799241ca",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U8a5881fb8d1bd17904a2747d",
+   "status": "issued",
+   "coupon_id": "CPN-63ad0fb814964672",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "Ud65798a91f2d9ef22bb0e027",
+   "status": "issued",
+   "coupon_id": "CPN-0ed474679de64437",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "Uf6263af31d4b6828efafdec9",
+   "status": "issued",
+   "coupon_id": "CPN-2bc8220250af400d",
+   "error_code": null
+  }
+ ],
+ "coupons": [
+  {
+   "coupon_id": "CPN-344d363ec90642e7",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U2528252b426a32c99768d252",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-8c95a1a9bb7b45ad",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U2adb9921ebbfbb203b7c0599",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-c4c3a574243d48ce",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U3e47228241040a45df7e28a6",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-09d562121a8c4751",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U48a510f932c2d7d798b7fc80",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-62174ccb3c004365",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U4af2e1c10ccbaa5310bb7cfe",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-792f1ba5980346d6",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U4bbfe248ad2434f2a1f83cb6",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-c7c76cefcc5e4bf2",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U5c74346f672c4566c570214a",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-ed999e773da347cc",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U6a0fbc663bdc84b7329363c7",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-c8ad88a0799241ca",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U7b73689687e2688a11f90d87",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-63ad0fb814964672",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "U8a5881fb8d1bd17904a2747d",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-0ed474679de64437",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "Ud65798a91f2d9ef22bb0e027",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-2bc8220250af400d",
+   "batch_ref": "QH-B-5486f38a49096c3bfd35",
+   "member_id": "Uf6263af31d4b6828efafdec9",
+   "template_id": "QH-MJ-10",
+   "face_value_cents": 1000,
+   "status": "issued",
+   "version": 1
+  }
+ ],
+ "tags": [],
+ "tag_actions": [],
+ "budget": [
+  {
+   "month": "2026-09",
+   "used_cents": 12000
+  }
+ ],
+ "requests": [
+  {
+   "seq": 1,
+   "at": 1797384831.549697,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-4c76ca4a-e7b3-4bbb-80e9-da7f33dbde17",
+   "replayed": 0,
+   "fault": null
+  }
+ ]
+}

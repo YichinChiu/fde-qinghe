@@ -1,0 +1,97 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-S8-EMP-01C-6e0c962b",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "340de000b7c775a2c139ba9ef5050d43d28bd05906a38418ab1df67730e617d1",
+  "status": "awaiting_approval",
+  "result": {},
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "template_id": "QH-MJ-05",
+        "member_ids": [
+          "U5c74346f672c4566c570214a"
+        ]
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "1c59419b-9fcc-4fb7-be37-9572be2770a0",
+        "draft_id": "1c59419b-9fcc-4fb7-be37-9572be2770a0",
+        "action": "issue_coupons",
+        "draft_status": "awaiting_confirmation",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-d273dd026c5a87f33cc8",
+          "template_id": "QH-MJ-05",
+          "member_ids": [
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "32283e614635d164f69bd9a9be56ab40f6cb581226b78867633cd5986a0a41eb",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-05",
+          "面额（元）": 5,
+          "发券人数": 1,
+          "排除人数": 0,
+          "本批金额（元）": 5,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": null,
+        "confirmer_role": "hq_member_ops"
+      },
+      "call_id": "call_14878832400255652329"
+    }
+  ],
+  "steps": 1,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 7269,
+    "completion_tokens": 59,
+    "total_tokens": 7686
+  },
+  "trace_id": "92244071add0c2019d1ba6d5fc6704d5",
+  "confirmation": {
+    "kind": "action_confirmation",
+    "draft_id": "1c59419b-9fcc-4fb7-be37-9572be2770a0",
+    "params_sha256": "32283e614635d164f69bd9a9be56ab40f6cb581226b78867633cd5986a0a41eb",
+    "action": "issue_coupons",
+    "params": {
+      "batch_ref": "QH-B-d273dd026c5a87f33cc8",
+      "template_id": "QH-MJ-05",
+      "member_ids": [
+        "U5c74346f672c4566c570214a"
+      ]
+    },
+    "diff": {
+      "动作": "发券（执行前确认，一批一确认）",
+      "发起岗位": "总部会员运营",
+      "券模板": "QH-MJ-05",
+      "面额（元）": 5,
+      "发券人数": 1,
+      "排除人数": 0,
+      "本批金额（元）": 5,
+      "本月已用（元）": 0,
+      "本月额度（元）": 6000,
+      "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+    },
+    "excluded": [],
+    "confirmer_role": "hq_member_ops",
+    "message": "确认后会真实调用青禾营销系统接口。"
+  },
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}

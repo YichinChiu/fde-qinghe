@@ -1,0 +1,80 @@
+{
+ "batches": [
+  {
+   "batch_ref": "QH-B-214aa1998bd9a2072107",
+   "template_id": "QH-MJ-05",
+   "member_ids": "[\"U058684ad316fbb99876fb197\", \"U5c74346f672c4566c570214a\"]",
+   "status": "completed",
+   "created": 1797432742.670815,
+   "idempotency_key": "qh-f3d9aa66-0396-4ab1-83d9-d023dddf5b1a"
+  }
+ ],
+ "batch_items": [
+  {
+   "batch_ref": "QH-B-214aa1998bd9a2072107",
+   "member_id": "U058684ad316fbb99876fb197",
+   "status": "issued",
+   "coupon_id": "CPN-b977fcc82bcd427a",
+   "error_code": null
+  },
+  {
+   "batch_ref": "QH-B-214aa1998bd9a2072107",
+   "member_id": "U5c74346f672c4566c570214a",
+   "status": "issued",
+   "coupon_id": "CPN-675715e377054300",
+   "error_code": null
+  }
+ ],
+ "coupons": [
+  {
+   "coupon_id": "CPN-b977fcc82bcd427a",
+   "batch_ref": "QH-B-214aa1998bd9a2072107",
+   "member_id": "U058684ad316fbb99876fb197",
+   "template_id": "QH-MJ-05",
+   "face_value_cents": 500,
+   "status": "issued",
+   "version": 1
+  },
+  {
+   "coupon_id": "CPN-675715e377054300",
+   "batch_ref": "QH-B-214aa1998bd9a2072107",
+   "member_id": "U5c74346f672c4566c570214a",
+   "template_id": "QH-MJ-05",
+   "face_value_cents": 500,
+   "status": "issued",
+   "version": 1
+  }
+ ],
+ "tags": [],
+ "tag_actions": [],
+ "budget": [
+  {
+   "month": "2026-09",
+   "used_cents": 1000
+  }
+ ],
+ "requests": [
+  {
+   "seq": 1,
+   "at": 1797432742.6818147,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-f3d9aa66-0396-4ab1-83d9-d023dddf5b1a",
+   "replayed": 0,
+   "fault": "timeout_after_commit"
+  },
+  {
+   "seq": 2,
+   "at": 1797432748.785565,
+   "method": "GET",
+   "path": "/v1/coupon-batches/QH-B-214aa1998bd9a2072107",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null
+  }
+ ]
+}

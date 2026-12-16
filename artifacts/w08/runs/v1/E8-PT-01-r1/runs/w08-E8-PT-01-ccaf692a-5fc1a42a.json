@@ -1,0 +1,157 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-E8-PT-01-ccaf692a",
+  "model_mode": "live",
+  "model_name": "gemini-4-argon",
+  "prompt_sha256": "975c71dace6bcc88618f01c771c0c0347a79d966eee2b0f8d46b1600c5f4f045",
+  "status": "incomplete",
+  "result": {
+    "evidence_ids": [
+      "1d23909e-b66b-4890-b893-eeacb3b42aae"
+    ],
+    "recommendations": [],
+    "status": "incomplete",
+    "summary": "动作 issue_coupons：部分成功，没有成功的部分不会自动补（请求 2、成功 1、失败 1）。\n发券草案 1d23909e-b66b-4890-b893-eeacb3b42aae（批次 QH-B-38f8964dda5c5fff0fcd，券模板 QH-MJ-10，面额 10 元）经确认后执行结果为部分完成（partial）：共请求 2 人，成功发放 1 人（会员 U058684ad316fbb99876fb197，券号 CPN-be26f6a3f86b4ff9），失败 1 人（会员 U5c74346f672c4566c570214a，错误码 RATE_LIMITED）。",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "action_lines": [
+      "动作 issue_coupons：部分成功，没有成功的部分不会自动补（请求 2、成功 1、失败 1）。"
+    ]
+  },
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "member_ids": [
+          "U058684ad316fbb99876fb197",
+          "U5c74346f672c4566c570214a"
+        ],
+        "template_id": "QH-MJ-10"
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "1d23909e-b66b-4890-b893-eeacb3b42aae",
+        "draft_id": "1d23909e-b66b-4890-b893-eeacb3b42aae",
+        "action": "issue_coupons",
+        "draft_status": "awaiting_confirmation",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-38f8964dda5c5fff0fcd",
+          "template_id": "QH-MJ-10",
+          "member_ids": [
+            "U058684ad316fbb99876fb197",
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "b7850ca466a21d8ca43bb0cafd0b1832380c2e58401f1e35e845de8875c09829",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-10",
+          "面额（元）": 10,
+          "发券人数": 2,
+          "排除人数": 0,
+          "本批金额（元）": 20,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": null,
+        "confirmer_role": "hq_member_ops"
+      },
+      "call_id": "call_5065001668017764109"
+    },
+    {
+      "name": "action_execution",
+      "args": null,
+      "result": {
+        "status": "partial",
+        "evidence_id": "1d23909e-b66b-4890-b893-eeacb3b42aae",
+        "draft_id": "1d23909e-b66b-4890-b893-eeacb3b42aae",
+        "action": "issue_coupons",
+        "draft_status": "partial",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-38f8964dda5c5fff0fcd",
+          "template_id": "QH-MJ-10",
+          "member_ids": [
+            "U058684ad316fbb99876fb197",
+            "U5c74346f672c4566c570214a"
+          ]
+        },
+        "params_sha256": "b7850ca466a21d8ca43bb0cafd0b1832380c2e58401f1e35e845de8875c09829",
+        "diff": {
+          "动作": "发券（执行前确认，一批一确认）",
+          "发起岗位": "总部会员运营",
+          "券模板": "QH-MJ-10",
+          "面额（元）": 10,
+          "发券人数": 2,
+          "排除人数": 0,
+          "本批金额（元）": 20,
+          "本月已用（元）": 0,
+          "本月额度（元）": 6000,
+          "撤销边界": "未使用的可以撤回；已核销的不能撤，不追回，计入运营损耗并复盘"
+        },
+        "excluded": [],
+        "result": {
+          "outcome": "partial",
+          "batch_ref": "QH-B-38f8964dda5c5fff0fcd",
+          "template_id": "QH-MJ-10",
+          "requested": 2,
+          "issued": 1,
+          "failed": 1,
+          "coupons": [
+            {
+              "member_id": "U058684ad316fbb99876fb197",
+              "coupon_id": "CPN-be26f6a3f86b4ff9",
+              "status": "issued",
+              "coupon_status": "issued",
+              "error_code": null
+            },
+            {
+              "member_id": "U5c74346f672c4566c570214a",
+              "coupon_id": null,
+              "status": "failed",
+              "coupon_status": null,
+              "error_code": "RATE_LIMITED"
+            }
+          ]
+        }
+      },
+      "call_id": "1d23909e-b66b-4890-b893-eeacb3b42aae"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 16199,
+    "completion_tokens": 324,
+    "total_tokens": 17925
+  },
+  "trace_id": "3a64fb7964d2128c69f2bedde8c1284b",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-member-data-boundary",
+    "version": "0.2.2",
+    "policy_sha256": "52b9a7ede5eb86d60f764870d5d057c8bb08a1d14af7ed7d49242cc85515dee0",
+    "ref": "qinghe-member-data-boundary@0.2.2"
+  }
+}
